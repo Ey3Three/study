@@ -1,0 +1,57 @@
+// You against your past self: this week against last week, and personal bests.
+import { addDays, dayKey, dayStart, weekKey } from '../core/dates';
+import { useApp } from '../state';
+
+const fmtDay = (key: string) => dayStart(key).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+
+export function Progress() {
+  const { stats } = useApp();
+  const thisWeek = weekKey(dayKey(Date.now()));
+  const days = Array.from({ length: 7 }, (_, i) => addDays(thisWeek, i));
+  const lastWeekDays = days.map((d) => addDays(d, -7));
+  const max = Math.max(1, ...days.map((d) => stats.xpByDay.get(d) ?? 0), ...lastWeekDays.map((d) => stats.xpByDay.get(d) ?? 0));
+  const diff = stats.thisWeekXp - stats.lastWeekXp;
+
+  return (
+    <div className="screen">
+      <h1>Progress</h1>
+
+      <div className="panel" style={{ marginTop: 16 }}>
+        <h3>This week against last week</h3>
+        <p className="num" style={{ margin: '6px 0 0' }}>
+          <b>{stats.thisWeekXp} XP</b> <span className="muted">vs {stats.lastWeekXp} XP last week</span>
+        </p>
+        <p className="muted small" style={{ margin: '2px 0 0' }}>
+          {diff > 0 ? `${diff} XP ahead of last week.` : diff < 0 ? `${-diff} XP to match last week.` : 'Level with last week.'}
+        </p>
+        <WeekBars days={days} xpByDay={stats.xpByDay} max={max} />
+      </div>
+
+      <h2>Personal bests</h2>
+      <div className="stats">
+        <div className="stat"><b>{stats.streak.best}</b><span>longest streak</span></div>
+        <div className="stat"><b>{stats.bestDay?.xp ?? 0}</b><span>best day{stats.bestDay ? `, ${fmtDay(stats.bestDay.day)}` : ''}</span></div>
+        <div className="stat"><b>{stats.bestWeek?.xp ?? 0}</b><span>best week{stats.bestWeek ? `, from ${fmtDay(stats.bestWeek.week)}` : ''}</span></div>
+      </div>
+
+      <p className="muted small num">
+        {stats.totalReviews} reviews · {stats.totalXp} XP in total · current streak {stats.streak.current}
+        {stats.streak.frozenDays.length ? ` (freeze covered ${stats.streak.frozenDays.map(fmtDay).join(', ')})` : ''}
+      </p>
+    </div>
+  );
+}
+
+function WeekBars({ days, xpByDay, max }: { days: string[]; xpByDay: Map<string, number>; max: number }) {
+  return (
+    <>
+      <div className="week-bars" role="img" aria-label="XP per day this week">
+        {days.map((d) => {
+          const xp = xpByDay.get(d) ?? 0;
+          return <div key={d} className={xp ? '' : 'zero'} style={{ height: `${(xp / max) * 100}%` }} title={`${fmtDay(d)}: ${xp} XP`} />;
+        })}
+      </div>
+      <div className="week-labels">{['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((l, i) => <span key={i}>{l}</span>)}</div>
+    </>
+  );
+}

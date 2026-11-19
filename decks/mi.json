@@ -1,0 +1,184 @@
+{
+  "id": "mi",
+  "title": "Motivational Interviewing",
+  "version": 1,
+  "source_url": "https://app.notion.com/p/41ada0eb6b0e814ab168f06fa71da7c6",
+  "concepts": [
+    { "id": "righting-reflex", "label": "Righting reflex" },
+    { "id": "reactance", "label": "Reactance" },
+    { "id": "spirit-pace", "label": "Spirit (PACE)" },
+    { "id": "darn", "label": "DARN" },
+    { "id": "cats", "label": "CATS" },
+    { "id": "reflections", "label": "Reflections" },
+    { "id": "elicit-provide-elicit", "label": "Elicit, Provide, Elicit" },
+    { "id": "four-processes", "label": "Four processes" },
+    { "id": "when-to-put-it-down", "label": "When to put it down" }
+  ],
+  "cards": [
+    {
+      "id": "mi-001",
+      "type": "mc",
+      "concept": "righting-reflex",
+      "to_confirm": ["concept"],
+      "source_url": "https://app.notion.com/p/41ada0eb6b0e814ab168f06fa71da7c6",
+      "q": "What is the righting reflex?",
+      "o": [
+        "The immediate urge to correct and fix what is wrong, the ego of the expert",
+        "The body and nervous system fighting for their autonomy",
+        "Calling forth the wisdom and reasons for change that the student already possesses",
+        "Acting as a mirror to reflect what is happening in the room"
+      ],
+      "c": 0,
+      "x": "The need to fix people's problems, offer advice, and warn them about potential dangers. Your analogy: the spring.",
+      "ok": "Exactly.",
+      "no": "Close, check whose urge it is."
+    },
+    {
+      "id": "mi-002",
+      "type": "mc",
+      "concept": "reactance",
+      "to_confirm": ["concept"],
+      "source_url": "https://app.notion.com/p/41ada0eb6b0e814ab168f06fa71da7c6",
+      "q": "What is psychological reactance?",
+      "o": [
+        "Someone's resistance or defense against the change, to stay exactly as they are",
+        "The body and nervous system are wired to fight for their autonomy",
+        "The urge of the expert to fix what is wrong",
+        "We believe our own voice the most"
+      ],
+      "c": 1,
+      "x": "When you correct somebody, their autonomy is minimized, and humans have a biological response to resist losing it. The more you push on the spring, the more it pushes back.",
+      "ok": "That's the spring pushing back.",
+      "no": "That one is a different idea from your notes."
+    },
+    {
+      "id": "mi-003",
+      "type": "mc",
+      "concept": "spirit-pace",
+      "to_confirm": ["concept"],
+      "source_url": "https://app.notion.com/p/41ada0eb6b0e814ab168f06fa71da7c6",
+      "q": "In PACE, what does the C stand for and mean?",
+      "o": [
+        "Partnership: the student is the expert of their own body",
+        "Acceptance: unconditional positive regard",
+        "Compassion: actively prioritizing the student's welfare over the teacher's ego",
+        "Evocation: calling forth the student's own reasons for change"
+      ],
+      "c": 2,
+      "x": "Compassion. Actively prioritizing the student's welfare over the teacher's ego.",
+      "ok": "Got it.",
+      "no": "That's another letter of PACE."
+    },
+    {
+      "id": "mi-004",
+      "type": "mc",
+      "concept": "darn",
+      "to_confirm": ["concept"],
+      "source_url": "https://app.notion.com/p/41ada0eb6b0e814ab168f06fa71da7c6",
+      "q": "“I managed to stick to a routine before so I know I am capable.” Which DARN CAT category is this?",
+      "o": ["Desire", "Ability", "Commitment", "Need"],
+      "c": 1,
+      "x": "Ability: capability or confidence. It's preparatory language (DARN).",
+      "ok": "Yes, that's Ability.",
+      "no": "Listen again for what the speaker is claiming."
+    },
+    {
+      "id": "mi-005",
+      "type": "mc",
+      "concept": "cats",
+      "to_confirm": ["concept"],
+      "source_url": "https://app.notion.com/p/41ada0eb6b0e814ab168f06fa71da7c6",
+      "q": "“I am ready to...” is which category, and which kind of language?",
+      "o": [
+        "Activation, mobilizing language (CAT)",
+        "Need, preparatory language (DARN)",
+        "Desire, preparatory language (DARN)",
+        "Reason, mobilizing language (CAT)"
+      ],
+      "c": 0,
+      "x": "Activation: expressing readiness. Mobilizing language signals that a person is actively resolving, preparing, or taking concrete steps toward execution.",
+      "ok": "Exactly.",
+      "no": "Check readiness against wanting."
+    },
+    {
+      "id": "mi-006",
+      "type": "mc",
+      "concept": "reflections",
+      "to_confirm": ["concept"],
+      "source_url": "https://app.notion.com/p/41ada0eb6b0e814ab168f06fa71da7c6",
+      "q": "What makes a reflection complex?",
+      "o": [
+        "It repeats their exact words back, like a flat mirror",
+        "It shows the underlying meaning, value, or emotion, like a magnifying glass",
+        "It asks a question to check what they meant",
+        "It gathers the themes of the whole session"
+      ],
+      "c": 1,
+      "x": "A complex reflection homes in on a small, maybe hidden detail so they can finally see it clearly. A reflection is always a declarative statement, never a question.",
+      "ok": "Magnifying glass, yes.",
+      "no": "Mirror or magnifying glass?"
+    },
+    {
+      "id": "mi-007",
+      "type": "mc",
+      "concept": "reflections",
+      "to_confirm": ["concept"],
+      "source_url": "https://app.notion.com/p/41ada0eb6b0e814ab168f06fa71da7c6",
+      "q": "What's your reflection-to-question ratio?",
+      "o": [
+        "One reflection for every question",
+        "Two reflections for every question, about half of them complex",
+        "Two questions for every reflection",
+        "Three reflections for every question, all complex"
+      ],
+      "c": 1,
+      "x": "The 2-1 practice. The experts are doing a lot more stating than asking.",
+      "ok": "2 to 1.",
+      "no": "The experts state more than they ask."
+    },
+    {
+      "id": "mi-008",
+      "type": "mc",
+      "concept": "elicit-provide-elicit",
+      "to_confirm": ["concept"],
+      "source_url": "https://app.notion.com/p/41ada0eb6b0e814ab168f06fa71da7c6",
+      "q": "What is the order of Elicit, Provide, Elicit in the room?",
+      "o": [
+        "Give clinical information, ask what they feel, then correct the pose",
+        "Ask what they feel, give a tiny precise piece of clinical information, then ask how it changes their experience",
+        "Ask what they feel, reflect it back, then summarize the class",
+        "Demonstrate, cue the shape, then ask if it feels better"
+      ],
+      "c": 1,
+      "x": "In one breath: “Notice what is holding you up. For most people, that's the standing glute. See if you can find it.” The student's body makes the case for the change.",
+      "ok": "That's the sequence.",
+      "no": "Start with what they notice."
+    },
+    {
+      "id": "mi-009",
+      "type": "mc",
+      "concept": "four-processes",
+      "to_confirm": ["concept"],
+      "source_url": "https://app.notion.com/p/41ada0eb6b0e814ab168f06fa71da7c6",
+      "q": "In your four processes house analogy, which process is the roof?",
+      "o": ["Engaging", "Focusing", "Evoking", "Planning"],
+      "c": 3,
+      "x": "Engaging is the foundation, focusing is the framing, evoking is the wiring and plumbing, and planning is the roof. You can go back a step anytime; engaging runs the whole time.",
+      "ok": "Roof is planning.",
+      "no": "Build it from the foundation up."
+    },
+    {
+      "id": "mi-010",
+      "type": "mc",
+      "concept": "when-to-put-it-down",
+      "to_confirm": ["concept"],
+      "source_url": "https://app.notion.com/p/41ada0eb6b0e814ab168f06fa71da7c6",
+      "q": "If MI is the steering wheel, what is direct cueing?",
+      "o": ["The GPS", "The emergency brake", "The spring", "The magnifying glass"],
+      "c": 1,
+      "x": "Do not use MI when there's an actual risk in the room. Safety is the number one priority. You cannot drive a car by pulling the emergency brake every 20 minutes.",
+      "ok": "Emergency brake.",
+      "no": "That's a different analogy."
+    }
+  ]
+}

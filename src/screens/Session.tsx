@@ -1,0 +1,89 @@
+// A review session: one card at a time, then a short summary.
+import { useState } from 'react';
+import { FlipCard } from '../cards/FlipCard';
+import { McCard } from '../cards/McCard';
+import type { CardProps } from '../cards/shared';
+import type { QueueItem } from '../core/queue';
+import { cardTypeOf, type Grade } from '../core/types';
+import { useApp } from '../state';
+import { playChime } from '../ui/sound';
+
+interface Props {
+  items: QueueItem[];
+  mode: 'due' | 'practice';
+  title: string;
+  onExit: () => void;
+}
+
+export function Session({ items, mode: startMode, title, onExit }: Props) {
+  const { record, settings, stats } = useApp();
+  const [queue, setQueue] = useState(items);
+  const [mode, setMode] = useState(startMode);
+  const [index, setIndex] = useState(0);
+  const [missed, setMissed] = useState<QueueItem[]>([]);
+  const [tally, setTally] = useState({ answered: 0, right: 0, xp: 0 });
+
+  const item = queue[index];
+  const finished = index >= queue.length;
+
+  async function onGrade(grade: Grade) {
+    if (grade > 1 && settings.sound) playChime();
+    if (grade === 1) setMissed((m) => [...m, item]);
+    const xp = await record(item, grade, mode);
+    setTally((t) => ({ answered: t.answered + 1, right: t.right + (grade > 1 ? 1 : 0), xp: t.xp + xp }));
+    return xp;
+  }
+
+  function oneMoreLook() {
+    setQueue(missed);
+    setMissed([]);
+    setMode('practice');
+    setIndex(0);
+  }
+
+  if (finished) {
+    return (
+      <div className="screen session">
+        <h1>Session done</h1>
+        <div className="panel center animate" style={{ marginTop: 16 }}>
+          <div className="big">+{tally.xp} XP</div>
+          <p className="muted num">
+            {tally.right} of {tally.answered} recalled · {stats.streak.current}-day streak
+          </p>
+        </div>
+        {missed.length > 0 && (
+          <div className="panel">
+            <p style={{ marginTop: 0 }}>
+              You missed {missed.length} {missed.length === 1 ? 'card' : 'cards'}. They come back on their own soon.
+              A second look now helps them stick (practice, no XP).
+            </p>
+            <button className="btn block" onClick={oneMoreLook}>One more look</button>
+          </div>
+        )}
+        <button className="btn primary block" style={{ marginTop: 16 }} onClick={onExit}>Done</button>
+      </div>
+    );
+  }
+
+  const props: CardProps = { item, mode, onGrade, onNext: () => setIndex((i) => i + 1) };
+  const type = cardTypeOf(item.card);
+
+  return (
+    <div className="screen session">
+      <div className="progress-line">
+        <button className="btn quiet" style={{ paddingLeft: 0 }} onClick={onExit}>← End</button>
+        <span>{mode === 'practice' ? 'Practice · ' : ''}{title}</span>
+        <span className="num">{index + 1} / {queue.length}</span>
+      </div>
+      <div className="bar" aria-hidden="true"><i style={{ width: `${(index / queue.length) * 100}%` }} /></div>
+      {type === 'mc' && <McCard key={`${index}-${item.card.id}`} {...props} />}
+      {type === 'flip' && <FlipCard key={`${index}-${item.card.id}`} {...props} />}
+      {type !== 'mc' && type !== 'flip' && (
+        <div className="card">
+          <p>This is a {type} card, which arrives in a later phase.</p>
+          <button className="btn block" onClick={props.onNext}>Skip</button>
+        </div>
+      )}
+    </div>
+  );
+}
