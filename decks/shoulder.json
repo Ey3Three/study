@@ -3,6 +3,680 @@
   "title": "Shoulder anatomy",
   "version": 1,
   "source_url": "GAP",
-  "concepts": [],
-  "cards": []
+  "concepts": [
+    {
+      "id": "joints",
+      "label": "Joints"
+    },
+    {
+      "id": "scapular-movements",
+      "label": "Scapular movements"
+    },
+    {
+      "id": "rotator-cuff",
+      "label": "Rotator cuff"
+    },
+    {
+      "id": "scapular-muscles",
+      "label": "Scapular muscles"
+    },
+    {
+      "id": "ball-and-socket",
+      "label": "Ball-and-socket movers"
+    },
+    {
+      "id": "upper-arm",
+      "label": "Upper arm muscles"
+    }
+  ],
+  "cards": [
+    {
+      "id": "sh-001",
+      "type": "flip",
+      "concept": "joints",
+      "front": "How many joints make up each shoulder?",
+      "back": "Four. Three are \"true\" anatomical joints and one is a functional joint (the scapulothoracic joint).",
+      "x": "Arm and Shoulder Anatomy.pdf / Module 3 - Part 3 Our Anatomy.pdf / Shoulder Anatomy Quest: Level 1: \"Three of these joints are \"true\" joints and one of them is not a \"true\" joint, but it's a joint nonetheless.\""
+    },
+    {
+      "id": "sh-002",
+      "type": "flip",
+      "concept": "joints",
+      "front": "Which bones meet at the sternoclavicular (SC) joint?",
+      "back": "The sternum (breastbone) and the clavicle (collarbone).",
+      "x": "Arm and Shoulder Anatomy.pdf / Module 3 - Part 3 Our Anatomy.pdf / Shoulder Anatomy Quest: Level 1: \"Sternoclavicular (SC) joint: Where the sternum (breastbone) and clavicle meet\""
+    },
+    {
+      "id": "sh-003",
+      "type": "flip",
+      "concept": "joints",
+      "front": "Which bones meet at the acromioclavicular (AC) joint?",
+      "back": "The clavicle (collarbone) and the scapula (shoulder blade).",
+      "x": "Arm and Shoulder Anatomy.pdf / Module 3 - Part 3 Our Anatomy.pdf / Shoulder Anatomy Quest: Level 1: \"Acromioclavicular (AC) joint: Where the clavicle and scapula meet\""
+    },
+    {
+      "id": "sh-004",
+      "type": "flip",
+      "concept": "joints",
+      "front": "Which bones meet at the glenohumeral (GH) joint?",
+      "back": "The humerus (upper arm bone) and the scapula (shoulder blade). The GH joint is the ball-and-socket joint.",
+      "x": "Arm and Shoulder Anatomy.pdf / Module 3 - Part 3 Our Anatomy.pdf / Shoulder Anatomy Quest: Level 1: \"Glenohumeral (GH) joint: Where the humerus and scapula meet\" Arm and Shoulder Anatomy.pdf: \"Its' primary function is to move the ball within the socket (GH)\""
+    },
+    {
+      "id": "sh-005",
+      "type": "flip",
+      "concept": "joints",
+      "front": "What meets at the scapulothoracic (ST) joint?",
+      "back": "The scapula (shoulder blade) and the thorax (rib cage).",
+      "x": "Arm and Shoulder Anatomy.pdf / Module 3 - Part 3 Our Anatomy.pdf / Shoulder Anatomy Quest: Level 1: \"The scapulothoracic joint (where the scapula and the thorax meet)\""
+    },
+    {
+      "id": "sh-006",
+      "type": "flip",
+      "concept": "joints",
+      "front": "What makes a joint a \"true\" joint?",
+      "back": "Two or more bones meet.",
+      "x": "Arm and Shoulder Anatomy.pdf / Module 3 - Part 3 Our Anatomy.pdf / Shoulder Anatomy Quest: Level 1: \"As a reminder, a joint is where two or more bones meet. This is the criteria for a \"true\" joint.\""
+    },
+    {
+      "id": "sh-007",
+      "type": "flip",
+      "concept": "joints",
+      "front": "Which three shoulder joints are \"true\" joints?",
+      "back": "Sternoclavicular (SC), acromioclavicular (AC), and glenohumeral (GH).",
+      "x": "Arm and Shoulder Anatomy.pdf / Module 3 - Part 3 Our Anatomy.pdf / Shoulder Anatomy Quest: Level 1: \"One of the four shoulder joints (the scapulothoracic joint) doesn't meet this criteria because there's a thin sheet of muscle that is between the scapula and thorax.\""
+    },
+    {
+      "id": "sh-008",
+      "type": "flip",
+      "concept": "joints",
+      "front": "Why is the scapulothoracic joint left out of the \"true\" joints?",
+      "back": "A thin sheet of muscle sits between the scapula and the thorax.",
+      "x": "Arm and Shoulder Anatomy.pdf / Module 3 - Part 3 Our Anatomy.pdf / Shoulder Anatomy Quest: Level 1: \"One of the four shoulder joints (the scapulothoracic joint) doesn't meet this criteria because there's a thin sheet of muscle that is between the scapula and thorax.\""
+    },
+    {
+      "id": "sh-009",
+      "type": "flip",
+      "concept": "joints",
+      "front": "Why is the scapulothoracic joint still counted as a joint?",
+      "back": "It functions like one.",
+      "x": "Arm and Shoulder Anatomy.pdf / Module 3 - Part 3 Our Anatomy.pdf / Shoulder Anatomy Quest: Level 1: \"Moving forward, though, we're going to consider this a joint because, well, it functions exactly like one.\""
+    },
+    {
+      "id": "sh-010",
+      "type": "flip",
+      "concept": "scapular-movements",
+      "front": "Name the six primary directions the scapula moves in.",
+      "back": "Elevation, depression, protraction, retraction, upward rotation, downward rotation.",
+      "x": "Arm and Shoulder Anatomy.pdf: \"lift up (elevation)\" / \"lower down (depression)\" / \"away from each other (protraction)\" / \"toward each other (retraction)\" / \"rotate upward (upward or lateral rotation)\" / \"rotate downward (downward or medial rotation)\""
+    },
+    {
+      "id": "sh-011",
+      "type": "flip",
+      "concept": "scapular-movements",
+      "front": "What is scapular elevation?",
+      "back": "The scapula slides upward in the vertical plane. The shoulder shrug.",
+      "x": "JEM Anatomy & Biomechanics 2: \"Elevation shoulder shrug, scapula moves superiorly,upward.\" leslie-kaminoff-amy-matthews-yoga-anatomy-second-edition.pdf: \"Sliding of the scapula upward in the vertical plane.\""
+    },
+    {
+      "id": "sh-012",
+      "type": "flip",
+      "concept": "scapular-movements",
+      "front": "What is scapular depression?",
+      "back": "The scapula slides downward in the vertical plane.",
+      "x": "JEM Anatomy & Biomechanics 2: \"Depression scapula moves inferiorly, downward\" leslie-kaminoff-amy-matthews-yoga-anatomy-second-edition.pdf: \"Sliding of the scapula downward in the vertical plane.\""
+    },
+    {
+      "id": "sh-013",
+      "type": "flip",
+      "concept": "scapular-movements",
+      "front": "What is scapular protraction, and what is its other name?",
+      "back": "Also called abduction. The scapula moves anterolaterally along the thoracic wall, away from the spine, which wraps it toward the front of the body.",
+      "x": "JEM Anatomy & Biomechanics 2: \"Protraction The anterolateral movement of the scapula along the thoracic wall, away from the spine.\" leslie-kaminoff-amy-matthews-yoga-anatomy-second-edition.pdf: \"Movement in the horizontal plane away from the spine, which ends up wrapping the scapula toward the front of the body.\""
+    },
+    {
+      "id": "sh-014",
+      "type": "flip",
+      "concept": "scapular-movements",
+      "front": "What is scapular retraction, and what is its other name?",
+      "back": "Also called adduction. The scapula moves posterolaterally along the thoracic wall, toward the spine, which draws the shoulder blades toward each other in the back.",
+      "x": "JEM Anatomy & Biomechanics 2: \"Retraction The posterolateral movement of the scapula along the thoracic wall, towards the spine.\" leslie-kaminoff-amy-matthews-yoga-anatomy-second-edition.pdf: \"Movement in the horizontal plane toward the spine, which ends up drawing the scapulae toward each other in the back.\""
+    },
+    {
+      "id": "sh-015",
+      "type": "flip",
+      "concept": "scapular-movements",
+      "front": "What happens in upward (lateral) rotation of the scapula, and when does it occur?",
+      "back": "The glenoid fossa faces upward and the inferior angle moves laterally and up. It occurs when the arm reaches overhead.",
+      "x": "JEM Anatomy & Biomechanics 2: \"Upward Rotation inferior angle of the scapula translates latero-superiorly, occurs when the arm is reached overhead\" leslie-kaminoff-amy-matthews-yoga-anatomy-second-edition.pdf: \"Rotation of the scapula in the vertical plane in such a way that the glenoid fossa faces upward and the inferior angle moves laterally to the side.\""
+    },
+    {
+      "id": "sh-016",
+      "type": "flip",
+      "concept": "scapular-movements",
+      "front": "What happens in downward (medial) rotation of the scapula, and when does it occur?",
+      "back": "The glenoid fossa faces downward and the inferior angle moves medially toward the spine. It occurs when the arm returns to the side.",
+      "x": "JEM Anatomy & Biomechanics 2: \"Downward Rotation inferior angle of the scapula translates medio-inferiorly and returns back to resting position, occurs when arm returns back to side\" leslie-kaminoff-amy-matthews-yoga-anatomy-second-edition.pdf: \"Rotation of the scapula in the vertical plane in such a way that the glenoid fossa faces downward and the inferior angle moves medially toward the spine.\""
+    },
+    {
+      "id": "sh-017",
+      "type": "flip",
+      "concept": "scapular-movements",
+      "front": "Beyond the six directions, which two scapular tilts do your sources name?",
+      "back": "Forward tilting (pectoralis minor helps) and lateral tilting.",
+      "x": "Arm and Shoulder Anatomy.pdf: \"Helps with forward tilting, protraction & depression of scapula\" Shoulders - Part 4 Our Injury Management 1.pdf: \"Similarly, the scapulae may be slightly tilting laterally.\""
+    },
+    {
+      "id": "sh-018",
+      "type": "flip",
+      "concept": "scapular-movements",
+      "front": "In which poses does the scapula tilt laterally?",
+      "back": "Binding poses.",
+      "x": "GAP"
+    },
+    {
+      "id": "sh-019",
+      "type": "flip",
+      "concept": "rotator-cuff",
+      "front": "Which four muscles make up the rotator cuff?",
+      "back": "Supraspinatus, infraspinatus, teres minor, and subscapularis.",
+      "x": "GAP"
+    },
+    {
+      "id": "sh-020",
+      "type": "flip",
+      "concept": "rotator-cuff",
+      "front": "Where does the rotator cuff sit, and what does it do?",
+      "back": "It surrounds the head of the humerus on three sides to stabilize the glenohumeral (ball-and-socket) joint and guide shoulder rotation.",
+      "x": "GAP"
+    },
+    {
+      "id": "sh-021",
+      "type": "flip",
+      "concept": "rotator-cuff",
+      "front": "Where does the supraspinatus live (origin)?",
+      "back": "In the fossa (groove) above the scapular spine.",
+      "x": "Arm and Shoulder Anatomy.pdf / Module 3 - Part 3 Our Anatomy.pdf: \"Supraspinatus Lives in fossa (groove) above the scapular spine.\""
+    },
+    {
+      "id": "sh-022",
+      "type": "flip",
+      "concept": "rotator-cuff",
+      "front": "Where does the supraspinatus attach on the humerus?",
+      "back": "The top of the humerus, at the greater tuberosity.",
+      "x": "Arm and Shoulder Anatomy.pdf: \"...and attaches to the top of the humerus.\" TENDINOPATHY CLINICAL PRACTICE GUIDELINE: \"Supraspinatus | Greater tuberosity\""
+    },
+    {
+      "id": "sh-023",
+      "type": "flip",
+      "concept": "rotator-cuff",
+      "front": "What bony arch does the supraspinatus run under?",
+      "back": "The acromion process.",
+      "x": "Arm and Shoulder Anatomy.pdf / Module 3 - Part 3 Our Anatomy.pdf: \"Runs under the acromion process (the arch) and attaches to the top of the humerus.\""
+    },
+    {
+      "id": "sh-024",
+      "type": "flip",
+      "concept": "rotator-cuff",
+      "front": "What does the supraspinatus do?",
+      "back": "Assists with arm elevation.",
+      "x": "Arm and Shoulder Anatomy.pdf / Module 3 - Part 3 Our Anatomy.pdf: \"Assists with arm elevation.\""
+    },
+    {
+      "id": "sh-025",
+      "type": "flip",
+      "concept": "rotator-cuff",
+      "front": "Where does the infraspinatus live (origin)?",
+      "back": "On the back of the scapula, below the scapular spine.",
+      "x": "Arm and Shoulder Anatomy.pdf / Module 3 - Part 3 Our Anatomy.pdf: \"Infraspinatus Lives on the back of the scapula below the scapular spine.\""
+    },
+    {
+      "id": "sh-026",
+      "type": "flip",
+      "concept": "rotator-cuff",
+      "front": "Where does the infraspinatus attach on the humerus?",
+      "back": "The back of the humerus.",
+      "x": "Arm and Shoulder Anatomy.pdf / Module 3 - Part 3 Our Anatomy.pdf: \"Attaches to the back of the humerus.\""
+    },
+    {
+      "id": "sh-027",
+      "type": "flip",
+      "concept": "rotator-cuff",
+      "front": "What is the infraspinatus's primary action?",
+      "back": "External rotation.",
+      "x": "Arm and Shoulder Anatomy.pdf / Module 3 - Part 3 Our Anatomy.pdf: \"Is primarily an external rotator.\""
+    },
+    {
+      "id": "sh-028",
+      "type": "flip",
+      "concept": "rotator-cuff",
+      "front": "What is the line of pull of the infraspinatus?",
+      "back": "GAP",
+      "x": "GAP"
+    },
+    {
+      "id": "sh-029",
+      "type": "flip",
+      "concept": "rotator-cuff",
+      "front": "Where does the teres minor live (origin)?",
+      "back": "On the back of the scapula, below the scapular spine.",
+      "x": "Arm and Shoulder Anatomy.pdf / Module 3 - Part 3 Our Anatomy.pdf: \"Teres Minor Also lives on the back of the Scapula below the scapular spine.\""
+    },
+    {
+      "id": "sh-030",
+      "type": "flip",
+      "concept": "rotator-cuff",
+      "front": "Where does the teres minor attach on the humerus?",
+      "back": "The back of the humerus.",
+      "x": "Arm and Shoulder Anatomy.pdf / Module 3 - Part 3 Our Anatomy.pdf: \"Attaches to the back of the humerus.\""
+    },
+    {
+      "id": "sh-031",
+      "type": "flip",
+      "concept": "rotator-cuff",
+      "front": "What is the teres minor's primary action?",
+      "back": "External rotation.",
+      "x": "Arm and Shoulder Anatomy.pdf / Module 3 - Part 3 Our Anatomy.pdf: \"Is primarily an external rotator.\""
+    },
+    {
+      "id": "sh-032",
+      "type": "flip",
+      "concept": "rotator-cuff",
+      "front": "What is the line of pull of the teres minor?",
+      "back": "GAP",
+      "x": "GAP"
+    },
+    {
+      "id": "sh-033",
+      "type": "flip",
+      "concept": "rotator-cuff",
+      "front": "Which two muscles both live on the back of the scapula below the scapular spine, attach to the back of the humerus, and are primarily external rotators?",
+      "back": "Infraspinatus and teres minor.",
+      "x": "Arm and Shoulder Anatomy.pdf / Module 3 - Part 3 Our Anatomy.pdf: \"Infraspinatus Lives on the back of the scapula below the scapular spine. Attaches to the back of the humerus. Is primarily an external rotator.\" / \"Teres Minor Also lives on the back of the Scapula below the scapular spine. Attaches to the back of the humerus. Is primarily an external rotator.\""
+    },
+    {
+      "id": "sh-034",
+      "type": "flip",
+      "concept": "rotator-cuff",
+      "front": "Where does the subscapularis live (origin)?",
+      "back": "On the anterior (front) face of the scapula.",
+      "x": "Arm and Shoulder Anatomy.pdf / Module 3 - Part 3 Our Anatomy.pdf: \"Subscapularis: Lives on the anterior face of the scapula...\""
+    },
+    {
+      "id": "sh-035",
+      "type": "flip",
+      "concept": "rotator-cuff",
+      "front": "Where does the subscapularis attach on the humerus?",
+      "back": "The anterior (front) side of the humerus.",
+      "x": "Arm and Shoulder Anatomy.pdf / Module 3 - Part 3 Our Anatomy.pdf: \"...and connects to the anterior side of the humerus.\""
+    },
+    {
+      "id": "sh-036",
+      "type": "flip",
+      "concept": "rotator-cuff",
+      "front": "What two jobs does the subscapularis do?",
+      "back": "Stabilizes the GH joint and internally rotates the humerus.",
+      "x": "Arm and Shoulder Anatomy.pdf / Module 3 - Part 3 Our Anatomy.pdf: \"In addition to providing GH stabilization the subscapularis internally rotates the humerus.\""
+    },
+    {
+      "id": "sh-037",
+      "type": "flip",
+      "concept": "rotator-cuff",
+      "front": "What is the line of pull of the subscapularis?",
+      "back": "GAP",
+      "x": "GAP"
+    },
+    {
+      "id": "sh-038",
+      "type": "flip",
+      "concept": "scapular-muscles",
+      "front": "How many parts make up the trapezius? Name them.",
+      "back": "One muscle with three parts: upper, middle, and lower fibers.",
+      "x": "Arm and Shoulder Anatomy.pdf / Module 3 - Part 3 Our Anatomy.pdf: \"The trapezius is one muscle that is comprised of three parts...\""
+    },
+    {
+      "id": "sh-039",
+      "type": "flip",
+      "concept": "scapular-muscles",
+      "front": "What do the upper trapezius fibers connect?",
+      "back": "The lateral border of the clavicle to the cervical spine and occiput.",
+      "x": "Arm and Shoulder Anatomy.pdf / Module 3 - Part 3 Our Anatomy.pdf: \"The upper fibers of the trapezius connect the lateral border of the clavicle to the cervical spine and occiput.\""
+    },
+    {
+      "id": "sh-040",
+      "type": "flip",
+      "concept": "scapular-muscles",
+      "front": "What do the upper trapezius fibers do?",
+      "back": "Elevate the scapula and assist with lateral (upward) rotation of the scapula.",
+      "x": "Arm and Shoulder Anatomy.pdf: \"The upper fibers... primary function is to elevate the scapula and assist with lateral rotation of the scapula.\""
+    },
+    {
+      "id": "sh-041",
+      "type": "flip",
+      "concept": "scapular-muscles",
+      "front": "Where do the middle trapezius fibers run?",
+      "back": "Between the scapula and the spine.",
+      "x": "Arm and Shoulder Anatomy.pdf / Module 3 - Part 3 Our Anatomy.pdf: \"The middle fibers of the trapezius run between the scapula and the spine.\""
+    },
+    {
+      "id": "sh-042",
+      "type": "flip",
+      "concept": "scapular-muscles",
+      "front": "What do the middle trapezius fibers do?",
+      "back": "Retract and stabilize the scapula.",
+      "x": "Arm and Shoulder Anatomy.pdf: \"The middle fibers... dominant action is to retract and stabilize the scapula...\""
+    },
+    {
+      "id": "sh-043",
+      "type": "flip",
+      "concept": "scapular-muscles",
+      "front": "What do the lower trapezius fibers connect?",
+      "back": "The scapula to the lower thoracic spine and thoracolumbar fascia.",
+      "x": "Arm and Shoulder Anatomy.pdf / Module 3 - Part 3 Our Anatomy.pdf: \"The lower fibers... connect the scapula to the lower thoracic spine and thoracolumbar fascia.\""
+    },
+    {
+      "id": "sh-044",
+      "type": "flip",
+      "concept": "scapular-muscles",
+      "front": "What do the lower trapezius fibers do?",
+      "back": "Draw the scapula downward (depression).",
+      "x": "Arm and Shoulder Anatomy.pdf: \"The lower fibers... draw the scapula downward...\""
+    },
+    {
+      "id": "sh-045",
+      "type": "flip",
+      "concept": "scapular-muscles",
+      "front": "Which trapezius fibers rotate the scapula upward, and which muscle joins them?",
+      "back": "The upper and lower fibers work together, along with the serratus anterior.",
+      "x": "Arm and Shoulder Anatomy.pdf: \"The upper and lower fibers of the trapezius work together to rotate the scapula upward (along with the serratus anterior).\""
+    },
+    {
+      "id": "sh-046",
+      "type": "flip",
+      "concept": "scapular-muscles",
+      "front": "Where are the rhomboids (major and minor)?",
+      "back": "In the upper back between the shoulder blades, running between the scapula and the spine.",
+      "x": "JEM Anatomy & Biomechanics 2: \"Rhomboids: major & minor located in upper back between shoulder blades\" Arm and Shoulder Anatomy.pdf: \"run between the scapula and the spine\""
+    },
+    {
+      "id": "sh-047",
+      "type": "flip",
+      "concept": "scapular-muscles",
+      "front": "Where exactly do rhomboid major and minor attach on the spine and on the scapula?",
+      "back": "GAP",
+      "x": "GAP"
+    },
+    {
+      "id": "sh-048",
+      "type": "flip",
+      "concept": "scapular-muscles",
+      "front": "What three things do the rhomboids do?",
+      "back": "Stabilize the scapula, retract the scapula, and assist with medial (downward) rotation of the scapula.",
+      "x": "Arm and Shoulder Anatomy.pdf: \"Rhomboids stabilize the scapula, retract the scapula and assist with medial rotation of the scapula.\""
+    },
+    {
+      "id": "sh-049",
+      "type": "flip",
+      "concept": "scapular-muscles",
+      "front": "What does the levator scapulae connect?",
+      "back": "The top inner border of the scapula to the transverse processes of the cervical spine.",
+      "x": "Arm and Shoulder Anatomy.pdf / Module 3 - Part 3 Our Anatomy.pdf: \"Levator Scapula Runs from top inner border of the scapula to the transverse processes of the cervical spine...\""
+    },
+    {
+      "id": "sh-050",
+      "type": "flip",
+      "concept": "scapular-muscles",
+      "front": "What two actions does the levator scapulae produce?",
+      "back": "Lateral flexion of the neck and elevation of the scapula.",
+      "x": "Arm and Shoulder Anatomy.pdf / Module 3 - Part 3 Our Anatomy.pdf: \"Produces lateral flexion of the neck and elevation of scapula.\""
+    },
+    {
+      "id": "sh-051",
+      "type": "flip",
+      "concept": "scapular-muscles",
+      "front": "Where does the serratus anterior sit?",
+      "back": "On the lateral chest wall.",
+      "x": "GAP"
+    },
+    {
+      "id": "sh-052",
+      "type": "flip",
+      "concept": "scapular-muscles",
+      "front": "Where does the serratus anterior attach on the ribs and on the scapula?",
+      "back": "GAP",
+      "x": "GAP"
+    },
+    {
+      "id": "sh-053",
+      "type": "flip",
+      "concept": "scapular-muscles",
+      "front": "What stabilizing job does the serratus anterior do?",
+      "back": "Stabilizes the scapula against the chest wall and prevents winging.",
+      "x": "JEM Anatomy & Biomechanics 2: \"Serratus Anterior | Stabilizes scapula against chest wall | Prevents winging, Protraction\""
+    },
+    {
+      "id": "sh-054",
+      "type": "flip",
+      "concept": "scapular-muscles",
+      "front": "Which two scapular movements does the serratus anterior produce?",
+      "back": "Protraction and lateral (upward) rotation.",
+      "x": "Arm and Shoulder Anatomy.pdf: \"Serratus Anterior Protraction & lateral rotation of scapula\""
+    },
+    {
+      "id": "sh-055",
+      "type": "flip",
+      "concept": "scapular-muscles",
+      "front": "What does the pectoralis minor connect?",
+      "back": "The ribs (3rd through 5th) to the scapula at the coracoid process.",
+      "x": "Arm and Shoulder Anatomy.pdf: \"Pectoralis Minor Connects ribs to scapula at coracoid process\" leslie-kaminoff-amy-matthews-yoga-anatomy-second-edition.pdf: \"3rd through 5th ribs\""
+    },
+    {
+      "id": "sh-056",
+      "type": "flip",
+      "concept": "scapular-muscles",
+      "front": "What does the pectoralis minor do to the scapula?",
+      "back": "Helps with forward tilting, protraction, and depression, drawing the scapula in, forward, and down against the rib cage.",
+      "x": "Arm and Shoulder Anatomy.pdf: \"Helps with forward tilting, protraction & depression of scapula\" JEM Anatomy & Biomechanics 2: \"drawing it in, forward and down against the rib cage.\""
+    },
+    {
+      "id": "sh-057",
+      "type": "flip",
+      "concept": "ball-and-socket",
+      "front": "What do the primary ball-and-socket muscles connect, and what do they power?",
+      "back": "These larger superficial muscles connect the torso and shoulder girdle to the humerus to power major arm actions.",
+      "x": "GAP"
+    },
+    {
+      "id": "sh-058",
+      "type": "flip",
+      "concept": "ball-and-socket",
+      "front": "Name the three parts of the deltoid.",
+      "back": "Anterior deltoid, lateral deltoid, posterior deltoid.",
+      "x": "Arm and Shoulder Anatomy.pdf / Module 3 - Part 3 Our Anatomy.pdf: \"The deltoids are a large muscle that are comprised of three parts--the anterior deltoid, the lateral deltoid, and the posterior deltoid...\""
+    },
+    {
+      "id": "sh-059",
+      "type": "flip",
+      "concept": "ball-and-socket",
+      "front": "Where do the deltoids originate?",
+      "back": "Around the circumference of the clavicle and scapular spine.",
+      "x": "Arm and Shoulder Anatomy.pdf / Module 3 - Part 3 Our Anatomy.pdf: \"The deltoids originate around the circumference of the clavicle and scapular spine.\""
+    },
+    {
+      "id": "sh-060",
+      "type": "flip",
+      "concept": "ball-and-socket",
+      "front": "Where do the deltoids insert?",
+      "back": "The lateral humerus, about 1/3 of the way down the shaft.",
+      "x": "Arm and Shoulder Anatomy.pdf / Module 3 - Part 3 Our Anatomy.pdf: \"They insert in the lateral portion of the humerus approximately 1/3 down the shaft.\""
+    },
+    {
+      "id": "sh-061",
+      "type": "flip",
+      "concept": "ball-and-socket",
+      "front": "Which deltoid fibers work when you take the arm out to the side (abduction)?",
+      "back": "All of them.",
+      "x": "Arm and Shoulder Anatomy.pdf: \"When you take the arm out to the side (abduction), you use all the fibers...\""
+    },
+    {
+      "id": "sh-062",
+      "type": "flip",
+      "concept": "ball-and-socket",
+      "front": "What does the anterior deltoid do?",
+      "back": "Flexes the shoulder and internally rotates the GH joint.",
+      "x": "Arm and Shoulder Anatomy.pdf: \"the anterior deltoids flex the shoulders... and internally rotate the GH...\""
+    },
+    {
+      "id": "sh-063",
+      "type": "flip",
+      "concept": "ball-and-socket",
+      "front": "What does the posterior deltoid do?",
+      "back": "Extends and externally rotates the GH joint.",
+      "x": "Arm and Shoulder Anatomy.pdf: \"posterior deltoid extends the GH... and externally rotates the GH\""
+    },
+    {
+      "id": "sh-064",
+      "type": "flip",
+      "concept": "ball-and-socket",
+      "front": "Name the three segments of the pectoralis major.",
+      "back": "Clavicular, sternal, and costal.",
+      "x": "Arm and Shoulder Anatomy.pdf / Module 3 - Part 3 Our Anatomy.pdf: \"These three segments are called the clavicular, sternal and costal segments\""
+    },
+    {
+      "id": "sh-065",
+      "type": "flip",
+      "concept": "ball-and-socket",
+      "front": "What is the primary function of the pectoralis major?",
+      "back": "To move the ball within the socket (the GH joint).",
+      "x": "Arm and Shoulder Anatomy.pdf / Module 3 - Part 3 Our Anatomy.pdf: \"pectoralis major is a shoulder muscle. Its' primary function is to move the ball within the socket (GH)...\""
+    },
+    {
+      "id": "sh-066",
+      "type": "flip",
+      "concept": "ball-and-socket",
+      "front": "What do all the pectoralis major fibers do together?",
+      "back": "Adduct and internally rotate the humerus.",
+      "x": "Arm and Shoulder Anatomy.pdf / Module 3 - Part 3 Our Anatomy.pdf: \"All of the fibers work together to adduct the humerus... and internally rotate the humerus...\""
+    },
+    {
+      "id": "sh-067",
+      "type": "flip",
+      "concept": "ball-and-socket",
+      "front": "What do the upper pectoralis major fibers do?",
+      "back": "Flex the GH joint and adduct the humerus in the horizontal plane.",
+      "x": "Arm and Shoulder Anatomy.pdf: \"The upper fibers flex the GH... and adduct the humerus in the horizontal plane.\""
+    },
+    {
+      "id": "sh-068",
+      "type": "flip",
+      "concept": "ball-and-socket",
+      "front": "What do the lower pectoralis major fibers do?",
+      "back": "Depress the arm and help extend the arm.",
+      "x": "Arm and Shoulder Anatomy.pdf: \"The lower fibers depress the arm... and help extend the arm\""
+    },
+    {
+      "id": "sh-069",
+      "type": "flip",
+      "concept": "ball-and-socket",
+      "front": "Where does the pectoralis major insert?",
+      "back": "The humeral tuberosity.",
+      "x": "TENDINOPATHY CLINICAL PRACTICE GUIDELINE: \"Pectoralis | Humeral tuberosity\""
+    },
+    {
+      "id": "sh-070",
+      "type": "flip",
+      "concept": "ball-and-socket",
+      "front": "Where does the latissimus dorsi originate?",
+      "back": "The last six thoracic vertebrae, the last three or four ribs, the thoracolumbar fascia, and the posterior iliac crest.",
+      "x": "Arm and Shoulder Anatomy.pdf / Module 3 - Part 3 Our Anatomy.pdf: \"The latissimus dorsi originates from the last six thoracic vertebrae to the last three or four ribs , thoracolumbar fascia, and the posterior iliac crest.\""
+    },
+    {
+      "id": "sh-071",
+      "type": "flip",
+      "concept": "ball-and-socket",
+      "front": "Where does the latissimus dorsi insert?",
+      "back": "The humerus, very close to the insertion of the pectoralis major.",
+      "x": "Arm and Shoulder Anatomy.pdf / Module 3 - Part 3 Our Anatomy.pdf: \"It inserts into the humerus bone very close to the insertion of the pectoralis major...\""
+    },
+    {
+      "id": "sh-072",
+      "type": "flip",
+      "concept": "ball-and-socket",
+      "front": "What three actions do the lats produce at the shoulder?",
+      "back": "Extension (especially when the arms begin in a flexed position), adduction, and internal rotation.",
+      "x": "Arm and Shoulder Anatomy.pdf: \"The lats extend the shoulder (especially when the arms begin in a flexed position)... The lats adduct the shoulder... and internally rotate the shoulder\""
+    },
+    {
+      "id": "sh-073",
+      "type": "flip",
+      "concept": "ball-and-socket",
+      "front": "How does the teres major relate to the latissimus dorsi?",
+      "back": "It does everything the lat does. It attaches to the scapula (in place of the spine, pelvis, and thoracolumbar fascia) and inserts into the humerus.",
+      "x": "Arm and Shoulder Anatomy.pdf: \"The teres major does everything the lat does... instead of attaching to the spine, pelvis and thoracolumbar fascia, the teres major attaches to the scapula.\" / \"inserts into the humerus\""
+    },
+    {
+      "id": "sh-074",
+      "type": "flip",
+      "concept": "ball-and-socket",
+      "front": "Describe the teres major and its three actions.",
+      "back": "A thick, triangular muscle on the posterior upper arm. Adduction, extension, and medial (internal) rotation.",
+      "x": "JEM Anatomy & Biomechanics 2: \"Teres major: thick, triangular-shaped muscle located on the posterior aspect of the upper arm | Adduction | Extension | Medial rotation\""
+    },
+    {
+      "id": "sh-075",
+      "type": "flip",
+      "concept": "upper-arm",
+      "front": "Where do the two heads of the biceps brachii run or start?",
+      "back": "The long head passes through the bicipital groove on the humerus. The short head originates on the coracoid process.",
+      "x": "Arm and Shoulder Anatomy.pdf / Module 3 - Part 3 Our Anatomy.pdf: \"The long head passes through the bicipital groove on the humerus; the short head originates on the coracoid process.\""
+    },
+    {
+      "id": "sh-076",
+      "type": "flip",
+      "concept": "upper-arm",
+      "front": "Where does the biceps brachii attach at the elbow?",
+      "back": "It crosses the elbow and attaches to the ulna and radius.",
+      "x": "Arm and Shoulder Anatomy.pdf / Module 3 - Part 3 Our Anatomy.pdf: \"...cross the elbow and attach to the ulna and radius.\""
+    },
+    {
+      "id": "sh-077",
+      "type": "flip",
+      "concept": "upper-arm",
+      "front": "What three actions does the biceps brachii produce?",
+      "back": "Flexes the elbow, supinates the forearm (turns it up), and flexes the shoulder (GH).",
+      "x": "Arm and Shoulder Anatomy.pdf: \"The biceps flex the elbow, supinate the forearm (turn the forearm up) and flex the shoulder (GH).\""
+    },
+    {
+      "id": "sh-078",
+      "type": "flip",
+      "concept": "upper-arm",
+      "front": "What does the long head of the triceps brachii do at the shoulder joint?",
+      "back": "Extends and adducts the shoulder joint.",
+      "x": "leslie-kaminoff-amy-matthews-yoga-anatomy-second-edition.pdf: \"To extend and adduct shoulder joint: Triceps brachii (long head)\""
+    },
+    {
+      "id": "sh-079",
+      "type": "flip",
+      "concept": "upper-arm",
+      "front": "Where does the long head of the triceps brachii attach?",
+      "back": "GAP",
+      "x": "GAP"
+    },
+    {
+      "id": "sh-080",
+      "type": "flip",
+      "concept": "upper-arm",
+      "front": "What does the coracobrachialis connect?",
+      "back": "The coracoid process of the scapula to the humerus.",
+      "x": "Arm and Shoulder Anatomy.pdf / leslie-kaminoff-amy-matthews-yoga-anatomy-second-edition.pdf: \"coracoid process\" / \"humerus\""
+    },
+    {
+      "id": "sh-081",
+      "type": "flip",
+      "concept": "upper-arm",
+      "front": "What does the coracobrachialis do at the shoulder joint?",
+      "back": "Stabilizes, flexes, and adducts the shoulder joint, alongside the rotator cuff and pectoralis major.",
+      "x": "leslie-kaminoff-amy-matthews-yoga-anatomy-second-edition.pdf: \"To stabilize, flex, and adduct shoulder joint: Rotator cuff, coracobrachialis, pectoralis major\""
+    }
+  ]
 }
