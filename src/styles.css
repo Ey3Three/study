@@ -272,3 +272,20 @@ h2 .pill { vertical-align: middle; font-family: var(--body); }
 .grinde li { padding: 8px 0; }
 .progress-line > * { white-space: nowrap; }
 .progress-line > span:nth-child(2) { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; text-align: center; }
+
+/* Guide and today's plan */
+.guide { display: flex; gap: 12px; align-items: flex-start; }
+.guide-avatar { flex: none; border: 0; background: none; padding: 0; cursor: pointer; border-radius: 50%; }
+.guide-avatar:disabled { cursor: default; }
+.guide-figure { display: block; animation: guide-bob 3.2s ease-in-out infinite; }
+.guide-eye { animation: guide-blink 5s infinite; transform-origin: center; transform-box: fill-box; }
+@keyframes guide-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+@keyframes guide-blink { 0%, 94%, 100% { transform: scaleY(1); } 96% { transform: scaleY(0.1); } }
+.guide-bubble { position: relative; flex: 1; background: var(--maroon-soft); border-radius: 14px; padding: 12px 14px; font-size: 15px; line-height: 1.45; }
+.guide-bubble::before { content: ''; position: absolute; left: -7px; top: 22px; border: 7px solid transparent; border-left: 0; border-right-color: var(--maroon-soft); }
+.plan { margin-bottom: 12px; }
+.plan-steps { margin: 14px 0 0; padding-left: 22px; }
+.plan-steps li { margin-bottom: 10px; }
+.plan-steps li::marker { color: var(--maroon); font-weight: 600; }
+.voice-row { display: flex; gap: 8px; align-items: center; margin: 8px 0; flex-wrap: wrap; }
+.btn.listening { border-color: var(--maroon); color: var(--maroon); }

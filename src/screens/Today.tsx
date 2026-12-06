@@ -4,12 +4,14 @@ import { addDays, dayKey, dayStart } from '../core/dates';
 import { interleave, isHeavyWeek, shuffle, type QueueItem } from '../core/queue';
 import { isBuilt } from '../core/types';
 import { isWeeklyReviewDay } from '../core/weekly';
+import { dailyPlan, type PlanStep } from '../core/plan';
 import { useApp } from '../state';
+import { Guide } from '../ui/Guide';
 
 const QUICK = 5;
 
-export function Today({ onStart, onOpenDecks, onOpenWeekly }: { onStart: (items: QueueItem[], title: string) => void; onOpenDecks: () => void; onOpenWeekly: () => void }) {
-  const { stats, queue, next7, settings, weekly } = useApp();
+export function Today({ onStart, onOpenDecks, onOpenWeekly }: { onStart: (items: QueueItem[], title: string, mode?: 'due' | 'practice') => void; onOpenDecks: () => void; onOpenWeekly: () => void }) {
+  const { stats, queue, next7, settings, weekly, decks, replayed, concepts } = useApp();
   const weeklyCount = weekly.deeper.length + weekly.upgrade.length + weekly.consolidate.length;
   const sunday = isWeeklyReviewDay(Date.now());
   const [extraNew, setExtraNew] = useState(false);
@@ -22,6 +24,7 @@ export function Today({ onStart, onOpenDecks, onOpenWeekly }: { onStart: (items:
   const lockedConcepts = new Set(queue.locked.map((i) => `${i.deck.id}/${i.card.concept}`)).size;
 
   const nextDay = next7.findIndex((n, i) => i > 0 && n > 0);
+  const plan = dailyPlan({ decks, progress: replayed.progress, scored: replayed.scored, queue, concepts, newToday, now: Date.now() });
 
   return (
     <div className="screen">
@@ -41,6 +44,8 @@ export function Today({ onStart, onOpenDecks, onOpenWeekly }: { onStart: (items:
             : 'Answer one card to start a streak.'}{' '}
         {streak.freezeAvailable ? 'Weekly freeze ready.' : 'Freeze used this week.'}
       </p>
+
+      <TodaysPlan steps={plan.steps} onStart={onStart} onOpenDecks={onOpenDecks} />
 
       {total > 0 ? (
         <div className="panel">
@@ -132,6 +137,52 @@ function WeekAhead({ counts }: { counts: number[] }) {
       <p className="muted small" style={{ margin: '8px 0 0' }}>
         {counts.reduce((a, b) => a + b, 0)} reviews already scheduled. Overdue cards count toward today.
       </p>
+    </div>
+  );
+}
+
+function TodaysPlan({ steps, onStart, onOpenDecks }: {
+  steps: PlanStep[];
+  onStart: (items: QueueItem[], title: string, mode?: 'due' | 'practice') => void;
+  onOpenDecks: () => void;
+}) {
+  const mins = steps.reduce((a, s) => a + (s.minutes ?? 0), 0);
+  const say = steps.length
+    ? `Today's plan. ${steps.map((s, i) => `${i + 1}. ${s.title}.`).join(' ')}`
+    : 'You are clear for today. Practice any deck from Decks if you want more.';
+  return (
+    <div className="panel plan">
+      <Guide say={say}>
+        {steps.length ? (
+          <p style={{ margin: 0 }}>
+            Your plan for today: {steps.length} {steps.length === 1 ? 'step' : 'steps'}
+            {mins ? `, about ${mins} ${mins === 1 ? 'minute' : 'minutes'} of cards` : ''}. Tap me to hear it.
+          </p>
+        ) : (
+          <p style={{ margin: 0 }}>You're clear for today. Practice any deck from Decks if you want more.</p>
+        )}
+      </Guide>
+      {steps.length > 0 && (
+        <ol className="plan-steps">
+          {steps.map((s) => (
+            <li key={s.kind}>
+              <b>{s.title}</b>
+              {s.minutes ? <span className="muted small"> · about {s.minutes} min</span> : null}
+              <p className="muted small" style={{ margin: '2px 0 8px' }}>{s.detail}</p>
+              {s.items ? (
+                <button
+                  className="btn small"
+                  onClick={() => onStart(interleave(shuffle(s.items!)), s.title, s.kind === 'drill' ? 'practice' : 'due')}
+                >
+                  Start
+                </button>
+              ) : (
+                <button className="btn small" onClick={onOpenDecks}>Open Decks</button>
+              )}
+            </li>
+          ))}
+        </ol>
+      )}
     </div>
   );
 }

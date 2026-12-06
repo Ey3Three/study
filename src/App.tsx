@@ -44,7 +44,7 @@ export function App() {
     <div className="app">
       {tab === 'today' && !weeklyOpen && (
         <Today
-          onStart={(items, title) => setSession({ items, title, mode: 'due' })}
+          onStart={(items, title, mode = 'due') => setSession({ items, title, mode })}
           onOpenDecks={() => setTab('decks')}
           onOpenWeekly={() => setWeeklyOpen(true)}
         />
