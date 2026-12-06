@@ -202,7 +202,7 @@ Sync keeps devices in step through one private GitHub Gist.
 
 1. On GitHub, go to **Settings → Developer settings → Personal access tokens → Tokens (classic) → Generate new token**. Tick only **gist** and generate it.
 2. In the app on each device, go to **Settings → Sync between devices**, paste the token and tap **Save token**.
-3. Tap **Sync now** whenever you switch devices. Each device merges the other's answers, so nothing is lost even if both were used offline.
+3. The app then syncs on its own each time it opens or comes back on screen (at most every 5 minutes). **Sync now** still runs it by hand. Each device merges the other's answers, so nothing is lost even if both were used offline.
 
 The token stays on the device. It's never in a backup file or in this repository.
 
