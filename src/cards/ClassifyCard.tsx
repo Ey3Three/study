@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import type { ClassifyCard as Classify } from '../core/types';
 import { IconCheck, IconCross } from '../ui/icons';
-import { Hook, SourceLink, XpBadge, type CardProps } from './shared';
+import { Hook, SourceLink, Stamp, XpBadge, type CardProps } from './shared';
 
 export function ClassifyCard({ item, mode, onGrade, onNext }: CardProps) {
   const card = item.card as Classify;
@@ -33,6 +33,7 @@ export function ClassifyCard({ item, mode, onGrade, onNext }: CardProps) {
         })}
       </div>
 
+      {answered && <Stamp right={right} />}
       {answered && (
         <div className={`feedback ${right ? 'right animate' : 'wrong'}`} role="status">
           <div className="verdict">

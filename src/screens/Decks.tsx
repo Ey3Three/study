@@ -56,15 +56,34 @@ function useDeckNumbers(deck: Deck) {
 
 const stageLabel = (s: Stage) => STAGES.find((x) => x.id === s)!.label;
 
-/** One bar split by how many concepts sit at each stage. */
-function StageBar({ info }: { info: ConceptInfo[] }) {
+/** How full a concept's ring is: empty when new, filling through rookie as its cards hold, then ranger and retired. */
+export function ringFill(c: ConceptInfo): number {
+  if (c.stage === 'retired') return 1;
+  if (c.stage === 'ranger') return 0.8;
+  if (c.stage === 'rookie') return 0.2 + 0.45 * (c.playable.length ? c.steady / c.playable.length : 0);
+  return 0;
+}
+
+/** A small ring per concept, filled by its stage. */
+export function StageRing({ c, size = 22 }: { c: ConceptInfo; size?: number }) {
+  return (
+    <span
+      className={`ring st-${c.stage}`}
+      style={{ width: size, height: size, ['--fill' as string]: `${ringFill(c) * 360}deg` }}
+      title={`${c.label}: ${stageLabel(c.stage)}`}
+      aria-label={`${c.label}: ${stageLabel(c.stage)}`}
+      role="img"
+    />
+  );
+}
+
+/** Every concept in a deck as a row of rings, with the stage counts under it. */
+function RingStrip({ info }: { info: ConceptInfo[] }) {
   if (info.length === 0) return null;
   const counts = STAGES.map((s) => ({ ...s, n: info.filter((i) => i.stage === s.id).length }));
   return (
     <>
-      <div className="stage-bar" role="img" aria-label={counts.map((c) => `${c.n} ${c.label.toLowerCase()}`).join(', ')}>
-        {counts.map((c) => c.n > 0 && <i key={c.id} className={`st-${c.id}`} style={{ flexGrow: c.n }} />)}
-      </div>
+      <div className="ring-strip">{info.map((c) => <StageRing key={c.id} c={c} size={18} />)}</div>
       <div className="stage-key small muted">
         {counts.map((c) => (
           <span key={c.id}><i className={`dot st-${c.id}`} />{c.n} {c.label.toLowerCase()}</span>
@@ -88,7 +107,7 @@ function DeckSummary({ deck, onOpen }: { deck: Deck; onOpen: () => void }) {
       <div className="muted small num">
         {deck.cards.length} cards · {n.learned} started · {n.due} due{n.gaps ? ` · ${n.gaps} GAP` : ''} · {n.xp} XP
       </div>
-      <StageBar info={n.concepts} />
+      <RingStrip info={n.concepts} />
     </button>
   );
 }
@@ -117,12 +136,13 @@ function DeckDetail({ deck, onBack, onStart }: { deck: Deck; onBack: () => void;
       {n.concepts.length > 0 && (
         <>
           <h2>Concepts</h2>
-          <StageBar info={n.concepts} />
+          <RingStrip info={n.concepts} />
           <ul className="list" style={{ marginTop: 8 }}>
             {n.concepts.map((c) => (
               <li key={c.id}>
                 <button className="row-btn" onClick={() => setConceptId(c.id)}>
-                  <span>
+                  <StageRing c={c} />
+                  <span style={{ flex: 1 }}>
                     {c.label}
                     <span className="muted small num" style={{ display: 'block' }}>
                       {c.stage === 'new'

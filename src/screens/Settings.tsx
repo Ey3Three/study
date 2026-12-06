@@ -71,10 +71,6 @@ export function Settings() {
             onChange={(e) => updateSettings({ commitBeforeReveal: e.target.checked })}
           />
         </label>
-        <label className="toggle">
-          <span>Voice <span className="muted small" style={{ display: 'block' }}>Read cards out loud in reviews and answer flip cards by talking. Uses your phone's own voice, free.</span></span>
-          <input type="checkbox" checked={settings.voice} onChange={(e) => updateSettings({ voice: e.target.checked })} />
-        </label>
         <p className="muted small" style={{ margin: 0 }}>Animations follow your device's reduce motion setting.</p>
       </div>
 

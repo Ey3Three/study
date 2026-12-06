@@ -1,5 +1,5 @@
 // A review session: one card at a time, then a short summary.
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { ClassifyCard } from '../cards/ClassifyCard';
 import { FlipCard } from '../cards/FlipCard';
 import { MapCard } from '../cards/MapCard';
@@ -8,8 +8,7 @@ import { RewriteCard } from '../cards/RewriteCard';
 import type { CardProps } from '../cards/shared';
 import type { QueueItem } from '../core/queue';
 import { isLeech } from '../core/mastery';
-import { cardKey, cardPrompt, cardTypeOf, type Card, type Grade } from '../core/types';
-import { canSpeak, speak, stopSpeaking } from '../ui/voice';
+import { cardKey, cardTypeOf, type Grade } from '../core/types';
 import { useApp } from '../state';
 import { playChime } from '../ui/sound';
 
@@ -21,7 +20,7 @@ interface Props {
 }
 
 export function Session({ items, mode: startMode, title, onExit }: Props) {
-  const { record, settings, stats, mark, replayed, updateSettings } = useApp();
+  const { record, settings, stats, mark, replayed } = useApp();
   const [queue, setQueue] = useState(items);
   const [mode, setMode] = useState(startMode);
   const [index, setIndex] = useState(0);
@@ -30,13 +29,6 @@ export function Session({ items, mode: startMode, title, onExit }: Props) {
 
   const item = queue[index];
   const finished = index >= queue.length;
-  const voice = canSpeak && settings.voice;
-
-  // Voice mode reads each card as it comes up.
-  useEffect(() => {
-    if (voice && item) speak(spokenPrompt(item.card));
-    return () => stopSpeaking();
-  }, [voice, item]);
 
   async function onGrade(grade: Grade, text?: string) {
     if (grade > 1 && settings.sound) playChime();
@@ -94,18 +86,6 @@ export function Session({ items, mode: startMode, title, onExit }: Props) {
         <span>{mode === 'practice' ? 'Practice · ' : ''}{title}</span>
         <span className="num">{index + 1} / {queue.length}</span>
       </div>
-      {canSpeak && (
-        <div className="voice-row">
-          <button
-            className={`btn small ${voice ? 'listening' : ''}`}
-            aria-pressed={voice}
-            onClick={() => updateSettings({ voice: !settings.voice })}
-          >
-            Voice {voice ? 'on' : 'off'}
-          </button>
-          {voice && <button className="btn quiet small" onClick={() => speak(spokenPrompt(item.card))}>Read it again</button>}
-        </div>
-      )}
       <div className="bar" aria-hidden="true"><i style={{ width: `${(index / queue.length) * 100}%` }} /></div>
       {type === 'mc' && <McCard key={`${index}-${item.card.id}`} {...props} />}
       {type === 'flip' && <FlipCard key={`${index}-${item.card.id}`} {...props} />}
@@ -124,10 +104,3 @@ export function Session({ items, mode: startMode, title, onExit }: Props) {
   );
 }
 
-/** What voice mode reads for a card: the question, plus the options on multiple choice and classify cards. */
-function spokenPrompt(card: Card): string {
-  if ('q' in card) return `${card.q} ${card.o.map((o, i) => `Option ${i + 1}: ${o}.`).join(' ')}`;
-  if ('quote' in card) return `${card.quote}. Which is it: ${card.categories.join(', ')}?`;
-  if ('directive' in card) return `Rewrite as ${card.task}: ${card.directive}`;
-  return cardPrompt(card);
-}

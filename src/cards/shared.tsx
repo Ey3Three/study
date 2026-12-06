@@ -35,6 +35,15 @@ export function SourceLink({ url, drive, cite }: { url?: string; drive?: string;
   );
 }
 
+/** The game-style moment after you answer: a big stamp that pops in, then gets out of the way. */
+export function Stamp({ right }: { right: boolean }) {
+  return (
+    <div className={`stamp ${right ? 'right' : 'miss'}`} aria-hidden="true">
+      {right ? 'Nice!' : 'Miss'}
+    </div>
+  );
+}
+
 export function XpBadge({ xp, mode }: { xp: number | null; mode: 'due' | 'practice' }) {
   if (xp === null) return null;
   if (mode === 'practice') return <span className="muted small">Practice, no XP</span>;

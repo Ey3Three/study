@@ -166,8 +166,7 @@ The method comes from my [Study → Create → Teach → Audit](https://app.noti
   - **Preview:** the next concept waiting in each deck.
   - A card I've handled drops off until a new run of misses or recalls starts.
 - **Your cards** is a deck of cards I write myself (from the weekly review, or *Write your own card* on Decks). They're reviewed like flip cards, and I can edit or remove them.
-- **Today's plan, with my guide.** The guide on Today lays out the day from my own answers: due cards first, then a drill of my weakest cards (missed in the last two weeks, or below 80% recall; practice, no XP), then my weakest concept to explain from memory, then new cards or the next concept to study. Tap the guide to hear the plan.
-- **Voice.** Turn on Voice in a review (or in Settings) and the phone reads each card out loud, listens when I tap *Answer out loud* on a flip card, and reads the answer back. It uses the phone's own speech, so it's free. If the app can't listen, the microphone on the keyboard works for dictation.
+- **Today's plan, with my guide.** My avatar on Today lays out the day from my own answers: due cards first, then a drill of my weakest cards (missed in the last two weeks, or below 80% recall; practice, no XP), then my weakest concept to explain from memory, then new cards or the next concept to study. His pose follows the day, and tapping him runs him through all five poses.
 - **Quick 5** runs the 5 most overdue cards when I only have a minute.
 - **Suspend** a card I don't need (from the review screen). Bring it back from its deck page.
 - **Leeches:** a card forgotten 8 or more times is tagged as a leech. It stays in my reviews, flagged as worth rewriting in my notes.
