@@ -52,7 +52,7 @@ export function sanitizeEvents(input: unknown): LogEvent[] {
     if (typeof e.deckId !== 'string') return false;
     if (e.kind === 'mark') return MARKS.has(e.mark) && typeof e.on === 'boolean' && typeof e.target === 'string';
     if (e.kind === 'note')
-      return (e.note === 'dump' || e.note === 'hook') && typeof e.target === 'string' && typeof e.text === 'string' && strings(e.covered);
+      return (e.note === 'dump' || e.note === 'hook' || e.note === 'rank') && typeof e.target === 'string' && typeof e.text === 'string' && strings(e.covered);
     if (e.kind !== undefined) return false;
     return (
       (e.text === undefined || typeof e.text === 'string') &&

@@ -3,7 +3,7 @@ import { useMemo, useState } from 'react';
 import { shuffle } from '../core/queue';
 import type { McCard as Mc } from '../core/types';
 import { IconCheck, IconCross } from '../ui/icons';
-import { Hook, SourceLink, Stamp, XpBadge, type CardProps, YourWords } from './shared';
+import { Hook, SourceLink, Stamp, XpBadge, type CardProps, YourWords, InfoLine } from './shared';
 
 export function McCard({ item, mode, onGrade, onNext }: CardProps) {
   const card = item.card as Mc;
@@ -21,7 +21,7 @@ export function McCard({ item, mode, onGrade, onNext }: CardProps) {
 
   return (
     <div className="card">
-      <div className="tag">{item.deck.title}{item.isNew ? ' · new' : ''}</div>
+      <div className="tag">{item.deck.title}{card.info ? ` · ${card.info}` : ''}{item.isNew ? ' · new' : ''}</div>
       <p className="prompt">{card.q}</p>
       <div className="options" role="group" aria-label="Options">
         {order.map((i) => {
@@ -46,6 +46,7 @@ export function McCard({ item, mode, onGrade, onNext }: CardProps) {
           {card.x && <p>{card.x}</p>}
           <SourceLink url={card.source_url ?? item.deck.source_url} drive={card.drive_url} cite={card.cite} />
           <YourWords mine={card.mine} notionUrl={card.notion_url} />
+          <InfoLine info={card.info} />
         </div>
       )}
       {answered && (

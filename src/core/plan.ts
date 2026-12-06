@@ -1,7 +1,7 @@
 // Today's plan: what to study first, picked from your own answers.
 // No AI: it reads the same log the app already keeps.
 import { retrievability } from './fsrs';
-import type { ConceptInfo } from './mastery';
+import { inProgress, type ConceptInfo } from './mastery';
 import type { Queue, QueueItem } from './queue';
 import type { CardProgress, ScoredEvent } from './replay';
 import { cardKey, isBuilt, type Deck } from './types';
@@ -29,7 +29,7 @@ export interface WeakConcept {
   recall: number;
 }
 
-export type StepKind = 'due' | 'drill' | 'explain' | 'new' | 'study';
+export type StepKind = 'due' | 'drill' | 'explain' | 'new' | 'preview' | 'study';
 
 export interface PlanStep {
   kind: StepKind;
@@ -85,7 +85,7 @@ export function weakestConcept(
   progress: Map<string, CardProgress>,
   now: number,
 ): WeakConcept | null {
-  let best: WeakConcept | null = null;
+  let best: (WeakConcept & { need: number }) | null = null;
   for (const { deck, info } of concepts) {
     for (const c of info) {
       if (c.stage !== 'rookie' || c.started === 0) continue;
@@ -95,10 +95,20 @@ export function weakestConcept(
         .map((p) => retrievability(p.fsrs, now));
       if (!rs.length) continue;
       const recall = rs.reduce((a, b) => a + b, 0) / rs.length;
-      if (!best || recall < best.recall) best = { deck, concept: c, recall };
+      if (recall >= 0.9) continue;
+      // Your importance rating (1 to 10, 5 when unrated) weights the gap: an important concept at 80% outranks a minor one at 75%.
+      const need = (1 - recall) * (0.5 + (c.importance ?? 5) / 10);
+      if (!best || need > best.need) best = { deck, concept: c, recall, need };
     }
   }
-  return best && best.recall < 0.9 ? best : null;
+  if (!best) return null;
+  const { need: _need, ...out } = best;
+  return out;
+}
+
+/** Concepts you've started that aren't steady yet, across every deck. */
+export function conceptsInProgress(concepts: { deck: Deck; info: ConceptInfo[] }[]) {
+  return concepts.flatMap(({ deck, info }) => info.filter(inProgress).map((concept) => ({ deck, concept })));
 }
 
 /** The first concept still waiting to be studied, in deck order. */
@@ -119,8 +129,10 @@ export function dailyPlan(args: {
   /** New cards today, after the weekly limit. */
   newToday: QueueItem[];
   now: number;
+  /** Concepts in progress at once; 0 turns the limit off. */
+  conceptCap?: number;
 }): DailyPlan {
-  const { decks, progress, scored, queue, concepts, newToday, now } = args;
+  const { decks, progress, scored, queue, concepts, newToday, now, conceptCap = 0 } = args;
   const due = queue.due.filter((i) => isBuilt(i.card));
   const weak = weakCards(decks, progress, scored, queue, now);
   const concept = weakestConcept(concepts, progress, now);
@@ -144,10 +156,28 @@ export function dailyPlan(args: {
     });
   if (newToday.length)
     steps.push({ kind: 'new', title: `Learn ${newToday.length} new ${newToday.length === 1 ? 'card' : 'cards'}`, detail: 'From concepts you have already studied.', items: newToday, minutes: minutes(newToday.length) });
-  else {
-    const next = nextToStudy(concepts);
-    if (next)
-      steps.push({ kind: 'study', title: `Study ${next.concept.label}`, detail: `Next concept in ${next.deck.title}. Read it in your notes, then tap "I've studied it" on its page in Decks.` });
+  const next = nextToStudy(concepts);
+  if (next) {
+    const busy = conceptsInProgress(concepts);
+    const full = conceptCap > 0 && busy.length >= conceptCap;
+    if (full)
+      steps.push({
+        kind: 'preview',
+        title: `Preview ${next.concept.label}`,
+        detail: `Skim its cards with answers and your notes, five to ten minutes, no recall. You have ${busy.length} concepts in progress (${busy.map((b) => b.concept.label).join(', ')}), so hold off adding its cards until one is steady.`,
+      });
+    else if (!newToday.length)
+      steps.push({
+        kind: 'study',
+        title: `Study ${next.concept.label}`,
+        detail: `Next concept in ${next.deck.title}. Preview it first: skim its cards with answers. Then read it in your notes and tap "I've studied it" on its page in Decks.`,
+      });
+    else
+      steps.push({
+        kind: 'preview',
+        title: `Preview ${next.concept.label}`,
+        detail: `Up next in ${next.deck.title}. Skim its cards with answers for five to ten minutes so tomorrow's study has a frame to land in.`,
+      });
   }
   return { steps, weakCards: weak, weakConcept: concept };
 }

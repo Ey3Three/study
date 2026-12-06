@@ -5,6 +5,10 @@ export const GAP = 'GAP';
 
 export type CardType = 'mc' | 'flip' | 'classify' | 'rewrite' | 'map';
 
+/** Justin Sung's PACER types: procedural, analogous, conceptual, evidence, reference. */
+export type InfoType = 'procedural' | 'analogous' | 'conceptual' | 'evidence' | 'reference';
+export const INFO_TYPES: InfoType[] = ['procedural', 'analogous', 'conceptual', 'evidence', 'reference'];
+
 interface BaseCard {
   /** Stable id, unique within the deck. Never reuse an id: progress is keyed on it. */
   id: string;
@@ -21,6 +25,8 @@ interface BaseCard {
   mine?: string;
   /** The card's own row in the Study Cards database, to edit it. */
   notion_url?: string;
+  /** What kind of information it is (PACER): decides how you practice it. */
+  info?: InfoType;
   /** Fields you still need to fill from your notes. Cards with gaps stay out of reviews. */
   gaps?: string[];
   /** Fields Claude filled in (never study content) that you should confirm. */
@@ -196,9 +202,9 @@ export interface NoteEvent {
   id: string;
   ts: number;
   kind: 'note';
-  note: 'dump' | 'hook';
+  note: 'dump' | 'hook' | 'rank';
   deckId: string;
-  /** A concept id for a dump, a card id for a hook. */
+  /** A concept id for a dump or a rank, a card id for a hook. For a rank, text is the 1 to 10 rating. */
   target: string;
   text: string;
   /** For a dump: the cards you ticked as covered when you checked it. */
@@ -240,7 +246,7 @@ export const BUILT_TYPES: ReadonlySet<CardType> = new Set<CardType>(['mc', 'flip
 export const isBuilt = (card: Card) => BUILT_TYPES.has(cardTypeOf(card));
 
 /** Where a card comes from. A GAP here is a missing citation, which the deck check reports; it never holds a card out of reviews. */
-const SOURCE_FIELDS: ReadonlySet<string> = new Set(['source_url', 'drive_url', 'cite', 'to_confirm', 'mine', 'notion_url']);
+const SOURCE_FIELDS: ReadonlySet<string> = new Set(['source_url', 'drive_url', 'cite', 'to_confirm', 'mine', 'notion_url', 'info']);
 
 /** True when a card's study content still has holes your notes need to fill. */
 export function hasGap(card: Card): boolean {

@@ -63,6 +63,16 @@ export function Settings() {
             onChange={(e) => updateSettings({ weeklyCap: Math.max(0, Math.min(2000, Number(e.target.value) || 0)) })}
           />
         </label>
+        <label className="field">
+          <span>Concepts in progress at once (new concepts wait until one is steady; 0 turns it off)</span>
+          <input
+            type="number"
+            min={0}
+            max={10}
+            value={settings.conceptCap}
+            onChange={(e) => updateSettings({ conceptCap: Math.max(0, Math.min(10, Number(e.target.value) || 0)) })}
+          />
+        </label>
         <label className="toggle">
           <span>Answer before you reveal <span className="muted small" style={{ display: 'block' }}>On flip cards, type a few words or say it out loud first</span></span>
           <input

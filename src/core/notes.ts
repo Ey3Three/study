@@ -23,12 +23,14 @@ export interface Notes {
   dumps: Map<string, Dump[]>;
   /** Your own cards, oldest first. */
   userCards: UserCard[];
+  /** `deckId/conceptId` → how important you rated it, 1 to 10. */
+  ranks: Map<string, number>;
 }
 
-export const NO_NOTES: Notes = { hooks: new Map(), dumps: new Map(), userCards: [] };
+export const NO_NOTES: Notes = { hooks: new Map(), dumps: new Map(), userCards: [], ranks: new Map() };
 
 export function computeNotes(events: LogEvent[]): Notes {
-  const notes: Notes = { hooks: new Map(), dumps: new Map(), userCards: [] };
+  const notes: Notes = { hooks: new Map(), dumps: new Map(), userCards: [], ranks: new Map() };
   const cards = new Map<string, UserCard & { created: number }>();
   for (const e of sortEvents(events)) {
     if (isNote(e)) addNote(notes, e);
@@ -52,7 +54,11 @@ export function computeNotes(events: LogEvent[]): Notes {
 
 function addNote(notes: Notes, e: NoteEvent) {
   const key = `${e.deckId}/${e.target}`;
-  if (e.note === 'hook') {
+  if (e.note === 'rank') {
+    const n = Number(e.text);
+    if (n >= 1 && n <= 10) notes.ranks.set(key, Math.round(n));
+    else notes.ranks.delete(key);
+  } else if (e.note === 'hook') {
     if (e.text.trim()) notes.hooks.set(key, e.text);
     else notes.hooks.delete(key);
   } else {

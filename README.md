@@ -52,6 +52,7 @@ Cards live in the Notion database [Study Cards](https://app.notion.com/p/42eda0e
 | Drive source | The Google Doc in my Drive library that backs the card. The answer side links to it |
 | Cited as | How I cite that source out loud ("Jason Module 3, rotator cuff"). Shown with the link, so I practice naming the source along with the answer |
 | In my words | My own version of the answer. The app shows it first, with the source's wording and citation under it, and every card links to its own row here so I can rewrite it whenever it stops sounding like me. The nightly study loop never writes in it; it checks my words against the Drive source and opens a GAP note if they claim more than the source says |
+| Info type | Procedural, Analogous, Conceptual, Evidence or Reference (PACER). The card shows the type, and the answer side asks the question that fits it. The nightly loop fills it on new cards and on cards where it's empty; I can change it any time |
 | To confirm | What I still need to check (concept, task, groups) |
 | Status | **Paused** keeps a row out of the app without deleting it |
 
@@ -168,6 +169,10 @@ The method comes from my [Study → Create → Teach → Audit](https://app.noti
   - A card I've handled drops off until a new run of misses or recalls starts.
 - **Your cards** is a deck of cards I write myself (from the weekly review, or *Write your own card* on Decks). They're reviewed like flip cards, and I can edit or remove them.
 - **Today's plan, with my guide.** My avatar on Today lays out the day from my own answers: due cards first, then a drill of my weakest cards (missed in the last two weeks, or below 80% recall; practice, no XP), then my weakest concept to explain from memory, then new cards or the next concept to study. His pose follows the day, and tapping him runs him through all five poses.
+- **One or two concepts at a time.** A concept counts as in progress from *I've studied it* until every card holds for a week. When I'm at my limit (2 by default, set in Settings, 0 turns it off), a new concept's page tells me to preview it and wait, with *Add its cards anyway* if I want it now. Today's plan turns its last step into a preview.
+- **Preview before study.** The plan's preview step: skim the next concept's cards with answers and my notes for five to ten minutes, no recall, so the real study has a frame to land in.
+- **Judge everything.** After a brain dump, and on every concept page, I rate the concept 1 to 10 for how much it matters to my teaching. The rating shows on the concept list, and the plan weights my weakest concept by it.
+- **PACER on every card.** Each card carries its type of information, and the answer side asks the matching question: Procedural, try it in class and note it in the audit; Analogous, where the analogy holds and breaks; Conceptual, where it sits on the map; Evidence, which concept it backs; Reference, plain recall.
 - **Quick 5** runs the 5 most overdue cards when I only have a minute.
 - **Suspend** a card I don't need (from the review screen). Bring it back from its deck page.
 - **Leeches:** a card forgotten 8 or more times is tagged as a leech. It stays in my reviews, flagged as worth rewriting in my notes.

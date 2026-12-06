@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { useApp } from '../state';
 import type { FlipCard as Flip, Grade } from '../core/types';
-import { Hook, SourceLink, Stamp, XpBadge, YourWords, type CardProps } from './shared';
+import { Hook, SourceLink, Stamp, XpBadge, YourWords, InfoLine, type CardProps } from './shared';
 
 const GRADES: { grade: Grade; label: string; hint: string }[] = [
   { grade: 1, label: 'Again', hint: "didn't recall" },
@@ -30,7 +30,7 @@ export function FlipCard({ item, mode, onGrade, onNext }: CardProps) {
 
   return (
     <div className="card">
-      <div className="tag">{item.deck.title}{item.isNew ? ' · new' : ''}</div>
+      <div className="tag">{item.deck.title}{card.info ? ` · ${card.info}` : ''}{item.isNew ? ' · new' : ''}</div>
       <p className="prompt">{card.front}</p>
 
       {!shown && settings.commitBeforeReveal && (
@@ -83,6 +83,7 @@ export function FlipCard({ item, mode, onGrade, onNext }: CardProps) {
           {card.x && <p>{card.x}</p>}
           <SourceLink url={card.source_url ?? item.deck.source_url} drive={card.drive_url} cite={card.cite} />
           <YourWords notionUrl={card.notion_url} mine={card.mine} hideText />
+          <InfoLine info={card.info} />
           <Hook deckId={item.deck.id} cardId={item.card.id} />
 
           {!graded ? (

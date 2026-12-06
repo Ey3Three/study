@@ -1,7 +1,7 @@
 // Pieces shared by every card type.
 import type { QueueItem } from '../core/queue';
 import { useState } from 'react';
-import { cardKey, type Grade } from '../core/types';
+import { cardKey, type Grade, type InfoType } from '../core/types';
 import { useApp } from '../state';
 
 export interface CardProps {
@@ -52,6 +52,26 @@ export function YourWords({ mine, notionUrl, hideText }: { mine?: string; notion
         </a>
       )}
     </>
+  );
+}
+
+/** Justin Sung's targeted process for each type of information, as the question to ask yourself on the answer side. */
+export const INFO_PROMPTS: Record<InfoType, { label: string; ask: string }> = {
+  procedural: { label: 'Procedural', ask: 'Try it in class this week, then note in your audit how it went.' },
+  analogous: { label: 'Analogous', ask: 'Where does this analogy hold, and where does it break?' },
+  conceptual: { label: 'Conceptual', ask: 'Where does it sit on your map, and what does it connect to?' },
+  evidence: { label: 'Evidence', ask: 'Which concept is this evidence for?' },
+  reference: { label: 'Reference', ask: 'Pure recall: a flashcard is the right tool for this one.' },
+};
+
+/** The card's PACER type and its question, on the answer side. */
+export function InfoLine({ info }: { info?: InfoType }) {
+  if (!info) return null;
+  const p = INFO_PROMPTS[info];
+  return (
+    <p className={`info-line info-${info}`}>
+      <span className="info-tag">{p.label}</span> {p.ask}
+    </p>
   );
 }
 
