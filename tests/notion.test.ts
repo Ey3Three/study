@@ -9,7 +9,11 @@ const decks = [mi, shoulder] as any[];
 const allRows = (): Row[] =>
   decks.flatMap((d) => {
     const dc = cfg.decks.find((x) => x.id === d.id)!;
-    return d.cards.map((c: any, i: number) => ({ ...cardToRow(c, dc, i + 1), pageId: `page-${d.id}-${i}` }));
+    return d.cards.map((c: any, i: number) => ({
+      ...cardToRow(c, dc, i + 1),
+      // A pulled card keeps its own Notion row; reuse that page id so the round trip gives back the same link.
+      pageId: c.notion_url ? c.notion_url.split('/p/')[1] : `page-${d.id}-${i}`,
+    }));
   });
 
 describe('Notion rows', () => {
