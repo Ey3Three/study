@@ -65,7 +65,47 @@ export interface RewriteCard extends BaseCard {
   x?: string;
 }
 
-export type Card = McCard | FlipCard | ClassifyCard | RewriteCard;
+export interface MapKeyword {
+  id: string;
+  /** The keyword. */
+  l: string;
+  /** A short detail under it. */
+  s?: string;
+  /** Part of the map's backbone. */
+  core?: boolean;
+  /** Where it sits on the reference map (a 1000 × 840 canvas). */
+  x: number;
+  y: number;
+}
+
+export interface MapGroup {
+  id: string;
+  l: string;
+  members: string[];
+  x: number;
+  y: number;
+}
+
+export interface MapEdge {
+  /** From and to keyword ids. */
+  f: string;
+  t: string;
+  /** How or why they connect. */
+  l?: string;
+  /** "core" for backbone links, "leader" for "example of" links. */
+  k?: 'core' | 'leader';
+}
+
+/** Map rebuild: put the keywords into groups and draw the links from memory, then compare with your map. */
+export interface MapCard extends BaseCard {
+  type: 'map';
+  title: string;
+  keywords: MapKeyword[];
+  groups: MapGroup[];
+  edges: MapEdge[];
+}
+
+export type Card = McCard | FlipCard | ClassifyCard | RewriteCard | MapCard;
 
 /** A card's answer, for lists. */
 export function cardAnswer(card: Card): string {
@@ -73,6 +113,7 @@ export function cardAnswer(card: Card): string {
   if ('front' in card) return card.back;
   if ('quote' in card) return card.answer;
   if ('directive' in card) return card.example;
+  if ('keywords' in card) return `${card.keywords.length} keywords, ${card.groups.length} groups, ${card.edges.length} links`;
   return '';
 }
 
@@ -82,6 +123,7 @@ export function cardPrompt(card: Card): string {
   if ('front' in card) return card.front;
   if ('quote' in card) return card.quote;
   if ('directive' in card) return card.directive;
+  if ('keywords' in card) return `Rebuild the map: ${card.title}`;
   return (card as BaseCard).id;
 }
 
@@ -186,7 +228,7 @@ export const cardKey = (deckId: string, cardId: string) => `${deckId}/${cardId}`
 export const cardTypeOf = (card: Card): CardType => card.type ?? 'mc';
 
 /** Card types this version of the app can show. */
-export const BUILT_TYPES: ReadonlySet<CardType> = new Set<CardType>(['mc', 'flip', 'classify', 'rewrite']);
+export const BUILT_TYPES: ReadonlySet<CardType> = new Set<CardType>(['mc', 'flip', 'classify', 'rewrite', 'map']);
 export const isBuilt = (card: Card) => BUILT_TYPES.has(cardTypeOf(card));
 
 /** True when a card still has holes your notes need to fill. */

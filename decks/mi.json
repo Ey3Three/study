@@ -411,6 +411,62 @@
       "directive": "breathe in chair pose",
       "example": "I see that there's a lot of breath being held in this pose.",
       "x": "Acknowledge their reality."
+    },
+    {
+      "id": "mi-map",
+      "type": "map",
+      "to_confirm": ["groups"],
+      "source_url": "https://app.notion.com/p/41ada0eb6b0e814ab168f06fa71da7c6",
+      "title": "Motivational interviewing",
+      "keywords": [
+        {"id": "pa", "l": "Partnership", "x": 110, "y": 95},
+        {"id": "ac", "l": "Acceptance", "x": 270, "y": 95},
+        {"id": "co", "l": "Compassion", "x": 110, "y": 150},
+        {"id": "ev", "l": "Evocation", "x": 270, "y": 150},
+        {"id": "en", "l": "Engage", "s": "foundation", "x": 600, "y": 100},
+        {"id": "fo", "l": "Focus", "x": 700, "y": 100},
+        {"id": "evk", "l": "Evoke", "x": 800, "y": 100},
+        {"id": "pl", "l": "Plan", "s": "roof", "x": 900, "y": 100},
+        {"id": "mi", "l": "Motivational interviewing", "core": true, "x": 500, "y": 255},
+        {"id": "su", "l": "Sustain talk", "s": "status quo", "core": true, "x": 390, "y": 375},
+        {"id": "ch", "l": "Change talk", "s": "favors change", "core": true, "x": 610, "y": 375},
+        {"id": "rr", "l": "Righting reflex", "s": "the spring", "x": 130, "y": 255},
+        {"id": "re", "l": "Reactance", "s": "autonomy", "x": 130, "y": 375},
+        {"id": "da", "l": "DARN", "s": "preparatory", "x": 870, "y": 255},
+        {"id": "ca", "l": "CATS", "s": "mobilizing", "x": 870, "y": 375},
+        {"id": "oq", "l": "Open questions", "x": 120, "y": 545},
+        {"id": "af", "l": "Affirmations", "x": 290, "y": 545},
+        {"id": "rf", "l": "Reflections", "s": "mirror, magnifier, 2 to 1", "x": 205, "y": 605},
+        {"id": "sm", "l": "Summarizing", "x": 120, "y": 665},
+        {"id": "e1", "l": "Elicit", "x": 620, "y": 545},
+        {"id": "pr", "l": "Provide", "x": 735, "y": 545},
+        {"id": "e2", "l": "Elicit", "x": 850, "y": 545},
+        {"id": "cu", "l": "Evocative cue", "s": "notice, see what happens, adapt", "x": 735, "y": 605},
+        {"id": "sp", "l": "Self-perception", "s": "own voice", "x": 735, "y": 665},
+        {"id": "sw", "l": "Steering wheel", "s": "MI", "x": 330, "y": 785},
+        {"id": "eb", "l": "Emergency brake", "s": "direct cue: risk, mechanical fix, action phase", "x": 640, "y": 785}
+      ],
+      "groups": [
+        {"id": "g1", "l": "Spirit (PACE)", "x": 150, "y": 40, "members": ["pa", "ac", "co", "ev"]},
+        {"id": "g2", "l": "Four processes", "x": 750, "y": 40, "members": ["en", "fo", "evk", "pl"]},
+        {"id": "g3", "l": "Skills (OARS)", "x": 200, "y": 490, "members": ["oq", "af", "rf", "sm"]},
+        {"id": "g4", "l": "In the room", "x": 730, "y": 490, "members": ["e1", "pr", "e2", "cu", "sp"]},
+        {"id": "g5", "l": "When to put it down", "x": 470, "y": 720, "members": ["sw", "eb"]}
+      ],
+      "edges": [
+        {"f": "en", "t": "fo"},
+        {"f": "fo", "t": "evk"},
+        {"f": "evk", "t": "pl"},
+        {"f": "mi", "t": "ch", "k": "core", "l": "goal"},
+        {"f": "su", "t": "ch", "k": "core", "l": "shift the ratio"},
+        {"f": "rr", "t": "re", "l": "triggers"},
+        {"f": "re", "t": "su", "l": "feeds"},
+        {"f": "da", "t": "ca"},
+        {"f": "ch", "t": "ca", "k": "leader", "l": "sounds like"},
+        {"f": "rf", "t": "ch", "k": "core", "l": "magnifies"},
+        {"f": "e1", "t": "pr"},
+        {"f": "pr", "t": "e2"}
+      ]
     }
   ]
 }

@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import { ClassifyCard } from '../cards/ClassifyCard';
 import { FlipCard } from '../cards/FlipCard';
+import { MapCard } from '../cards/MapCard';
 import { McCard } from '../cards/McCard';
 import { RewriteCard } from '../cards/RewriteCard';
 import type { CardProps } from '../cards/shared';
@@ -90,12 +91,7 @@ export function Session({ items, mode: startMode, title, onExit }: Props) {
       {type === 'flip' && <FlipCard key={`${index}-${item.card.id}`} {...props} />}
       {type === 'classify' && <ClassifyCard key={`${index}-${item.card.id}`} {...props} />}
       {type === 'rewrite' && <RewriteCard key={`${index}-${item.card.id}`} {...props} />}
-      {type === 'map' && (
-        <div className="card">
-          <p>This is a {type} card, which arrives in a later phase.</p>
-          <button className="btn block" onClick={props.onNext}>Skip</button>
-        </div>
-      )}
+      {type === 'map' && <MapCard key={`${index}-${item.card.id}`} {...props} />}
       <div className="card-tools">
         {leech && (
           <span className="pill" title="Forgotten 8 or more times after learning it">

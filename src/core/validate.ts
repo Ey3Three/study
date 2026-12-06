@@ -1,7 +1,7 @@
 // Checks a deck file for mistakes. Self-contained so `npm run check-decks` can run it with plain Node.
 
 const KNOWN_TYPES = ['mc', 'flip', 'classify', 'rewrite', 'map'];
-const BUILT_TYPES = ['mc', 'flip', 'classify', 'rewrite'];
+const BUILT_TYPES = ['mc', 'flip', 'classify', 'rewrite', 'map'];
 /** More items than this in one answer is hard to recall as a unit. */
 export const MAX_LIST_ITEMS = 4;
 
@@ -65,7 +65,27 @@ export function validateDeck(deck: any, fileName = 'deck'): DeckReport {
       if (!isText(card.example)) err(`${where} needs an "example" (your version from your notes)`);
     }
 
-    const prompt = card.q ?? card.front ?? card.quote ?? card.directive;
+    if (type === 'map') {
+      if (!isText(card.title)) err(`${where} needs a "title"`);
+      const kw = Array.isArray(card.keywords) ? card.keywords : [];
+      if (kw.length < 2) err(`${where} needs at least two "keywords"`);
+      const ids = new Set(kw.map((k: any) => k?.id));
+      if (ids.size !== kw.length) err(`${where} has keywords with missing or repeated ids`);
+      for (const k of kw) if (!isText(k?.l)) err(`${where} has a keyword with no words ("l")`);
+      const members = new Set<string>();
+      for (const g of Array.isArray(card.groups) ? card.groups : []) {
+        if (!isText(g?.l)) err(`${where} has a group with no name ("l")`);
+        for (const m of g?.members ?? []) {
+          if (!ids.has(m)) err(`${where}: group "${g.l}" lists "${m}", which isn't a keyword`);
+          if (members.has(m)) err(`${where}: keyword "${m}" is in more than one group`);
+          members.add(m);
+        }
+      }
+      for (const e of Array.isArray(card.edges) ? card.edges : [])
+        if (!ids.has(e?.f) || !ids.has(e?.t)) err(`${where} has a link from "${e?.f}" to "${e?.t}", which aren't both keywords`);
+    }
+
+    const prompt = card.q ?? card.front ?? card.quote ?? card.directive ?? card.title;
     if (isText(prompt)) {
       const k = String(prompt).trim().toLowerCase();
       if (prompts.has(k)) warn(`${where} asks the same thing as ${prompts.get(k)}`);

@@ -90,7 +90,8 @@ Decks are JSON files in [`decks/`](decks). Every file there becomes a deck. Afte
 
 - **Only copy from my notes.** If a field's text isn't in my notes yet, write `"GAP"` as its value, or list the field in `"gaps": ["x"]`. The card then shows under *Needs your notes* on its deck page and stays out of reviews.
 - `"to_confirm": ["concept"]` marks a value Claude filled in (never study content) for me to check. Delete the line once I've confirmed it.
-- `x`, `ok`, `no` and `concept` are optional. Map cards come in a later phase.
+- `x`, `ok`, `no` and `concept` are optional.
+- **Map cards** (`"type": "map"`) hold a mind map: `keywords` (each with words `l`, an optional detail `s`, `core` for the backbone, and its `x`/`y` position on a 1000 × 840 canvas), `groups` (a name and the keyword ids in it) and `edges` (`f` and `t` keyword ids, an optional label `l`, and `k` of `core` or `leader`). The MI map (`mi-map`) is copied from my *MI Study Map and Flashcards* artifact.
 - **Give every card a concept.** New cards unlock one concept at a time (see *How I learn with it*). A card with no concept is always open.
 - `npm run check-decks` also warns when an answer is a list of more than 4 items (sh-010 lists 6) and when two cards ask the same thing. Lists that long are hard to recall in one go, so consider splitting them in your notes.
 - Fixing a typo in a card keeps its progress. Changing a card's `id` starts it over.
@@ -116,6 +117,14 @@ The method comes from my [Study → Create → Teach → Audit](https://app.noti
   - *The week ahead* on Today shows the reviews already scheduled for the next 7 days.
   - When today's new cards would push that week past my weekly limit (150 by default, set in Settings), they're held back. *Add new anyway* overrides that.
   - FSRS fuzz spreads cards learned together over a few days, so they don't all come back at once.
+- **Map rebuild** (the MI map card), in four steps:
+  1. **Group:** from memory, I tap each keyword and then the group it belongs to.
+  2. **Link:** I draw every link I remember, with how or why they connect.
+  3. **Compare:** my rebuild is laid over my reference map.
+     - Recalled links show solid and missed ones dashed. Links I drew that aren't on the map show dotted.
+     - Keywords I put in the wrong group get a dashed outline.
+     - It counts keywords in the right group and links recalled, including links I drew the wrong way round.
+  4. **GRINDE check, then grade:** I tick the GRINDE items my rebuild got right (Grouping, Relational, Interconnected, Non-verbal, Directional, Emphasized), then grade myself *Again* to *Easy*, which schedules the next rebuild. My whole attempt is saved with the answer.
 - **Weekly review** (on Today, highlighted on Sundays):
   - **Go deeper:** cards I missed 3 reviews in a row. I add a hook, rewrite or split them in my notes, or let them go.
   - **Ready to upgrade:** cards I recalled 3 reviews in a row. I write a harder card that uses them; it goes into *Your cards*.
@@ -180,5 +189,5 @@ scripts/          deck checker
 1. ✅ Multiple choice and flip cards, FSRS, XP, levels, streak, daily review, backup, sync
 2. ✅ Study a concept before its cards unlock, answer before reveal, classify cards, mastery stages (rookie, ranger, retired), the week ahead and a weekly limit, Quick 5, suspend, leeches, study calendar, badges
 3. ✅ Brain dump and mirror per concept, weekly review (go deeper, upgrade, consolidate, preview), hooks, my own cards, rewrite cards
-4. Map rebuild with the GRINDE review
+4. ✅ Map rebuild with the GRINDE review
 5. Pull decks from Notion, so my Notion pages are the one source of truth

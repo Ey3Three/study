@@ -39,6 +39,21 @@ describe('validateDeck', () => {
     expect(errors.join('\n')).toMatch(/needs an "example"/);
   });
 
+  it('checks map cards', () => {
+    const { errors } = validateDeck({
+      id: 'x',
+      title: 'X',
+      cards: [{
+        id: 'm', type: 'map', title: 'T',
+        keywords: [{ id: 'a', l: 'A', x: 0, y: 0 }, { id: 'b', l: 'B', x: 0, y: 0 }],
+        groups: [{ id: 'g', l: 'G', members: ['a', 'zz'], x: 0, y: 0 }],
+        edges: [{ f: 'a', t: 'nope' }],
+      }],
+    });
+    expect(errors.join('\n')).toMatch(/lists "zz"/);
+    expect(errors.join('\n')).toMatch(/aren't both keywords/);
+  });
+
   it('warns on long lists and repeated prompts', () => {
     const { warnings } = validateDeck({
       id: 'x',
