@@ -1,12 +1,14 @@
 // Pieces shared by every card type.
 import type { QueueItem } from '../core/queue';
-import type { Grade } from '../core/types';
+import { useState } from 'react';
+import { cardKey, type Grade } from '../core/types';
+import { useApp } from '../state';
 
 export interface CardProps {
   item: QueueItem;
   mode: 'due' | 'practice';
   /** Saves the grade and resolves with the XP earned. */
-  onGrade: (grade: Grade) => Promise<number>;
+  onGrade: (grade: Grade, text?: string) => Promise<number>;
   onNext: () => void;
 }
 
@@ -23,4 +25,46 @@ export function XpBadge({ xp, mode }: { xp: number | null; mode: 'due' | 'practi
   if (xp === null) return null;
   if (mode === 'practice') return <span className="muted small">Practice, no XP</span>;
   return <span className="xp-pop">+{xp} XP</span>;
+}
+
+/** Your own memory aid for a card: shown on the answer side, editable any time. */
+export function Hook({ deckId, cardId }: { deckId: string; cardId: string }) {
+  const { notes, addNote } = useApp();
+  const saved = notes.hooks.get(cardKey(deckId, cardId)) ?? '';
+  const [editing, setEditing] = useState(false);
+  const [text, setText] = useState(saved);
+
+  async function save() {
+    if (text.trim() !== saved.trim()) await addNote({ note: 'hook', deckId, target: cardId, text: text.trim() });
+    setEditing(false);
+  }
+
+  if (editing) {
+    return (
+      <div className="hook">
+        <label className="field" style={{ margin: '0 0 8px' }}>
+          <span>Your hook: an image, a link to something you know, a cue you'd say in class</span>
+          <textarea rows={2} value={text} onChange={(e) => setText(e.target.value)} autoFocus />
+        </label>
+        <div className="row">
+          <button className="btn" onClick={save}>Save hook</button>
+          <button className="btn quiet" onClick={() => { setText(saved); setEditing(false); }}>Cancel</button>
+        </div>
+      </div>
+    );
+  }
+  if (saved) {
+    return (
+      <div className="hook">
+        <span className="muted small">Your hook</span>
+        <div>{saved}</div>
+        <button className="btn quiet small" style={{ paddingLeft: 0, minHeight: 32 }} onClick={() => setEditing(true)}>Edit</button>
+      </div>
+    );
+  }
+  return (
+    <button className="btn quiet small" style={{ paddingLeft: 0, minHeight: 36, display: 'flex' }} onClick={() => setEditing(true)}>
+      + Add your hook
+    </button>
+  );
 }

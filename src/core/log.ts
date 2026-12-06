@@ -1,11 +1,20 @@
 // The log: creating events and merging logs from devices or backups.
-import type { CardType, Grade, LogEvent, MarkEvent, ReviewEvent } from './types';
+import type { CardType, Grade, LogEvent, MarkEvent, NoteEvent, ReviewEvent, UserCardEvent } from './types';
 
 export function makeEvent(
-  fields: { deckId: string; cardId: string; cardType: CardType; grade: Grade; mode: 'due' | 'practice' },
+  fields: { deckId: string; cardId: string; cardType: CardType; grade: Grade; mode: 'due' | 'practice'; text?: string },
   ts: number = Date.now(),
 ): ReviewEvent {
-  return { id: crypto.randomUUID(), ts, ...fields };
+  const { text, ...rest } = fields;
+  return { id: crypto.randomUUID(), ts, ...rest, ...(text ? { text } : {}) };
+}
+
+export function makeNote(fields: Omit<NoteEvent, 'id' | 'ts' | 'kind'>, ts: number = Date.now()): NoteEvent {
+  return { id: crypto.randomUUID(), ts, kind: 'note', ...fields };
+}
+
+export function makeUserCard(fields: Omit<UserCardEvent, 'id' | 'ts' | 'kind'>, ts: number = Date.now()): UserCardEvent {
+  return { id: crypto.randomUUID(), ts, kind: 'usercard', ...fields };
 }
 
 export function makeMark(
@@ -28,17 +37,25 @@ export function mergeEvents<T extends LogEvent>(...logs: T[][]): T[] {
 }
 
 const GRADES = new Set([1, 2, 3, 4]);
-const MARKS = new Set(['studied', 'retired', 'suspended']);
+const MARKS = new Set(['studied', 'retired', 'suspended', 'weekly']);
+const strings = (v: unknown) => v === undefined || (Array.isArray(v) && v.every((x) => typeof x === 'string'));
 
-const isObj = (e: any) => e != null && typeof e === 'object' && typeof e.id === 'string' && typeof e.ts === 'number' && typeof e.deckId === 'string';
+const isObj = (e: any) => e != null && typeof e === 'object' && typeof e.id === 'string' && typeof e.ts === 'number';
 
 /** Keeps only well-formed events from an imported or synced file. */
 export function sanitizeEvents(input: unknown): LogEvent[] {
   if (!Array.isArray(input)) return [];
   return input.filter((e: any): e is LogEvent => {
     if (!isObj(e)) return false;
+    if (e.kind === 'usercard')
+      return typeof e.cardId === 'string' && typeof e.front === 'string' && typeof e.back === 'string' && strings(e.from);
+    if (typeof e.deckId !== 'string') return false;
     if (e.kind === 'mark') return MARKS.has(e.mark) && typeof e.on === 'boolean' && typeof e.target === 'string';
+    if (e.kind === 'note')
+      return (e.note === 'dump' || e.note === 'hook') && typeof e.target === 'string' && typeof e.text === 'string' && strings(e.covered);
+    if (e.kind !== undefined) return false;
     return (
+      (e.text === undefined || typeof e.text === 'string') &&
       typeof e.cardId === 'string' &&
       typeof e.cardType === 'string' &&
       GRADES.has(e.grade) &&

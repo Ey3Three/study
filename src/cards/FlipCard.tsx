@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { useApp } from '../state';
 import type { FlipCard as Flip, Grade } from '../core/types';
-import { SourceLink, XpBadge, type CardProps } from './shared';
+import { Hook, SourceLink, XpBadge, type CardProps } from './shared';
 
 const GRADES: { grade: Grade; label: string; hint: string }[] = [
   { grade: 1, label: 'Again', hint: "didn't recall" },
@@ -69,6 +69,7 @@ export function FlipCard({ item, mode, onGrade, onNext }: CardProps) {
           <div className="answer">{card.back}</div>
           {card.x && <p>{card.x}</p>}
           <SourceLink url={card.source_url ?? item.deck.source_url} />
+          <Hook deckId={item.deck.id} cardId={item.card.id} />
 
           {!graded ? (
             <div className="grades" role="group" aria-label="How well did you recall it?">

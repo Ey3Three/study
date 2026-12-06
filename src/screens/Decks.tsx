@@ -4,27 +4,33 @@ import { isNew } from '../core/fsrs';
 import { isLeech, STAGES, type ConceptInfo, type Stage } from '../core/mastery';
 import { shuffle, type QueueItem } from '../core/queue';
 import { levelFor } from '../core/scoring';
-import { cardAnswer, cardKey, cardPrompt, hasGap, isBuilt, type Card, type Deck } from '../core/types';
-import { DECKS } from '../decks';
+import { cardAnswer, cardKey, cardPrompt, hasGap, isBuilt, MINE, type Card, type Deck } from '../core/types';
+import { BrainDump, DumpHistory } from './BrainDump';
+import { UserCardForm } from './UserCardForm';
 import { useApp } from '../state';
 
 type StartFn = (items: QueueItem[], title: string, mode: 'practice') => void;
 
 export function Decks({ onStart }: { onStart: StartFn }) {
+  const { decks } = useApp();
   const [open, setOpen] = useState<string | null>(null);
-  const deck = DECKS.find((d) => d.id === open);
+  if (open === MINE) return <MineDetail onBack={() => setOpen(null)} onStart={onStart} />;
+  const deck = decks.find((d) => d.id === open);
   if (deck) return <DeckDetail deck={deck} onBack={() => setOpen(null)} onStart={onStart} />;
 
   return (
     <div className="screen">
       <h1>Decks</h1>
       <ul className="list decks" style={{ marginTop: 12 }}>
-        {DECKS.map((d) => (
+        {decks.map((d) => (
           <li key={d.id}>
             <DeckSummary deck={d} onOpen={() => setOpen(d.id)} />
           </li>
         ))}
       </ul>
+      {!decks.some((d) => d.id === MINE) && (
+        <button className="btn block" onClick={() => setOpen(MINE)}>Write your own card</button>
+      )}
       <p className="muted small">Add a deck by putting a JSON file in the decks folder. The README explains how.</p>
     </div>
   );
@@ -232,6 +238,15 @@ function ConceptDetail({ deck, info, onBack, onStart }: { deck: Deck; info: Conc
         </div>
       )}
 
+      {info.stage === 'rookie' && (
+        <p className="muted small">
+          To reach ranger: {info.clean ? '✓ a clean brain dump' : 'a brain dump that covers every card'}, and{' '}
+          {info.steady === info.playable.length ? '✓ every card holding for a week' : `${info.playable.length - info.steady} more cards holding for a week`}.
+        </p>
+      )}
+
+      {info.stage !== 'new' && <BrainDump deck={deck} info={info} onStart={onStart} />}
+
       {info.stage === 'ranger' && (
         <div className="panel">
           <h3>Did it show up in class?</h3>
@@ -245,6 +260,8 @@ function ConceptDetail({ deck, info, onBack, onStart }: { deck: Deck; info: Conc
       {info.stage === 'retired' && (
         <p className="small"><button className="btn quiet" style={{ paddingLeft: 0 }} onClick={() => set('retired', false)}>Undo retired</button></p>
       )}
+
+      <DumpHistory info={info} />
 
       <h2>Cards</h2>
       {info.stage === 'new' ? (
@@ -260,7 +277,7 @@ function ConceptDetail({ deck, info, onBack, onStart }: { deck: Deck; info: Conc
 }
 
 function CardList({ deck, cards, showAnswers = false }: { deck: Deck; cards: Card[]; showAnswers?: boolean }) {
-  const { replayed, marks, mark } = useApp();
+  const { replayed, marks, mark, notes } = useApp();
   if (cards.length === 0) return <p className="muted small">No cards yet. Add them to decks/{deck.id}.json from your notes.</p>;
   return (
     <ul className="list">
@@ -282,6 +299,7 @@ function CardList({ deck, cards, showAnswers = false }: { deck: Deck; cards: Car
               <span className="muted" style={{ whiteSpace: 'nowrap' }}>{status}</span>
             </div>
             {showAnswers && !hasGap(c) && <div className="answer small-answer">{cardAnswer(c)}</div>}
+            {notes.hooks.get(key) && <div className="muted">Your hook: {notes.hooks.get(key)}</div>}
             {isLeech(p) && <span className="pill">Leech: forgotten {p!.fsrs.lapses} times. Worth rewriting in your notes</span>}
             {suspended && (
               <button className="btn quiet small" style={{ paddingLeft: 0, minHeight: 32 }} onClick={() => mark({ mark: 'suspended', on: false, deckId: deck.id, target: c.id })}>
@@ -292,5 +310,71 @@ function CardList({ deck, cards, showAnswers = false }: { deck: Deck; cards: Car
         );
       })}
     </ul>
+  );
+}
+
+function MineDetail({ onBack, onStart }: { onBack: () => void; onStart: StartFn }) {
+  const { notes, decks, saveUserCard } = useApp();
+  const deck = decks.find((d) => d.id === MINE);
+  const [editing, setEditing] = useState<string | 'new' | null>(notes.userCards.length ? null : 'new');
+  const n = useDeckNumbers(deck ?? { id: MINE, title: 'Your cards', cards: [] });
+  const fromLabel = (key: string) => {
+    const [deckId, cardId] = key.split('/');
+    const d = decks.find((x) => x.id === deckId);
+    const c = d?.cards.find((x) => x.id === cardId);
+    return c ? cardPrompt(c) : key;
+  };
+
+  return (
+    <div className="screen">
+      <button className="btn quiet" style={{ paddingLeft: 0 }} onClick={onBack}>← Decks</button>
+      <h1>Your cards</h1>
+      <p className="muted small" style={{ margin: '4px 0 12px' }}>
+        Cards you wrote yourself, often the harder ones from your weekly review. They're reviewed like flip cards.
+        Level {n.level.level} · {n.xp} XP.
+      </p>
+
+      {editing === 'new' ? (
+        <div className="panel"><UserCardForm onDone={() => setEditing(null)} /></div>
+      ) : (
+        <button className="btn primary block" onClick={() => setEditing('new')}>Write a card</button>
+      )}
+
+      {deck && deck.cards.length > 0 && (
+        <button
+          className="btn block"
+          style={{ marginTop: 8 }}
+          onClick={() => onStart(shuffle(deck.cards).map((card) => ({ deck, card, isNew: false })), 'Your cards', 'practice')}
+        >
+          Practice {deck.cards.length} cards <span className="muted small">no XP</span>
+        </button>
+      )}
+
+      <ul className="list" style={{ marginTop: 12 }}>
+        {notes.userCards.map((c) => (
+          <li key={c.id}>
+            {editing === c.id ? (
+              <UserCardForm cardId={c.id} initial={c} from={c.from} onDone={() => setEditing(null)} />
+            ) : (
+              <>
+                <div>{c.front}</div>
+                <div className="answer small-answer">{c.back}</div>
+                {c.from.length > 0 && <div className="muted small">Grew from: {c.from.map(fromLabel).join('; ')}</div>}
+                <div className="row">
+                  <button className="btn quiet small" style={{ paddingLeft: 0, minHeight: 36 }} onClick={() => setEditing(c.id)}>Edit</button>
+                  <button
+                    className="btn quiet small"
+                    style={{ minHeight: 36 }}
+                    onClick={() => confirm('Remove this card? Its review history stays in your log.') && saveUserCard({ cardId: c.id, front: c.front, back: c.back, removed: true })}
+                  >
+                    Remove
+                  </button>
+                </div>
+              </>
+            )}
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }

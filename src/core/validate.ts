@@ -1,7 +1,7 @@
 // Checks a deck file for mistakes. Self-contained so `npm run check-decks` can run it with plain Node.
 
 const KNOWN_TYPES = ['mc', 'flip', 'classify', 'rewrite', 'map'];
-const BUILT_TYPES = ['mc', 'flip', 'classify'];
+const BUILT_TYPES = ['mc', 'flip', 'classify', 'rewrite'];
 /** More items than this in one answer is hard to recall as a unit. */
 export const MAX_LIST_ITEMS = 4;
 
@@ -59,7 +59,13 @@ export function validateDeck(deck: any, fileName = 'deck'): DeckReport {
       else if (!card.categories.includes(card.answer)) err(`${where} has "answer" = ${JSON.stringify(card.answer)}, which isn't one of its categories`);
     }
 
-    const prompt = card.q ?? card.front ?? card.quote;
+    if (type === 'rewrite') {
+      if (!isText(card.task)) err(`${where} needs a "task" (what to rewrite it as)`);
+      if (!isText(card.directive)) err(`${where} needs a "directive" (the cue to rewrite)`);
+      if (!isText(card.example)) err(`${where} needs an "example" (your version from your notes)`);
+    }
+
+    const prompt = card.q ?? card.front ?? card.quote ?? card.directive;
     if (isText(prompt)) {
       const k = String(prompt).trim().toLowerCase();
       if (prompts.has(k)) warn(`${where} asks the same thing as ${prompts.get(k)}`);

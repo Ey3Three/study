@@ -109,7 +109,7 @@ h3 { font-size: 18px; }
   border: 1px solid var(--line); border-radius: var(--radius); background: var(--card);
   padding: 22px 18px; margin-top: 8px;
 }
-.card .tag { font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.tag { font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
 .card .prompt { font-family: var(--display); font-size: 23px; line-height: 1.3; margin: 8px 0 18px; text-wrap: balance; }
 .options { display: grid; gap: 8px; }
 .option {
@@ -216,3 +216,11 @@ details > summary { cursor: pointer; font-weight: 500; color: var(--maroon); min
 .badges li span { font-size: 13px; }
 .badges li.earned { border-style: solid; border-color: var(--maroon); background: var(--maroon-soft); color: var(--ink); }
 .badges li.earned b { color: var(--maroon); }
+
+/* Phase 3: hooks, brain dumps, weekly review */
+.hook { margin-top: 12px; padding: 10px 12px; border-left: 3px solid var(--maroon); background: var(--sunk); border-radius: 0 10px 10px 0; white-space: pre-wrap; }
+.check-row { display: flex; gap: 12px; align-items: flex-start; cursor: pointer; }
+.check-row input { width: 22px; height: 22px; flex: none; margin-top: 2px; accent-color: var(--maroon); }
+.panel.accent { border-color: var(--maroon); background: var(--maroon-soft); }
+.user-card-form { margin: 4px 0; }
+h2 .pill { vertical-align: middle; font-family: var(--body); }

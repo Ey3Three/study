@@ -3,12 +3,15 @@ import { useState } from 'react';
 import { addDays, dayKey, dayStart } from '../core/dates';
 import { interleave, isHeavyWeek, shuffle, type QueueItem } from '../core/queue';
 import { isBuilt } from '../core/types';
+import { isWeeklyReviewDay } from '../core/weekly';
 import { useApp } from '../state';
 
 const QUICK = 5;
 
-export function Today({ onStart, onOpenDecks }: { onStart: (items: QueueItem[], title: string) => void; onOpenDecks: () => void }) {
-  const { stats, queue, next7, settings } = useApp();
+export function Today({ onStart, onOpenDecks, onOpenWeekly }: { onStart: (items: QueueItem[], title: string) => void; onOpenDecks: () => void; onOpenWeekly: () => void }) {
+  const { stats, queue, next7, settings, weekly } = useApp();
+  const weeklyCount = weekly.deeper.length + weekly.upgrade.length + weekly.consolidate.length;
+  const sunday = isWeeklyReviewDay(Date.now());
   const [extraNew, setExtraNew] = useState(false);
   const due = queue.due.filter((i) => isBuilt(i.card));
   const fresh = queue.fresh.filter((i) => isBuilt(i.card));
@@ -87,6 +90,16 @@ export function Today({ onStart, onOpenDecks }: { onStart: (items: QueueItem[], 
             you to study the concept first. Study it from your notes, then add its cards.
           </p>
           <button className="btn quiet" style={{ paddingLeft: 0 }} onClick={onOpenDecks}>Choose a concept →</button>
+        </div>
+      )}
+
+      {(weeklyCount > 0 || sunday) && (
+        <div className={`panel ${sunday ? 'accent' : ''}`} style={{ marginTop: 12 }}>
+          <h3>Weekly review{sunday ? ': it’s Sunday' : ''}</h3>
+          <p className="muted small" style={{ margin: '4px 0 12px' }}>
+            {weekly.deeper.length} to go deeper on · {weekly.upgrade.length} ready to upgrade · {weekly.consolidate.length} to consolidate
+          </p>
+          <button className="btn block" onClick={onOpenWeekly}>Open weekly review</button>
         </div>
       )}
 

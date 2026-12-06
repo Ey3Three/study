@@ -34,6 +34,11 @@ describe('validateDeck', () => {
     expect(errors.join('\n')).toMatch(/isn't one of its categories/);
   });
 
+  it('checks rewrite cards', () => {
+    const { errors } = validateDeck({ id: 'x', title: 'X', cards: [{ id: 'a', type: 'rewrite', task: 'Evocative cue', directive: 'd' }] });
+    expect(errors.join('\n')).toMatch(/needs an "example"/);
+  });
+
   it('warns on long lists and repeated prompts', () => {
     const { warnings } = validateDeck({
       id: 'x',

@@ -1,13 +1,15 @@
 // App state: the review log and settings, plus everything derived from them.
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { computeBadges, type Badge } from './core/badges';
-import { makeEvent, makeMark, mergeEvents } from './core/log';
+import { makeEvent, makeMark, makeNote, makeUserCard, mergeEvents } from './core/log';
+import { computeNotes, mineDeck, type Notes } from './core/notes';
+import { weeklyReview, type WeeklyReview } from './core/weekly';
 import { computeMarks, type Marks } from './core/marks';
 import { conceptInfo, type ConceptInfo } from './core/mastery';
 import { buildQueue, forecast, type Queue, type QueueItem } from './core/queue';
 import { replay, type ReplayResult } from './core/replay';
 import { computeStats, type Stats } from './core/stats';
-import { cardTypeOf, type Deck, type Grade, type LogEvent, type MarkEvent } from './core/types';
+import { cardTypeOf, type Deck, type Grade, type LogEvent, type MarkEvent, type NoteEvent, type UserCardEvent } from './core/types';
 import { DECKS } from './decks';
 import * as db from './store/db';
 import { syncWithGist, type SyncResult } from './store/gistSync';
@@ -19,14 +21,22 @@ interface AppState {
   replayed: ReplayResult;
   stats: Stats;
   queue: Queue;
+  /** Your decks, plus "Your cards" once you've written one. */
+  decks: Deck[];
   marks: Marks;
+  notes: Notes;
+  weekly: WeeklyReview;
   /** Mastery per concept, for each deck. */
   concepts: { deck: Deck; info: ConceptInfo[] }[];
   badges: Badge[];
   /** Reviews already scheduled for each of the next 7 days, today first. */
   next7: number[];
   /** Saves an answer and returns the XP it earned. */
-  record: (item: QueueItem, grade: Grade, mode: 'due' | 'practice') => Promise<number>;
+  record: (item: QueueItem, grade: Grade, mode: 'due' | 'practice', text?: string) => Promise<number>;
+  /** Saves a brain dump or a hook. */
+  addNote: (fields: Omit<NoteEvent, 'id' | 'ts' | 'kind'>) => Promise<void>;
+  /** Saves (or removes) a card you wrote. */
+  saveUserCard: (fields: Omit<UserCardEvent, 'id' | 'ts' | 'kind'>) => Promise<void>;
   /** Sets or clears a mark: a concept studied or retired, a card suspended. */
   mark: (fields: Omit<MarkEvent, 'id' | 'ts' | 'kind'>) => Promise<void>;
   importEvents: (events: LogEvent[]) => Promise<number>;
@@ -64,19 +74,28 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const replayed = useMemo(() => replay(events), [events]);
   const stats = useMemo(() => computeStats(replayed.scored, now), [replayed, now]);
   const marks = useMemo(() => computeMarks(events), [events]);
+  const notes = useMemo(() => computeNotes(events), [events]);
+  const decks = useMemo(
+    () => (notes.userCards.length ? [...DECKS, mineDeck(notes.userCards)] : DECKS),
+    [notes],
+  );
   const queue = useMemo(
-    () => buildQueue(DECKS, replayed.progress, replayed.scored, now, settings.newPerDay, marks),
-    [replayed, now, settings.newPerDay, marks],
+    () => buildQueue(decks, replayed.progress, replayed.scored, now, settings.newPerDay, marks),
+    [decks, replayed, now, settings.newPerDay, marks],
   );
   const concepts = useMemo(
-    () => DECKS.map((deck) => ({ deck, info: conceptInfo(deck, replayed.progress, marks) })),
-    [replayed, marks],
+    () => decks.map((deck) => ({ deck, info: conceptInfo(deck, replayed.progress, marks, notes) })),
+    [decks, replayed, marks, notes],
   );
-  const badges = useMemo(() => computeBadges(stats, concepts), [stats, concepts]);
-  const next7 = useMemo(() => forecast(DECKS, replayed.progress, marks, now), [replayed, marks, now]);
+  const badges = useMemo(() => computeBadges(stats, concepts, notes.userCards.length), [stats, concepts, notes]);
+  const next7 = useMemo(() => forecast(decks, replayed.progress, marks, now), [decks, replayed, marks, now]);
+  const weekly = useMemo(
+    () => weeklyReview(decks, replayed.scored, marks, concepts, now),
+    [decks, replayed, marks, concepts, now],
+  );
 
-  const record = useCallback(async (item: QueueItem, grade: Grade, mode: 'due' | 'practice') => {
-    const event = makeEvent({ deckId: item.deck.id, cardId: item.card.id, cardType: cardTypeOf(item.card), grade, mode });
+  const record = useCallback(async (item: QueueItem, grade: Grade, mode: 'due' | 'practice', text?: string) => {
+    const event = makeEvent({ deckId: item.deck.id, cardId: item.card.id, cardType: cardTypeOf(item.card), grade, mode, text });
     await db.addEvents([event]);
     const next = mergeEvents(eventsRef.current, [event]);
     commit(next);
@@ -84,12 +103,17 @@ export function AppProvider({ children }: { children: ReactNode }) {
     return replay(next).scored.find((s) => s.event.id === event.id)?.xp ?? 0;
   }, []);
 
-  const mark = useCallback(async (fields: Omit<MarkEvent, 'id' | 'ts' | 'kind'>) => {
-    const event = makeMark(fields);
+  const append = useCallback(async (event: LogEvent) => {
     await db.addEvents([event]);
     commit(mergeEvents(eventsRef.current, [event]));
     setNow(Date.now());
   }, []);
+  const mark = useCallback((fields: Omit<MarkEvent, 'id' | 'ts' | 'kind'>) => append(makeMark(fields)), [append]);
+  const addNote = useCallback((fields: Omit<NoteEvent, 'id' | 'ts' | 'kind'>) => append(makeNote(fields)), [append]);
+  const saveUserCard = useCallback(
+    (fields: Omit<UserCardEvent, 'id' | 'ts' | 'kind'>) => append(makeUserCard(fields)),
+    [append],
+  );
 
   const importEvents = useCallback(async (incoming: LogEvent[]) => {
     await db.addEvents(incoming);
@@ -115,8 +139,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
   }, [settings, updateSettings]);
 
   const value: AppState = {
-    ready, events, settings, replayed, stats, queue, marks, concepts, badges, next7,
-    record, mark, importEvents, updateSettings, sync,
+    ready, events, settings, replayed, stats, queue, decks, marks, notes, weekly, concepts, badges, next7,
+    record, mark, addNote, saveUserCard, importEvents, updateSettings, sync,
     tick: () => setNow(Date.now()),
   };
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;

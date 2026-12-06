@@ -1,0 +1,130 @@
+// The weekly review. Four short lists: go deeper, ready to upgrade, consolidate, preview.
+// Nothing here writes study content for you: the app only picks the cards; you decide what to do with each.
+import { useState } from 'react';
+import { Hook, SourceLink } from '../cards/shared';
+import type { QueueItem } from '../core/queue';
+import { cardAnswer, cardKey, cardPrompt } from '../core/types';
+import type { WeeklyItem } from '../core/weekly';
+import { useApp } from '../state';
+import { BrainDump } from './BrainDump';
+import { UserCardForm } from './UserCardForm';
+
+type StartFn = (items: QueueItem[], title: string, mode: 'practice') => void;
+
+export function Weekly({ onBack, onStart }: { onBack: () => void; onStart: StartFn }) {
+  const { weekly } = useApp();
+  const { deeper, upgrade, consolidate, preview } = weekly;
+  const empty = !deeper.length && !upgrade.length && !consolidate.length && !preview.length;
+
+  return (
+    <div className="screen">
+      <button className="btn quiet" style={{ paddingLeft: 0 }} onClick={onBack}>← Today</button>
+      <h1>Weekly review</h1>
+      <p className="muted small" style={{ margin: '4px 0 0' }}>
+        Pairs with your Sunday i3 Weekly Review. Work through each list; anything you handle drops off until something changes.
+      </p>
+
+      {empty && <div className="panel" style={{ marginTop: 16 }}><p style={{ margin: 0 }}>Nothing to review this week.</p></div>}
+
+      {deeper.length > 0 && (
+        <>
+          <h2>Go deeper <span className="pill num">{deeper.length}</span></h2>
+          <p className="muted small">Missed 3 times in a row. A card that keeps slipping usually needs a better hook, a split, or a rewrite in your notes, not more repetition.</p>
+          {deeper.map((i) => <DeeperItem key={cardKey(i.deck.id, i.card.id)} item={i} />)}
+        </>
+      )}
+
+      {upgrade.length > 0 && (
+        <>
+          <h2>Ready to upgrade <span className="pill num">{upgrade.length}</span></h2>
+          <p className="muted small">Recalled 3 times in a row. Write a harder card that uses it: compare it, predict with it, or say what breaks without it.</p>
+          {upgrade.map((i) => <UpgradeItem key={cardKey(i.deck.id, i.card.id)} item={i} />)}
+        </>
+      )}
+
+      {consolidate.length > 0 && (
+        <>
+          <h2>Consolidate</h2>
+          <p className="muted small">Concepts you reviewed this week with no brain dump since Monday.</p>
+          {consolidate.map(({ deck, info }) => (
+            <div key={`${deck.id}/${info.id}`}>
+              <h3 style={{ margin: '12px 0 8px' }}>{info.label} <span className="muted small">{deck.title}</span></h3>
+              <BrainDump deck={deck} info={info} onStart={onStart} />
+            </div>
+          ))}
+        </>
+      )}
+
+      {preview.length > 0 && (
+        <>
+          <h2>Preview</h2>
+          <p className="muted small">Next up in each deck. Skim it now so it isn't new when you study it.</p>
+          {preview.map(({ deck, info }) => <PreviewItem key={`${deck.id}/${info.id}`} deck={deck} info={info} />)}
+        </>
+      )}
+    </div>
+  );
+}
+
+function ItemHead({ item }: { item: WeeklyItem }) {
+  return (
+    <>
+      <div className="tag">{item.deck.title}</div>
+      <p style={{ margin: '4px 0' }}>{cardPrompt(item.card)}</p>
+      <div className="answer small-answer">{cardAnswer(item.card)}</div>
+      <SourceLink url={item.card.source_url ?? item.deck.source_url} />
+    </>
+  );
+}
+
+function DeeperItem({ item }: { item: WeeklyItem }) {
+  const { mark } = useApp();
+  const done = () => mark({ mark: 'weekly', on: true, deckId: item.deck.id, target: item.card.id });
+  return (
+    <div className="panel">
+      <ItemHead item={item} />
+      <Hook deckId={item.deck.id} cardId={item.card.id} />
+      <div className="row" style={{ marginTop: 8 }}>
+        <button className="btn" onClick={done}>Handled</button>
+        <button className="btn quiet" onClick={() => mark({ mark: 'suspended', on: true, deckId: item.deck.id, target: item.card.id })}>Let it go (suspend)</button>
+      </div>
+    </div>
+  );
+}
+
+function UpgradeItem({ item }: { item: WeeklyItem }) {
+  const { mark } = useApp();
+  const [writing, setWriting] = useState(false);
+  const done = () => mark({ mark: 'weekly', on: true, deckId: item.deck.id, target: item.card.id });
+  return (
+    <div className="panel">
+      <ItemHead item={item} />
+      {writing ? (
+        <div style={{ marginTop: 12 }}>
+          <UserCardForm
+            from={[cardKey(item.deck.id, item.card.id)]}
+            hint="In your own words. It goes into Your cards and joins your reviews."
+            onDone={() => { setWriting(false); done(); }}
+          />
+        </div>
+      ) : (
+        <div className="row" style={{ marginTop: 12 }}>
+          <button className="btn primary" onClick={() => setWriting(true)}>Write a harder card</button>
+          <button className="btn quiet" onClick={done}>Keep as is</button>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function PreviewItem({ deck, info }: { deck: WeeklyItem['deck']; info: import('../core/mastery').ConceptInfo }) {
+  const source = info.cards.find((c) => c.source_url && c.source_url !== 'GAP')?.source_url ?? (deck.source_url !== 'GAP' ? deck.source_url : undefined);
+  return (
+    <div className="panel">
+      <div className="tag">{deck.title}</div>
+      <h3 style={{ margin: '4px 0' }}>{info.label}</h3>
+      <p className="muted small" style={{ margin: 0 }}>{info.cards.length} {info.cards.length === 1 ? 'card' : 'cards'} waiting. Study it from Decks when you're ready.</p>
+      {source && <p className="small" style={{ margin: '8px 0 0' }}><a href={source} target="_blank" rel="noreferrer">Skim your notes in Notion ↗</a></p>}
+    </div>
+  );
+}

@@ -12,7 +12,9 @@
     { "id": "reflections", "label": "Reflections" },
     { "id": "elicit-provide-elicit", "label": "Elicit, Provide, Elicit" },
     { "id": "four-processes", "label": "Four processes" },
-    { "id": "when-to-put-it-down", "label": "When to put it down" }
+    { "id": "when-to-put-it-down", "label": "When to put it down" },
+    { "id": "evocative-cueing", "label": "Evocative cueing in the room" },
+    { "id": "oars", "label": "OARS" }
   ],
   "cards": [
     {
@@ -326,6 +328,89 @@
       ],
       "answer": "Taking steps",
       "x": "Taking steps: action already taken."
+    },
+    {
+      "id": "mi-018",
+      "type": "rewrite",
+      "concept": "evocative-cueing",
+      "to_confirm": [
+        "concept",
+        "task"
+      ],
+      "source_url": "https://app.notion.com/p/41ada0eb6b0e814ab168f06fa71da7c6",
+      "task": "Evocative cue",
+      "directive": "flatten your lower back",
+      "example": "What changes in your lower back when you engage the outer arches of your feet?",
+      "x": "Asking a question so that the body would find its own answer."
+    },
+    {
+      "id": "mi-019",
+      "type": "rewrite",
+      "concept": "evocative-cueing",
+      "to_confirm": [
+        "concept",
+        "task"
+      ],
+      "source_url": "https://app.notion.com/p/41ada0eb6b0e814ab168f06fa71da7c6",
+      "task": "Evocative cue",
+      "directive": "tuck your tailbone and straighten your leg",
+      "example": "Notice what happens in your lower back when you lift your hip points towards your ribs."
+    },
+    {
+      "id": "mi-020",
+      "type": "rewrite",
+      "concept": "evocative-cueing",
+      "to_confirm": [
+        "concept",
+        "task"
+      ],
+      "source_url": "https://app.notion.com/p/41ada0eb6b0e814ab168f06fa71da7c6",
+      "task": "Evocative cue",
+      "directive": "externally rotate your shoulders and pull your shoulders down from your ears.",
+      "example": "Look at your hands as you turn them away from each other. Can you soften the sides of your neck?",
+      "x": "Use clear, touchable landmarks, and ask the body to notice the resulting sensation."
+    },
+    {
+      "id": "mi-021",
+      "type": "rewrite",
+      "concept": "oars",
+      "to_confirm": [
+        "concept",
+        "task"
+      ],
+      "source_url": "https://app.notion.com/p/41ada0eb6b0e814ab168f06fa71da7c6",
+      "task": "Open question",
+      "directive": "Are your glutes firing?",
+      "example": "Where do you feel the effort in your back leg right now?",
+      "x": "Cannot be failed because there is no right answer."
+    },
+    {
+      "id": "mi-022",
+      "type": "rewrite",
+      "concept": "oars",
+      "to_confirm": [
+        "concept",
+        "task"
+      ],
+      "source_url": "https://app.notion.com/p/41ada0eb6b0e814ab168f06fa71da7c6",
+      "task": "Affirmation",
+      "directive": "the poses look beautiful",
+      "example": "I see the focus it's taking to stabilize that front ankle.",
+      "x": "Affirm the physical effort, not the aesthetic of the posture."
+    },
+    {
+      "id": "mi-023",
+      "type": "rewrite",
+      "concept": "oars",
+      "to_confirm": [
+        "concept",
+        "task"
+      ],
+      "source_url": "https://app.notion.com/p/41ada0eb6b0e814ab168f06fa71da7c6",
+      "task": "Reflection",
+      "directive": "breathe in chair pose",
+      "example": "I see that there's a lot of breath being held in this pose.",
+      "x": "Acknowledge their reality."
     }
   ]
 }

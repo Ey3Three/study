@@ -67,6 +67,15 @@ Decks are JSON files in [`decks/`](decks). Every file there becomes a deck. Afte
       "x": "Optional extra note"
     },
     {
+      "id": "mi-018",
+      "type": "rewrite",            // rewrite a cue, then compare with my notes' version and grade myself
+      "concept": "evocative-cueing",
+      "task": "Evocative cue",      // what to rewrite it as
+      "directive": "The cue to rewrite",
+      "example": "My version from my notes",
+      "x": "Optional note shown with the answer"
+    },
+    {
       "id": "mi-011",
       "type": "classify",           // tap the category a quote belongs to
       "concept": "darn",
@@ -81,7 +90,7 @@ Decks are JSON files in [`decks/`](decks). Every file there becomes a deck. Afte
 
 - **Only copy from my notes.** If a field's text isn't in my notes yet, write `"GAP"` as its value, or list the field in `"gaps": ["x"]`. The card then shows under *Needs your notes* on its deck page and stays out of reviews.
 - `"to_confirm": ["concept"]` marks a value Claude filled in (never study content) for me to check. Delete the line once I've confirmed it.
-- `x`, `ok`, `no` and `concept` are optional. Rewrite and map cards come in later phases.
+- `x`, `ok`, `no` and `concept` are optional. Map cards come in a later phase.
 - **Give every card a concept.** New cards unlock one concept at a time (see *How I learn with it*). A card with no concept is always open.
 - `npm run check-decks` also warns when an answer is a list of more than 4 items (sh-010 lists 6) and when two cards ask the same thing. Lists that long are hard to recall in one go, so consider splitting them in your notes.
 - Fixing a typo in a card keeps its progress. Changing a card's `id` starts it over.
@@ -92,16 +101,28 @@ The method comes from my [Study → Create → Teach → Audit](https://app.noti
 
 - **Study a concept before drilling it.** A concept's new cards stay locked until I open it (Decks → deck → concept), study it from my notes, and tap *I've studied it*. I can read its cards with their answers first. A concept I'd already started is unlocked automatically.
 - **Answer before I reveal.** On flip cards I type a few words, or tick *I said it out loud*, before *Show answer* works. What I typed sits next to the real answer. Settings can turn this off.
+- **Brain dump, then mirror.** On a concept's page, *Start a brain dump*: I explain everything I know from memory (typed or dictated), then tick each card my dump covered.
+  - The cards I missed become a practice set.
+  - *Copy with my mirror grading prompt* copies the dump with my notebook prompt, so I can check it against my sources.
+  - Every dump is kept, so I can reread how my explanation grew.
+- **Hooks.** After answering any card I can add my own hook: an image, a link to something I know, a cue I'd say in class. It shows on the answer side from then on.
 - **Mastery uses the stages from my study loop:**
   - **New:** not studied yet.
   - **Rookie:** studied, so its cards are in my reviews.
-  - **Ranger:** every card in the concept holds for a week or more (FSRS memory stability of at least 7 days).
+  - **Ranger:** a clean brain dump (it covered every card), and every card holds for a week or more (FSRS memory stability of at least 7 days).
   - **Retired:** I marked that it showed up in class without planning it (my Saturday audit). Its cards keep coming back, further apart.
 - **New cards come in a different order each day,** and reviews are shuffled, so I learn the card, not its neighbors.
 - **Keep the load sustainable.**
   - *The week ahead* on Today shows the reviews already scheduled for the next 7 days.
   - When today's new cards would push that week past my weekly limit (150 by default, set in Settings), they're held back. *Add new anyway* overrides that.
   - FSRS fuzz spreads cards learned together over a few days, so they don't all come back at once.
+- **Weekly review** (on Today, highlighted on Sundays):
+  - **Go deeper:** cards I missed 3 reviews in a row. I add a hook, rewrite or split them in my notes, or let them go.
+  - **Ready to upgrade:** cards I recalled 3 reviews in a row. I write a harder card that uses them; it goes into *Your cards*.
+  - **Consolidate:** concepts I reviewed this week without a brain dump since Monday.
+  - **Preview:** the next concept waiting in each deck.
+  - A card I've handled drops off until a new run of misses or recalls starts.
+- **Your cards** is a deck of cards I write myself (from the weekly review, or *Write your own card* on Decks). They're reviewed like flip cards, and I can edit or remove them.
 - **Quick 5** runs the 5 most overdue cards when I only have a minute.
 - **Suspend** a card I don't need (from the review screen). Bring it back from its deck page.
 - **Leeches:** a card forgotten 8 or more times is tagged as a leech. It stays in my reviews, flagged as worth rewriting in my notes.
@@ -120,8 +141,10 @@ The method comes from my [Study → Create → Teach → Audit](https://app.noti
   - 100 and 1,000 scheduled reviews.
   - My first concept at ranger, and a whole deck at ranger.
   - My first concept retired.
+  - My first brain dump, and my first one that covers every card in a concept.
+  - My first card of my own.
 
-All of this is recalculated from a log of my answers and marks (studied, retired, suspended), so nothing can drift out of step. Marks sync and back up the same way answers do.
+All of this is recalculated from one log: my answers, my marks (studied, retired, suspended), my brain dumps and hooks, and the cards I wrote. So nothing can drift out of step, and all of it syncs and backs up the same way.
 
 ## Back up my progress
 
@@ -156,6 +179,6 @@ scripts/          deck checker
 
 1. ✅ Multiple choice and flip cards, FSRS, XP, levels, streak, daily review, backup, sync
 2. ✅ Study a concept before its cards unlock, answer before reveal, classify cards, mastery stages (rookie, ranger, retired), the week ahead and a weekly limit, Quick 5, suspend, leeches, study calendar, badges
-3. A brain dump per concept (explain it from memory, then check against the cards), a weekly review of cards to go deeper on and cards ready to upgrade, my own hooks and notes on cards, rewrite cards
+3. ✅ Brain dump and mirror per concept, weekly review (go deeper, upgrade, consolidate, preview), hooks, my own cards, rewrite cards
 4. Map rebuild with the GRINDE review
 5. Pull decks from Notion, so my Notion pages are the one source of truth

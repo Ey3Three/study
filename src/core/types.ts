@@ -53,13 +53,26 @@ export interface ClassifyCard extends BaseCard {
   x?: string;
 }
 
-export type Card = McCard | FlipCard | ClassifyCard;
+/** Rewrite: turn a cue from your notes into the form named in `task`, then compare with your notes' version. */
+export interface RewriteCard extends BaseCard {
+  type: 'rewrite';
+  /** What to turn it into, in your notes' words (for example "Evocative cue"). */
+  task: string;
+  /** The cue to rewrite. */
+  directive: string;
+  /** Your version from your notes. */
+  example: string;
+  x?: string;
+}
+
+export type Card = McCard | FlipCard | ClassifyCard | RewriteCard;
 
 /** A card's answer, for lists. */
 export function cardAnswer(card: Card): string {
   if ('q' in card) return card.o[card.c];
   if ('front' in card) return card.back;
   if ('quote' in card) return card.answer;
+  if ('directive' in card) return card.example;
   return '';
 }
 
@@ -68,6 +81,7 @@ export function cardPrompt(card: Card): string {
   if ('q' in card) return card.q;
   if ('front' in card) return card.front;
   if ('quote' in card) return card.quote;
+  if ('directive' in card) return card.directive;
   return (card as BaseCard).id;
 }
 
@@ -103,6 +117,8 @@ export interface ReviewEvent {
   grade: Grade;
   /** 'due' = a scheduled review. 'practice' = extra drilling: 0 XP, schedule untouched. */
   mode: 'due' | 'practice';
+  /** What you typed, on cards that ask you to write (rewrite cards). */
+  text?: string;
 }
 
 /**
@@ -114,26 +130,63 @@ export interface MarkEvent {
   id: string;
   ts: number;
   kind: 'mark';
-  mark: 'studied' | 'retired' | 'suspended';
+  mark: 'studied' | 'retired' | 'suspended' | 'weekly';
   /** true sets the mark, false clears it. */
   on: boolean;
   deckId: string;
-  /** A concept id for studied and retired, a card id for suspended. */
+  /** A concept id for studied and retired, a card id for suspended and weekly (handled in the weekly review). */
   target: string;
 }
 
-/** Everything the app stores: answers and marks. */
-export type LogEvent = ReviewEvent | MarkEvent;
+/**
+ * Your own words: a brain dump on a concept, or a hook (memory aid) on a card.
+ * Dumps are kept as a history. For hooks the latest wins, and empty text clears it.
+ */
+export interface NoteEvent {
+  id: string;
+  ts: number;
+  kind: 'note';
+  note: 'dump' | 'hook';
+  deckId: string;
+  /** A concept id for a dump, a card id for a hook. */
+  target: string;
+  text: string;
+  /** For a dump: the cards you ticked as covered when you checked it. */
+  covered?: string[];
+  /** For a dump: how many cards there were to cover. */
+  of?: number;
+}
+
+/** A card you wrote yourself, in the "Your cards" deck. The latest version wins. */
+export interface UserCardEvent {
+  id: string;
+  ts: number;
+  kind: 'usercard';
+  cardId: string;
+  front: string;
+  back: string;
+  /** The deck cards it grew out of, as `deckId/cardId`. */
+  from?: string[];
+  removed?: boolean;
+}
+
+/** Everything the app stores: answers, marks, your notes and your own cards. */
+export type LogEvent = ReviewEvent | MarkEvent | NoteEvent | UserCardEvent;
 
 export const isMark = (e: LogEvent): e is MarkEvent => (e as MarkEvent).kind === 'mark';
-export const isReview = (e: LogEvent): e is ReviewEvent => !isMark(e);
+export const isNote = (e: LogEvent): e is NoteEvent => (e as NoteEvent).kind === 'note';
+export const isUserCard = (e: LogEvent): e is UserCardEvent => (e as UserCardEvent).kind === 'usercard';
+export const isReview = (e: LogEvent): e is ReviewEvent => !('kind' in e);
+
+/** The deck that holds the cards you write yourself. */
+export const MINE = 'mine';
 
 export const cardKey = (deckId: string, cardId: string) => `${deckId}/${cardId}`;
 
 export const cardTypeOf = (card: Card): CardType => card.type ?? 'mc';
 
 /** Card types this version of the app can show. */
-export const BUILT_TYPES: ReadonlySet<CardType> = new Set<CardType>(['mc', 'flip', 'classify']);
+export const BUILT_TYPES: ReadonlySet<CardType> = new Set<CardType>(['mc', 'flip', 'classify', 'rewrite']);
 export const isBuilt = (card: Card) => BUILT_TYPES.has(cardTypeOf(card));
 
 /** True when a card still has holes your notes need to fill. */

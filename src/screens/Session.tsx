@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { ClassifyCard } from '../cards/ClassifyCard';
 import { FlipCard } from '../cards/FlipCard';
 import { McCard } from '../cards/McCard';
+import { RewriteCard } from '../cards/RewriteCard';
 import type { CardProps } from '../cards/shared';
 import type { QueueItem } from '../core/queue';
 import { isLeech } from '../core/mastery';
@@ -28,10 +29,10 @@ export function Session({ items, mode: startMode, title, onExit }: Props) {
   const item = queue[index];
   const finished = index >= queue.length;
 
-  async function onGrade(grade: Grade) {
+  async function onGrade(grade: Grade, text?: string) {
     if (grade > 1 && settings.sound) playChime();
     if (grade === 1) setMissed((m) => [...m, item]);
-    const xp = await record(item, grade, mode);
+    const xp = await record(item, grade, mode, text);
     setTally((t) => ({ answered: t.answered + 1, right: t.right + (grade > 1 ? 1 : 0), xp: t.xp + xp }));
     return xp;
   }
@@ -88,7 +89,8 @@ export function Session({ items, mode: startMode, title, onExit }: Props) {
       {type === 'mc' && <McCard key={`${index}-${item.card.id}`} {...props} />}
       {type === 'flip' && <FlipCard key={`${index}-${item.card.id}`} {...props} />}
       {type === 'classify' && <ClassifyCard key={`${index}-${item.card.id}`} {...props} />}
-      {type !== 'mc' && type !== 'flip' && type !== 'classify' && (
+      {type === 'rewrite' && <RewriteCard key={`${index}-${item.card.id}`} {...props} />}
+      {type === 'map' && (
         <div className="card">
           <p>This is a {type} card, which arrives in a later phase.</p>
           <button className="btn block" onClick={props.onNext}>Skip</button>
