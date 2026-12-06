@@ -235,10 +235,13 @@ export const cardTypeOf = (card: Card): CardType => card.type ?? 'mc';
 export const BUILT_TYPES: ReadonlySet<CardType> = new Set<CardType>(['mc', 'flip', 'classify', 'rewrite', 'map']);
 export const isBuilt = (card: Card) => BUILT_TYPES.has(cardTypeOf(card));
 
-/** True when a card still has holes your notes need to fill. */
+/** Where a card comes from. A GAP here is a missing citation, which the deck check reports; it never holds a card out of reviews. */
+const SOURCE_FIELDS: ReadonlySet<string> = new Set(['source_url', 'drive_url', 'cite', 'to_confirm']);
+
+/** True when a card's study content still has holes your notes need to fill. */
 export function hasGap(card: Card): boolean {
   if (card.gaps && card.gaps.length > 0) return true;
-  return Object.values(card).some(
-    (v) => v === GAP || (Array.isArray(v) && v.some((item) => item === GAP)),
+  return Object.entries(card).some(
+    ([k, v]) => !SOURCE_FIELDS.has(k) && (v === GAP || (Array.isArray(v) && v.some((item) => item === GAP))),
   );
 }

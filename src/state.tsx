@@ -48,10 +48,15 @@ interface AppState {
 
 const Ctx = createContext<AppState | null>(null);
 
+/** Shortest wait between automatic syncs. */
+const AUTO_SYNC_GAP = 5 * 60 * 1000;
+
 export function AppProvider({ children }: { children: ReactNode }) {
   const [ready, setReady] = useState(false);
   const [events, setEvents] = useState<LogEvent[]>([]);
   const [settings, setSettings] = useState<db.Settings>(db.DEFAULT_SETTINGS);
+  const settingsRef = useRef(settings);
+  settingsRef.current = settings;
   const [now, setNow] = useState(Date.now());
   // Latest log, readable inside callbacks without waiting for a re-render.
   const eventsRef = useRef<LogEvent[]>([]);
@@ -61,11 +66,13 @@ export function AppProvider({ children }: { children: ReactNode }) {
   };
 
   useEffect(() => {
-    Promise.all([db.loadEvents(), db.loadSettings()]).then(([e, s]) => {
-      commit(mergeEvents(e));
-      setSettings(s);
-      setReady(true);
-    });
+    Promise.all([db.loadEvents(), db.loadSettings()])
+      .then(([e, s]) => {
+        commit(mergeEvents(e));
+        setSettings(s);
+      })
+      .catch((err) => console.error('Could not open saved progress', err))
+      .finally(() => setReady(true));
     const refresh = () => document.visibilityState === 'visible' && setNow(Date.now());
     document.addEventListener('visibilitychange', refresh);
     return () => document.removeEventListener('visibilitychange', refresh);
@@ -124,19 +131,41 @@ export function AppProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const updateSettings = useCallback(async (patch: Partial<db.Settings>) => {
-    const next = { ...settings, ...patch };
+    const next = { ...settingsRef.current, ...patch };
+    settingsRef.current = next;
     setSettings(next);
     await db.saveSettings(next);
-  }, [settings]);
+  }, []);
 
   const sync = useCallback(async () => {
     if (!settings.gistToken) throw new Error('Add a GitHub token first.');
     const result = await syncWithGist(settings.gistToken, settings.gistId, eventsRef.current);
     await db.addEvents(result.events);
-    commit(result.events);
+    // Keep anything answered while the sync was running.
+    commit(mergeEvents(eventsRef.current, result.events));
     await updateSettings({ gistId: result.gistId, lastSync: Date.now() });
     return result;
   }, [settings, updateSettings]);
+
+  // With a token saved, sync on its own when the app opens or comes back to the screen, at most every few minutes.
+  const syncRef = useRef(sync);
+  syncRef.current = sync;
+  const autoSyncing = useRef(false);
+  useEffect(() => {
+    if (!ready) return;
+    const run = () => {
+      const s = settingsRef.current;
+      if (!s.gistToken || autoSyncing.current || document.visibilityState !== 'visible') return;
+      if (s.lastSync && Date.now() - s.lastSync < AUTO_SYNC_GAP) return;
+      autoSyncing.current = true;
+      syncRef.current()
+        .catch((err) => console.warn('Auto sync failed; Sync now in Settings shows why', err))
+        .finally(() => { autoSyncing.current = false; });
+    };
+    run();
+    document.addEventListener('visibilitychange', run);
+    return () => document.removeEventListener('visibilitychange', run);
+  }, [ready]);
 
   const value: AppState = {
     ready, events, settings, replayed, stats, queue, decks, marks, notes, weekly, concepts, badges, next7,
