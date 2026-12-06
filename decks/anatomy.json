@@ -1,0 +1,687 @@
+{
+  "id": "anatomy",
+  "title": "Anatomy foundations",
+  "version": 1,
+  "source_url": "https://app.notion.com/p/897d17937dbe46dcb22bc8847943e637",
+  "concepts": [
+    {
+      "id": "skeletal-system",
+      "label": "Skeletal system"
+    },
+    {
+      "id": "joint-types",
+      "label": "Joint types"
+    },
+    {
+      "id": "joint-movements",
+      "label": "Joint movements"
+    },
+    {
+      "id": "muscle-contraction",
+      "label": "Muscle contraction"
+    },
+    {
+      "id": "range-of-motion",
+      "label": "Range of motion"
+    },
+    {
+      "id": "aches-pains",
+      "label": "Aches and pains"
+    },
+    {
+      "id": "nervous-system-breath",
+      "label": "Nervous system and breath"
+    },
+    {
+      "id": "major-muscles",
+      "label": "Major muscles"
+    },
+    {
+      "id": "feet-ground-force",
+      "label": "Feet and ground force"
+    }
+  ],
+  "cards": [
+    {
+      "id": "an-001",
+      "type": "flip",
+      "concept": "skeletal-system",
+      "source_url": "https://app.notion.com/p/897d17937dbe46dcb22bc8847943e637",
+      "front": "Which major bones does the skeletal system section cover?",
+      "back": "GAP",
+      "x": "YTT Curriculum — Anatomy, Physiology & Biomechanics: \"Major Bones to Cover: (Fill in from course materials — marked ??? in original notes)\""
+    },
+    {
+      "id": "an-002",
+      "type": "flip",
+      "concept": "skeletal-system",
+      "source_url": "https://app.notion.com/p/897d17937dbe46dcb22bc8847943e637",
+      "front": "Why do teachers need to know skeletal landmarks?",
+      "back": "Understanding skeletal landmarks helps teachers cue alignment without guessing. Students learn why a cue matters, not just what to do.",
+      "x": "YTT Curriculum — Anatomy, Physiology & Biomechanics: \"Related to trainees: Understanding skeletal landmarks helps teachers cue alignment without guessing.\""
+    },
+    {
+      "id": "an-003",
+      "type": "classify",
+      "concept": "joint-types",
+      "source_url": "https://app.notion.com/p/897d17937dbe46dcb22bc8847943e637",
+      "quote": "Knee, Elbow",
+      "categories": [
+        "Hinge",
+        "Ball & Socket",
+        "Condyloid",
+        "Pivot",
+        "Gliding/Plane",
+        "Saddle",
+        "Fixed/Fibrous"
+      ],
+      "answer": "Hinge",
+      "x": "YTT Curriculum — Anatomy, Physiology & Biomechanics, Joint Types: \"Hinge | Knee, Elbow | Flexion/extension patterns\""
+    },
+    {
+      "id": "an-004",
+      "type": "classify",
+      "concept": "joint-types",
+      "source_url": "https://app.notion.com/p/897d17937dbe46dcb22bc8847943e637",
+      "quote": "Hip, Shoulder",
+      "categories": [
+        "Hinge",
+        "Ball & Socket",
+        "Condyloid",
+        "Pivot",
+        "Gliding/Plane",
+        "Saddle",
+        "Fixed/Fibrous"
+      ],
+      "answer": "Ball & Socket",
+      "x": "YTT Curriculum — Anatomy, Physiology & Biomechanics, Joint Types: \"Ball & Socket | Hip, Shoulder | Multi-directional movement\""
+    },
+    {
+      "id": "an-005",
+      "type": "classify",
+      "concept": "joint-types",
+      "source_url": "https://app.notion.com/p/897d17937dbe46dcb22bc8847943e637",
+      "quote": "Wrist, Knuckles",
+      "categories": [
+        "Hinge",
+        "Ball & Socket",
+        "Condyloid",
+        "Pivot",
+        "Gliding/Plane",
+        "Saddle",
+        "Fixed/Fibrous"
+      ],
+      "answer": "Condyloid",
+      "x": "YTT Curriculum — Anatomy, Physiology & Biomechanics, Joint Types: \"Condyloid | Wrist, Knuckles | Partial rotation\""
+    },
+    {
+      "id": "an-006",
+      "type": "classify",
+      "concept": "joint-types",
+      "source_url": "https://app.notion.com/p/897d17937dbe46dcb22bc8847943e637",
+      "quote": "Neck (atlas/axis)",
+      "categories": [
+        "Hinge",
+        "Ball & Socket",
+        "Condyloid",
+        "Pivot",
+        "Gliding/Plane",
+        "Saddle",
+        "Fixed/Fibrous"
+      ],
+      "answer": "Pivot",
+      "x": "YTT Curriculum — Anatomy, Physiology & Biomechanics, Joint Types: \"Pivot | Neck (atlas/axis) | Rotation\""
+    },
+    {
+      "id": "an-007",
+      "type": "classify",
+      "concept": "joint-types",
+      "source_url": "https://app.notion.com/p/897d17937dbe46dcb22bc8847943e637",
+      "quote": "Wrist carpals, Spine facets",
+      "categories": [
+        "Hinge",
+        "Ball & Socket",
+        "Condyloid",
+        "Pivot",
+        "Gliding/Plane",
+        "Saddle",
+        "Fixed/Fibrous"
+      ],
+      "answer": "Gliding/Plane",
+      "x": "YTT Curriculum — Anatomy, Physiology & Biomechanics, Joint Types: \"Gliding/Plane | Wrist carpals, Spine facets | Subtle gliding movement\""
+    },
+    {
+      "id": "an-008",
+      "type": "classify",
+      "concept": "joint-types",
+      "source_url": "https://app.notion.com/p/897d17937dbe46dcb22bc8847943e637",
+      "quote": "Thumb (CMC)",
+      "categories": [
+        "Hinge",
+        "Ball & Socket",
+        "Condyloid",
+        "Pivot",
+        "Gliding/Plane",
+        "Saddle",
+        "Fixed/Fibrous"
+      ],
+      "answer": "Saddle",
+      "x": "YTT Curriculum — Anatomy, Physiology & Biomechanics, Joint Types: \"Saddle | Thumb (CMC) | Opposition movement\""
+    },
+    {
+      "id": "an-009",
+      "type": "classify",
+      "concept": "joint-types",
+      "source_url": "https://app.notion.com/p/897d17937dbe46dcb22bc8847943e637",
+      "quote": "Skull sutures",
+      "categories": [
+        "Hinge",
+        "Ball & Socket",
+        "Condyloid",
+        "Pivot",
+        "Gliding/Plane",
+        "Saddle",
+        "Fixed/Fibrous"
+      ],
+      "answer": "Fixed/Fibrous",
+      "x": "YTT Curriculum — Anatomy, Physiology & Biomechanics, Joint Types: \"Fixed/Fibrous | Skull sutures | No movement — stability\""
+    },
+    {
+      "id": "an-010",
+      "type": "flip",
+      "concept": "joint-movements",
+      "source_url": "https://app.notion.com/p/897d17937dbe46dcb22bc8847943e637",
+      "front": "What is flexion?",
+      "back": "Decreasing the angle at a joint. Key poses: forward folds, Child's Pose.",
+      "x": "YTT Curriculum — Anatomy, Physiology & Biomechanics, Biomechanics — Joint Movement: \"Flexion | Decreasing the angle at a joint | Forward folds, Child's Pose\""
+    },
+    {
+      "id": "an-011",
+      "type": "flip",
+      "concept": "joint-movements",
+      "source_url": "https://app.notion.com/p/897d17937dbe46dcb22bc8847943e637",
+      "front": "What is extension?",
+      "back": "Increasing the angle at a joint. Key poses: backbends, standing tall.",
+      "x": "YTT Curriculum — Anatomy, Physiology & Biomechanics, Biomechanics — Joint Movement: \"Extension | Increasing the angle at a joint | Backbends, standing tall\""
+    },
+    {
+      "id": "an-012",
+      "type": "flip",
+      "concept": "joint-movements",
+      "source_url": "https://app.notion.com/p/897d17937dbe46dcb22bc8847943e637",
+      "front": "What is adduction?",
+      "back": "Moving toward the midline. Key pose: inner thigh engagement.",
+      "x": "YTT Curriculum — Anatomy, Physiology & Biomechanics, Biomechanics — Joint Movement: \"Adduction | Moving toward the midline | Inner thigh engagement\""
+    },
+    {
+      "id": "an-013",
+      "type": "flip",
+      "concept": "joint-movements",
+      "source_url": "https://app.notion.com/p/897d17937dbe46dcb22bc8847943e637",
+      "front": "What is abduction?",
+      "back": "Moving away from the midline. Key poses: Warrior II, hip opening.",
+      "x": "YTT Curriculum — Anatomy, Physiology & Biomechanics, Biomechanics — Joint Movement: \"Abduction | Moving away from the midline | Warrior II, hip opening\""
+    },
+    {
+      "id": "an-014",
+      "type": "flip",
+      "concept": "joint-movements",
+      "source_url": "https://app.notion.com/p/897d17937dbe46dcb22bc8847943e637",
+      "front": "What is dorsiflexion?",
+      "back": "Foot toward shin. Key poses: hamstring work, standing balance.",
+      "x": "YTT Curriculum — Anatomy, Physiology & Biomechanics, Biomechanics — Joint Movement: \"Dorsiflexion | Foot toward shin | Hamstring work, standing balance\""
+    },
+    {
+      "id": "an-015",
+      "type": "flip",
+      "concept": "joint-movements",
+      "source_url": "https://app.notion.com/p/897d17937dbe46dcb22bc8847943e637",
+      "front": "What creates joint stabilization?",
+      "back": "Muscular co-contraction and alignment create safe, stable movement in yoga.",
+      "x": "YTT Curriculum — Anatomy, Physiology & Biomechanics: \"Joint stabilization: How muscular co-contraction and alignment create safe, stable movement in yoga.\""
+    },
+    {
+      "id": "an-016",
+      "type": "flip",
+      "concept": "joint-movements",
+      "source_url": "https://app.notion.com/p/897d17937dbe46dcb22bc8847943e637",
+      "front": "Trick question: you take your arm straight out in front of you and twist it toward the midline. What plane are you on?",
+      "back": "The transverse plane. Arm straight out in front (sagittal starting position) + internal rotation = transverse plane.",
+      "x": "YTT Curriculum — Anatomy, Physiology & Biomechanics, The Plane of Motion Question: \"Arm straight out in front (sagittal starting position) + internal rotation = transverse plane\""
+    },
+    {
+      "id": "an-017",
+      "type": "flip",
+      "concept": "joint-movements",
+      "source_url": "https://app.notion.com/p/897d17937dbe46dcb22bc8847943e637",
+      "front": "What does the plane of a rotation depend on?",
+      "back": "The starting position of the joint: movement from one anatomical position to where the joint is in space, not just the direction of the twist.",
+      "x": "YTT Curriculum — Anatomy, Physiology & Biomechanics: \"When we talk about rotation, we're talking about movement from one anatomical position to where the joint is in space — not just the direction of the twist. The plane of motion depends on the starting position of the joint.\""
+    },
+    {
+      "id": "an-018",
+      "type": "flip",
+      "concept": "muscle-contraction",
+      "source_url": "https://app.notion.com/p/897d17937dbe46dcb22bc8847943e637",
+      "front": "What happens in a concentric contraction?",
+      "back": "The muscle shortens while producing force.",
+      "x": "YTT Curriculum — Anatomy, Physiology & Biomechanics: \"Concentric | Muscle shortens while producing force | Bicep curls upward, lifting into Warrior III\""
+    },
+    {
+      "id": "an-019",
+      "type": "flip",
+      "concept": "muscle-contraction",
+      "source_url": "https://app.notion.com/p/897d17937dbe46dcb22bc8847943e637",
+      "front": "What happens in an eccentric contraction?",
+      "back": "The muscle lengthens while producing force.",
+      "x": "YTT Curriculum — Anatomy, Physiology & Biomechanics: \"Eccentric | Muscle lengthens while producing force | Lowering from Chaturanga, slow descent\""
+    },
+    {
+      "id": "an-020",
+      "type": "flip",
+      "concept": "muscle-contraction",
+      "source_url": "https://app.notion.com/p/897d17937dbe46dcb22bc8847943e637",
+      "front": "What happens in an isometric contraction?",
+      "back": "The muscle contracts without changing length.",
+      "x": "YTT Curriculum — Anatomy, Physiology & Biomechanics: \"Isometric | Muscle contracts without changing length | Holding Plank, pressing foot into floor in standing poses\""
+    },
+    {
+      "id": "an-021",
+      "type": "classify",
+      "concept": "muscle-contraction",
+      "source_url": "https://app.notion.com/p/897d17937dbe46dcb22bc8847943e637",
+      "quote": "Lowering from Chaturanga, slow descent",
+      "categories": [
+        "Concentric",
+        "Eccentric",
+        "Isometric"
+      ],
+      "answer": "Eccentric",
+      "x": "YTT Curriculum — Anatomy, Physiology & Biomechanics, Types of Muscle Contraction: \"Eccentric | Muscle lengthens while producing force | Lowering from Chaturanga, slow descent\""
+    },
+    {
+      "id": "an-022",
+      "type": "classify",
+      "concept": "muscle-contraction",
+      "source_url": "https://app.notion.com/p/897d17937dbe46dcb22bc8847943e637",
+      "quote": "Lifting into Warrior III",
+      "categories": [
+        "Concentric",
+        "Eccentric",
+        "Isometric"
+      ],
+      "answer": "Concentric",
+      "x": "YTT Curriculum — Anatomy, Physiology & Biomechanics, Types of Muscle Contraction: \"Concentric | Muscle shortens while producing force | Bicep curls upward, lifting into Warrior III\""
+    },
+    {
+      "id": "an-023",
+      "type": "classify",
+      "concept": "muscle-contraction",
+      "source_url": "https://app.notion.com/p/897d17937dbe46dcb22bc8847943e637",
+      "quote": "Holding Plank",
+      "categories": [
+        "Concentric",
+        "Eccentric",
+        "Isometric"
+      ],
+      "answer": "Isometric",
+      "x": "YTT Curriculum — Anatomy, Physiology & Biomechanics, Types of Muscle Contraction: \"Isometric | Muscle contracts without changing length | Holding Plank, pressing foot into floor in standing poses\""
+    },
+    {
+      "id": "an-024",
+      "type": "classify",
+      "concept": "muscle-contraction",
+      "source_url": "https://app.notion.com/p/897d17937dbe46dcb22bc8847943e637",
+      "quote": "Pressing foot into floor in standing poses",
+      "categories": [
+        "Concentric",
+        "Eccentric",
+        "Isometric"
+      ],
+      "answer": "Isometric",
+      "x": "YTT Curriculum — Anatomy, Physiology & Biomechanics, Types of Muscle Contraction: \"Isometric | Muscle contracts without changing length | Holding Plank, pressing foot into floor in standing poses\""
+    },
+    {
+      "id": "an-025",
+      "type": "flip",
+      "concept": "muscle-contraction",
+      "source_url": "https://app.notion.com/p/897d17937dbe46dcb22bc8847943e637",
+      "front": "What do HIMA and PIMA stand for?",
+      "back": "High-Intensity Muscle Activation and Progressive Isometric Muscle Activation. Core to the I3 method.",
+      "x": "YTT Curriculum — Anatomy, Physiology & Biomechanics: \"HIMA / PIMA — High-Intensity Muscle Activation, Progressive Isometric Muscle Activation. Core to the I3 method.\""
+    },
+    {
+      "id": "an-026",
+      "type": "flip",
+      "concept": "range-of-motion",
+      "source_url": "https://app.notion.com/p/897d17937dbe46dcb22bc8847943e637",
+      "front": "What is active ROM (mobility)?",
+      "back": "The amount of motion a joint can produce without any external support, driven by muscle strength alone.",
+      "x": "YTT Curriculum — Anatomy, Physiology & Biomechanics: \"Active ROM / Mobility | The amount of motion a joint can produce without any external support — driven by muscle strength alone\""
+    },
+    {
+      "id": "an-027",
+      "type": "flip",
+      "concept": "range-of-motion",
+      "source_url": "https://app.notion.com/p/897d17937dbe46dcb22bc8847943e637",
+      "front": "What is passive ROM (flexibility)?",
+      "back": "The amount of motion a joint can achieve with external support (gravity, a strap, another person).",
+      "x": "YTT Curriculum — Anatomy, Physiology & Biomechanics: \"Passive ROM / Flexibility | The amount of motion a joint can achieve with external support (gravity, a strap, another person)\""
+    },
+    {
+      "id": "an-028",
+      "type": "flip",
+      "concept": "range-of-motion",
+      "source_url": "https://app.notion.com/p/897d17937dbe46dcb22bc8847943e637",
+      "front": "What is end range strength?",
+      "back": "A form of passive ROM: the ability to produce force at the very end of the available range.",
+      "x": "YTT Curriculum — Anatomy, Physiology & Biomechanics: \"End Range Strength | A form of passive ROM — the ability to produce force at the very end of the available range\""
+    },
+    {
+      "id": "an-029",
+      "type": "flip",
+      "concept": "range-of-motion",
+      "source_url": "https://app.notion.com/p/897d17937dbe46dcb22bc8847943e637",
+      "front": "Passive flexibility without active control equals what? And what is the goal?",
+      "back": "Injury risk. The goal is to earn your range: build strength through the full ROM, not just into it.",
+      "x": "YTT Curriculum — Anatomy, Physiology & Biomechanics: \"Key insight: Passive flexibility without active control = injury risk. The goal is to earn your range — build strength through the full ROM, not just into it.\""
+    },
+    {
+      "id": "an-030",
+      "type": "flip",
+      "concept": "range-of-motion",
+      "source_url": "https://app.notion.com/p/897d17937dbe46dcb22bc8847943e637",
+      "front": "How do you explain active vs. passive flexibility to students?",
+      "back": "\"Active flexibility is flexibility you control. Passive flexibility is flexibility you're borrowing.\"",
+      "x": "YTT Curriculum — Anatomy, Physiology & Biomechanics, Teaching Application: \"Teach students the difference: \"Active flexibility is flexibility you control. Passive flexibility is flexibility you're borrowing.\"\""
+    },
+    {
+      "id": "an-031",
+      "type": "flip",
+      "concept": "range-of-motion",
+      "source_url": "https://app.notion.com/p/897d17937dbe46dcb22bc8847943e637",
+      "front": "What does ERE stand for, and how do you build end range strength?",
+      "back": "End Range Engagement. Build it with isometrics at the edge of the range.",
+      "x": "YTT Curriculum — Anatomy, Physiology & Biomechanics: \"End range strength is the bridge: build it with isometrics at the edge of the range. This is the core of the I3 System — ERE (End Range Engagement)\""
+    },
+    {
+      "id": "an-032",
+      "type": "flip",
+      "concept": "range-of-motion",
+      "source_url": "https://app.notion.com/p/897d17937dbe46dcb22bc8847943e637",
+      "front": "Why is muscle length the \"tension multiplier\"?",
+      "back": "Loading a muscle at long length stacks passive tension onto active tension, so long-length isometrics can approach full-ROM growth.",
+      "x": "YTT Curriculum — Anatomy, Physiology & Biomechanics, Evidence annotation (Jul 8, 2026): \"muscle length is the tension multiplier: loading a muscle at long length stacks passive tension onto active tension, so long-length isometrics can approach full-ROM growth (Oranchuk 2019; 2025 quad trial).\""
+    },
+    {
+      "id": "an-033",
+      "type": "flip",
+      "concept": "range-of-motion",
+      "source_url": "https://app.notion.com/p/897d17937dbe46dcb22bc8847943e637",
+      "front": "How should you space heavy end-range loads, and why?",
+      "back": "About every other day, because tendon adaptation (collagen) is slow and duration-driven. Muscle (eccentric-damaged) needs 48–72h. Periodize by tool, not by week.",
+      "x": "YTT Curriculum — Anatomy, Physiology & Biomechanics, Recovery footnote: \"tendon adaptation (collagen) is slow and duration-driven — space heavy end-range loads ~every other day; muscle (eccentric-damaged) needs 48–72h. Periodize by tool, not by week.\""
+    },
+    {
+      "id": "an-034",
+      "type": "flip",
+      "concept": "aches-pains",
+      "source_url": "https://app.notion.com/p/897d17937dbe46dcb22bc8847943e637",
+      "front": "Most aches and pains come from which three sources?",
+      "back": "Muscular imbalance, weakness at end range, compensation patterns.",
+      "x": "YTT Curriculum — Anatomy, Physiology & Biomechanics, The Problem: \"1. Muscular imbalance 2. Weakness at end range 3. Compensation patterns\""
+    },
+    {
+      "id": "an-035",
+      "type": "flip",
+      "concept": "aches-pains",
+      "source_url": "https://app.notion.com/p/897d17937dbe46dcb22bc8847943e637",
+      "front": "What is a muscular imbalance?",
+      "back": "One side of a joint is stronger/tighter than the other, pulling it out of alignment.",
+      "x": "YTT Curriculum — Anatomy, Physiology & Biomechanics: \"Muscular imbalance — one side of a joint is stronger/tighter than the other, pulling it out of alignment\""
+    },
+    {
+      "id": "an-036",
+      "type": "flip",
+      "concept": "aches-pains",
+      "source_url": "https://app.notion.com/p/897d17937dbe46dcb22bc8847943e637",
+      "front": "What is weakness at end range?",
+      "back": "The joint can get to a position but can't stabilize there; it collapses under load.",
+      "x": "YTT Curriculum — Anatomy, Physiology & Biomechanics: \"Weakness at end range — the joint can get to a position but can't stabilize there; it collapses under load\""
+    },
+    {
+      "id": "an-037",
+      "type": "flip",
+      "concept": "aches-pains",
+      "source_url": "https://app.notion.com/p/897d17937dbe46dcb22bc8847943e637",
+      "front": "What is a compensation pattern?",
+      "back": "A weak or restricted area causes neighboring structures to overwork.",
+      "x": "YTT Curriculum — Anatomy, Physiology & Biomechanics: \"Compensation patterns — a weak or restricted area causes neighboring structures to overwork\""
+    },
+    {
+      "id": "an-038",
+      "type": "flip",
+      "concept": "aches-pains",
+      "source_url": "https://app.notion.com/p/897d17937dbe46dcb22bc8847943e637",
+      "front": "How does asana load muscles differently from traditional strength training?",
+      "back": "Asana builds strength through length: yoga loads muscles in their lengthened state. This addresses weakness at end range, the root of most chronic pain and injury.",
+      "x": "YTT Curriculum — Anatomy, Physiology & Biomechanics, Why Yoga Helps: \"Asana builds strength through length — unlike traditional strength training, yoga loads muscles in their lengthened state. This directly addresses weakness at end range, which is the root of most chronic pain and injury\""
+    },
+    {
+      "id": "an-039",
+      "type": "flip",
+      "concept": "aches-pains",
+      "source_url": "https://app.notion.com/p/897d17937dbe46dcb22bc8847943e637",
+      "front": "A flexible muscle with no strength = ? A strong muscle with no length = ?",
+      "back": "Injury waiting to happen. Restriction and compensation. Strong + Long = resilient, functional, pain-resistant.",
+      "x": "YTT Curriculum — Anatomy, Physiology & Biomechanics: \"A flexible muscle with no strength = injury waiting to happen. A strong muscle with no length = restriction and compensation. Strong + Long = resilient, functional, pain-resistant\""
+    },
+    {
+      "id": "an-040",
+      "type": "flip",
+      "concept": "aches-pains",
+      "source_url": "https://app.notion.com/p/897d17937dbe46dcb22bc8847943e637",
+      "front": "How does asana work as therapy for chronic tightness?",
+      "back": "Regular practice recalibrates the nervous system's resting tension level. Breath + movement together signal safety to the ANS, reducing the protective guarding that causes chronic tightness. The body stops bracing when it trusts the practice.",
+      "x": "YTT Curriculum — Anatomy, Physiology & Biomechanics, Asana as Therapy: \"Regular practice recalibrates the nervous system's resting tension level. Breath + movement together signal safety to the ANS — reducing the protective guarding that causes chronic tightness. The body stops bracing when it trusts the practice.\""
+    },
+    {
+      "id": "an-041",
+      "type": "flip",
+      "concept": "nervous-system-breath",
+      "source_url": "https://app.notion.com/p/897d17937dbe46dcb22bc8847943e637",
+      "front": "What is the sympathetic nervous system, and which guna state goes with it?",
+      "back": "Fight/flight. Activates under stress. Rajas state.",
+      "x": "YTT Curriculum — Anatomy, Physiology & Biomechanics: \"Sympathetic — fight/flight. Activates under stress. Rajas state.\""
+    },
+    {
+      "id": "an-042",
+      "type": "flip",
+      "concept": "nervous-system-breath",
+      "source_url": "https://app.notion.com/p/897d17937dbe46dcb22bc8847943e637",
+      "front": "What is the parasympathetic nervous system, and which guna state goes with it?",
+      "back": "Rest/digest. Regulated state. Sattva state.",
+      "x": "YTT Curriculum — Anatomy, Physiology & Biomechanics: \"Parasympathetic — rest/digest. Regulated state. Sattva state.\""
+    },
+    {
+      "id": "an-043",
+      "type": "flip",
+      "concept": "nervous-system-breath",
+      "source_url": "https://app.notion.com/p/897d17937dbe46dcb22bc8847943e637",
+      "front": "What are prana and apana?",
+      "back": "The upward and downward energetic currents.",
+      "x": "YTT Curriculum — Anatomy, Physiology & Biomechanics: \"Prana and Apana — the upward and downward energetic currents\""
+    },
+    {
+      "id": "an-044",
+      "type": "flip",
+      "concept": "major-muscles",
+      "source_url": "https://app.notion.com/p/897d17937dbe46dcb22bc8847943e637",
+      "front": "Name the four quadriceps.",
+      "back": "Rectus Femoris, Vastus Lateralis, Vastus Medialis, Vastus Intermedius.",
+      "x": "YTT Curriculum — Anatomy, Physiology & Biomechanics, Upper Leg: \"Quadriceps (Rectus Femoris, Vastus Lateralis, Vastus Medialis, Vastus Intermedius)\""
+    },
+    {
+      "id": "an-045",
+      "type": "flip",
+      "concept": "major-muscles",
+      "source_url": "https://app.notion.com/p/897d17937dbe46dcb22bc8847943e637",
+      "front": "Name the three hamstrings.",
+      "back": "Biceps Femoris, Semitendinosus, Semimembranosus.",
+      "x": "YTT Curriculum — Anatomy, Physiology & Biomechanics, Upper Leg: \"Hamstrings (Biceps Femoris, Semitendinosus, Semimembranosus)\""
+    },
+    {
+      "id": "an-046",
+      "type": "flip",
+      "concept": "major-muscles",
+      "source_url": "https://app.notion.com/p/897d17937dbe46dcb22bc8847943e637",
+      "front": "Name the four glute and hip muscles in your list.",
+      "back": "Gluteus Maximus, Gluteus Medius, Gluteus Minimus, Piriformis.",
+      "x": "YTT Curriculum — Anatomy, Physiology & Biomechanics, Glutes & Hips: \"Gluteus Maximus, Gluteus Medius, Gluteus Minimus, Piriformis\""
+    },
+    {
+      "id": "an-047",
+      "type": "flip",
+      "concept": "major-muscles",
+      "source_url": "https://app.notion.com/p/897d17937dbe46dcb22bc8847943e637",
+      "front": "Name the four abdominal muscles in your core list.",
+      "back": "Rectus Abdominis, External Obliques, Internal Obliques, Transversus Abdominis.",
+      "x": "YTT Curriculum — Anatomy, Physiology & Biomechanics, Core: \"Rectus Abdominis, External Obliques, Internal Obliques, Transversus Abdominis\""
+    },
+    {
+      "id": "an-048",
+      "type": "flip",
+      "concept": "major-muscles",
+      "source_url": "https://app.notion.com/p/897d17937dbe46dcb22bc8847943e637",
+      "front": "Which two back muscles complete your core list?",
+      "back": "Erector Spinae Group and Quadratus Lumborum.",
+      "x": "YTT Curriculum — Anatomy, Physiology & Biomechanics, Core: \"Erector Spinae Group, Quadratus Lumborum\""
+    },
+    {
+      "id": "an-049",
+      "type": "flip",
+      "concept": "major-muscles",
+      "source_url": "https://app.notion.com/p/897d17937dbe46dcb22bc8847943e637",
+      "front": "Name the calf and front-of-shin muscles in your lower leg list.",
+      "back": "Gastrocnemius, Soleus, Tibialis Anterior.",
+      "x": "YTT Curriculum — Anatomy, Physiology & Biomechanics, Lower Leg: \"Gastrocnemius, Soleus / Tibialis Anterior\""
+    },
+    {
+      "id": "an-050",
+      "type": "flip",
+      "concept": "major-muscles",
+      "source_url": "https://app.notion.com/p/897d17937dbe46dcb22bc8847943e637",
+      "front": "Which two peroneals are in your lower leg list, and what are their other names?",
+      "back": "Peroneus Longus (Fibularis Longus) and Peroneus Brevis (Fibularis Brevis).",
+      "x": "YTT Curriculum — Anatomy, Physiology & Biomechanics, Lower Leg: \"Peroneus Longus (Fibularis Longus), Peroneus Brevis (Fibularis Brevis)\""
+    },
+    {
+      "id": "an-051",
+      "type": "flip",
+      "concept": "major-muscles",
+      "source_url": "https://app.notion.com/p/897d17937dbe46dcb22bc8847943e637",
+      "front": "Name the four arm muscles in your list.",
+      "back": "Biceps, Triceps, Brachialis, Brachioradialis.",
+      "x": "YTT Curriculum — Anatomy, Physiology & Biomechanics, Arms: \"Biceps, Triceps, Brachialis, Brachioradialis\""
+    },
+    {
+      "id": "an-052",
+      "type": "flip",
+      "concept": "major-muscles",
+      "source_url": "https://app.notion.com/p/897d17937dbe46dcb22bc8847943e637",
+      "front": "Name the three head and neck muscles in your list.",
+      "back": "Frontalis, Temporalis, Sternocleidomastoid.",
+      "x": "YTT Curriculum — Anatomy, Physiology & Biomechanics, Head & Neck: \"Frontalis, Temporalis, Sternocleidomastoid\""
+    },
+    {
+      "id": "an-053",
+      "type": "flip",
+      "concept": "major-muscles",
+      "source_url": "https://app.notion.com/p/897d17937dbe46dcb22bc8847943e637",
+      "front": "Which three chest muscles are in your list?",
+      "back": "Pectoralis Major, Pectoralis Minor, Serratus Anterior.",
+      "x": "YTT Curriculum — Anatomy, Physiology & Biomechanics, Chest: \"Pectoralis Major, Pectoralis Minor, Serratus Anterior\""
+    },
+    {
+      "id": "an-054",
+      "type": "flip",
+      "concept": "major-muscles",
+      "source_url": "https://app.notion.com/p/897d17937dbe46dcb22bc8847943e637",
+      "front": "What do the intrinsic muscles of the foot do?",
+      "back": "Support arches, toe movement, ground force reaction.",
+      "x": "YTT Curriculum — Anatomy, Physiology & Biomechanics, Foot: \"Intrinsic muscles of the foot (support arches, toe movement, ground force reaction)\""
+    },
+    {
+      "id": "an-055",
+      "type": "flip",
+      "concept": "feet-ground-force",
+      "source_url": "https://app.notion.com/p/e515283563a34ea9b75e65b05309ba85",
+      "front": "What is the foot's job?",
+      "back": "To help distribute stress placed upon the body. Gravity is one of the main stressors, and the feet are the first point of contact.",
+      "x": "Anatomy — Feet, Arches & Ground Force Reaction: \"The foot's job is to help distribute stress placed upon the body. Gravity is one of the main stressors we deal with daily — and the feet are the first point of contact.\""
+    },
+    {
+      "id": "an-056",
+      "type": "flip",
+      "concept": "feet-ground-force",
+      "source_url": "https://app.notion.com/p/e515283563a34ea9b75e65b05309ba85",
+      "front": "The arches of the foot function like what in architecture?",
+      "back": "A dome.",
+      "x": "Anatomy — Feet, Arches & Ground Force Reaction: \"Arches of the foot function like a dome in architecture\""
+    },
+    {
+      "id": "an-057",
+      "type": "flip",
+      "concept": "feet-ground-force",
+      "source_url": "https://app.notion.com/p/e515283563a34ea9b75e65b05309ba85",
+      "front": "How does the foot distribute weight, like a dome?",
+      "back": "Pressure from above is spread across the arch and out through the heel and ball of the foot.",
+      "x": "Anatomy — Feet, Arches & Ground Force Reaction: \"A dome distributes weight evenly from its apex down through its base. The foot does the same: pressure from above is spread across the arch and out through the heel and ball of the foot\""
+    },
+    {
+      "id": "an-058",
+      "type": "flip",
+      "concept": "feet-ground-force",
+      "source_url": "https://app.notion.com/p/e515283563a34ea9b75e65b05309ba85",
+      "front": "What is ground force reaction (GFR)?",
+      "back": "For every force applied downward into the floor, the floor applies an equal and opposite force upward.",
+      "x": "Anatomy — Feet, Arches & Ground Force Reaction: \"For every force applied downward into the floor, the floor applies an equal and opposite force upward.\""
+    },
+    {
+      "id": "an-059",
+      "type": "flip",
+      "concept": "feet-ground-force",
+      "source_url": "https://app.notion.com/p/e515283563a34ea9b75e65b05309ba85",
+      "front": "What do we use the floor's upward pressure for?",
+      "back": "To lift, stabilize, and move. GFR is the invisible force making every standing pose work.",
+      "x": "Anatomy — Feet, Arches & Ground Force Reaction: \"This upward pressure is what we use to lift, stabilize, and move\" / \"GFR is the invisible force making every standing pose work\""
+    },
+    {
+      "id": "an-060",
+      "type": "flip",
+      "concept": "feet-ground-force",
+      "source_url": "https://app.notion.com/p/e515283563a34ea9b75e65b05309ba85",
+      "front": "Which cue activates GFR, and what does it create?",
+      "back": "\"Push the floor away.\" It creates length through the spine.",
+      "x": "Anatomy — Feet, Arches & Ground Force Reaction: \"Teaching cue: \"Push the floor away\" — this activates GFR and creates length through the spine\""
+    },
+    {
+      "id": "an-061",
+      "type": "flip",
+      "concept": "feet-ground-force",
+      "source_url": "https://app.notion.com/p/e515283563a34ea9b75e65b05309ba85",
+      "front": "Cueing from the feet up: what are the three actions?",
+      "back": "Press, spread, dome the arch.",
+      "x": "Anatomy — Feet, Arches & Ground Force Reaction, Teaching Application: \"Cueing from the feet up: press, spread, dome the arch\""
+    },
+    {
+      "id": "an-062",
+      "type": "flip",
+      "concept": "feet-ground-force",
+      "source_url": "https://app.notion.com/p/32571ef4b2004b5299cb4fd65071210c",
+      "front": "Why is developing the muscles in your feet important?",
+      "back": "The upper body is affected by whatever is deficient below. The foot is the foundation of the entire kinetic chain.",
+      "x": "Note: \"'Developing muscles in your feet is important. The upper body is affected by whatever is deficient below.' — foundational anatomy principle. The foot as the foundation of the entire kinetic chain.\""
+    }
+  ]
+}
