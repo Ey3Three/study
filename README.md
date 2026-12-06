@@ -49,6 +49,8 @@ Cards live in the Notion database [Study Cards](https://app.notion.com/p/42eda0e
 | Explanation, Right line, Wrong line | Shown after answering |
 | Task | The rewrite card's label |
 | Source | The Notion page the card comes from |
+| Drive source | The Google Doc in my Drive library that backs the card. The answer side links to it |
+| Cited as | How I cite that source out loud ("Jason Module 3, rotator cuff"). Shown with the link, so I practice naming the source along with the answer |
 | To confirm | What I still need to check (concept, task, groups) |
 | Status | **Paused** keeps a row out of the app without deleting it |
 

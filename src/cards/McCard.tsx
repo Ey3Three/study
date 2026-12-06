@@ -43,7 +43,7 @@ export function McCard({ item, mode, onGrade, onNext }: CardProps) {
           </div>
           {!right && <p><b>Answer:</b> {card.o[card.c]}</p>}
           {card.x && <p>{card.x}</p>}
-          <SourceLink url={card.source_url ?? item.deck.source_url} />
+          <SourceLink url={card.source_url ?? item.deck.source_url} drive={card.drive_url} cite={card.cite} />
         </div>
       )}
       {answered && (
