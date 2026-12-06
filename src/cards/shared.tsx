@@ -35,6 +35,26 @@ export function SourceLink({ url, drive, cite }: { url?: string; drive?: string;
   );
 }
 
+/** Your version of the answer, when you've written one, with a link to the card's row in Notion to write or rewrite it. */
+export function YourWords({ mine, notionUrl, hideText }: { mine?: string; notionUrl?: string; hideText?: boolean }) {
+  const text = mine && mine.trim() && mine !== 'GAP' ? mine : undefined;
+  return (
+    <>
+      {text && !hideText && (
+        <div className="mine">
+          <span className="muted small">In your words</span>
+          <div>{text}</div>
+        </div>
+      )}
+      {notionUrl && (
+        <a className="source" href={notionUrl} target="_blank" rel="noreferrer">
+          {text ? 'Rewrite it in Notion ↗' : 'Put it in your words in Notion ↗'}
+        </a>
+      )}
+    </>
+  );
+}
+
 /** The game-style moment after you answer: a big stamp that pops in, then gets out of the way. */
 export function Stamp({ right }: { right: boolean }) {
   return (

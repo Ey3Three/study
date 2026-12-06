@@ -51,6 +51,7 @@ Cards live in the Notion database [Study Cards](https://app.notion.com/p/42eda0e
 | Source | The Notion page the card comes from |
 | Drive source | The Google Doc in my Drive library that backs the card. The answer side links to it |
 | Cited as | How I cite that source out loud ("Jason Module 3, rotator cuff"). Shown with the link, so I practice naming the source along with the answer |
+| In my words | My own version of the answer. The app shows it first, with the source's wording and citation under it, and every card links to its own row here so I can rewrite it whenever it stops sounding like me. The nightly study loop never writes in it; it checks my words against the Drive source and opens a GAP note if they claim more than the source says |
 | To confirm | What I still need to check (concept, task, groups) |
 | Status | **Paused** keeps a row out of the app without deleting it |
 

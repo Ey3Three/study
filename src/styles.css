@@ -385,3 +385,10 @@ h3 { font-size: 11px; line-height: 1.6; }
 .big { font-size: 28px; }
 .week-labels { font-size: 8px; }
 .btn.quiet.small { font-size: 14px; }
+
+/* Your words first, the source under it */
+.mine { margin: 4px 0 10px; padding: 12px 14px; border: 3px solid var(--maroon); background: var(--maroon-soft); white-space: pre-wrap; font-size: 18px; font-weight: 600; }
+.mine .muted { display: block; font-weight: 400; margin-bottom: 4px; }
+.source-says { margin: 0 0 8px; color: var(--muted); white-space: pre-wrap; }
+.source-says .muted { display: block; }
+.source + .source { margin-left: 14px; }

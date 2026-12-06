@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import type { ClassifyCard as Classify } from '../core/types';
 import { IconCheck, IconCross } from '../ui/icons';
-import { Hook, SourceLink, Stamp, XpBadge, type CardProps } from './shared';
+import { Hook, SourceLink, Stamp, XpBadge, type CardProps, YourWords } from './shared';
 
 export function ClassifyCard({ item, mode, onGrade, onNext }: CardProps) {
   const card = item.card as Classify;
@@ -43,6 +43,7 @@ export function ClassifyCard({ item, mode, onGrade, onNext }: CardProps) {
           </div>
           {card.x && <p>{card.x}</p>}
           <SourceLink url={card.source_url ?? item.deck.source_url} drive={card.drive_url} cite={card.cite} />
+          <YourWords mine={card.mine} notionUrl={card.notion_url} />
         </div>
       )}
       {answered && (
