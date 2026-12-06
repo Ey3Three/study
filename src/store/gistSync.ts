@@ -1,7 +1,7 @@
 // Sync between devices through one private GitHub Gist.
 // Each device pulls the gist, merges it with its own log (union by event id) and pushes the result.
 import { mergeEvents } from '../core/log';
-import type { ReviewEvent } from '../core/types';
+import type { LogEvent } from '../core/types';
 import { parseBackup, toBackup } from './backup';
 
 const API = 'https://api.github.com';
@@ -37,7 +37,7 @@ async function findGist(token: string): Promise<string | undefined> {
   return undefined;
 }
 
-async function readGist(token: string, id: string): Promise<ReviewEvent[] | null> {
+async function readGist(token: string, id: string): Promise<LogEvent[] | null> {
   const gist = await gh(token, `/gists/${id}`);
   const file = gist?.files?.[FILE];
   if (!file) return null;
@@ -48,12 +48,12 @@ async function readGist(token: string, id: string): Promise<ReviewEvent[] | null
 
 export interface SyncResult {
   gistId: string;
-  events: ReviewEvent[];
+  events: LogEvent[];
   pulled: number;
   pushed: number;
 }
 
-export async function syncWithGist(token: string, gistId: string | undefined, local: ReviewEvent[]): Promise<SyncResult> {
+export async function syncWithGist(token: string, gistId: string | undefined, local: LogEvent[]): Promise<SyncResult> {
   // Use the saved gist; if there is none (or it was deleted), look for one on the account.
   let id = gistId;
   let remote = id ? await readGist(token, id) : null;

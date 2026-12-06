@@ -1,17 +1,21 @@
 // Local storage in IndexedDB: the review log plus a few settings.
 import { openDB, type IDBPDatabase } from 'idb';
-import type { ReviewEvent } from '../core/types';
+import type { LogEvent } from '../core/types';
 
 export interface Settings {
   sound: boolean;
   newPerDay: number;
+  /** Warn and hold back new cards when the coming week would pass this many reviews. 0 turns it off. */
+  weeklyCap: number;
+  /** On flip cards, type or say your answer before the answer is shown. */
+  commitBeforeReveal: boolean;
   /** GitHub token for Gist sync. Stays on this device; never exported. */
   gistToken?: string;
   gistId?: string;
   lastSync?: number;
 }
 
-export const DEFAULT_SETTINGS: Settings = { sound: false, newPerDay: 10 };
+export const DEFAULT_SETTINGS: Settings = { sound: false, newPerDay: 10, weeklyCap: 150, commitBeforeReveal: true };
 
 let dbPromise: Promise<IDBPDatabase> | null = null;
 
@@ -25,12 +29,12 @@ function db() {
   return dbPromise;
 }
 
-export async function loadEvents(): Promise<ReviewEvent[]> {
+export async function loadEvents(): Promise<LogEvent[]> {
   return (await db()).getAll('events');
 }
 
 /** Adds events; ones already stored (same id) are left as they are. */
-export async function addEvents(events: ReviewEvent[]): Promise<void> {
+export async function addEvents(events: LogEvent[]): Promise<void> {
   const tx = (await db()).transaction('events', 'readwrite');
   await Promise.all([...events.map((e) => tx.store.put(e)), tx.done]);
 }

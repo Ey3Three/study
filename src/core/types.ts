@@ -42,7 +42,34 @@ export interface FlipCard extends BaseCard {
   x?: string;
 }
 
-export type Card = McCard | FlipCard;
+/** Classify: put a quote from your notes into the right category. */
+export interface ClassifyCard extends BaseCard {
+  type: 'classify';
+  quote: string;
+  categories: string[];
+  /** The right category, exactly as written in `categories`. */
+  answer: string;
+  /** Explanation shown after answering. */
+  x?: string;
+}
+
+export type Card = McCard | FlipCard | ClassifyCard;
+
+/** A card's answer, for lists. */
+export function cardAnswer(card: Card): string {
+  if ('q' in card) return card.o[card.c];
+  if ('front' in card) return card.back;
+  if ('quote' in card) return card.answer;
+  return '';
+}
+
+/** The text a card asks you about, for lists. */
+export function cardPrompt(card: Card): string {
+  if ('q' in card) return card.q;
+  if ('front' in card) return card.front;
+  if ('quote' in card) return card.quote;
+  return (card as BaseCard).id;
+}
 
 export interface Concept {
   id: string;
@@ -78,9 +105,36 @@ export interface ReviewEvent {
   mode: 'due' | 'practice';
 }
 
+/**
+ * A choice you made about a concept or card: marked a concept studied (its cards unlock),
+ * marked it retired (it showed up in class unplanned), or suspended a card.
+ * The latest mark for the same thing wins, so you can undo any of them.
+ */
+export interface MarkEvent {
+  id: string;
+  ts: number;
+  kind: 'mark';
+  mark: 'studied' | 'retired' | 'suspended';
+  /** true sets the mark, false clears it. */
+  on: boolean;
+  deckId: string;
+  /** A concept id for studied and retired, a card id for suspended. */
+  target: string;
+}
+
+/** Everything the app stores: answers and marks. */
+export type LogEvent = ReviewEvent | MarkEvent;
+
+export const isMark = (e: LogEvent): e is MarkEvent => (e as MarkEvent).kind === 'mark';
+export const isReview = (e: LogEvent): e is ReviewEvent => !isMark(e);
+
 export const cardKey = (deckId: string, cardId: string) => `${deckId}/${cardId}`;
 
 export const cardTypeOf = (card: Card): CardType => card.type ?? 'mc';
+
+/** Card types this version of the app can show. */
+export const BUILT_TYPES: ReadonlySet<CardType> = new Set<CardType>(['mc', 'flip', 'classify']);
+export const isBuilt = (card: Card) => BUILT_TYPES.has(cardTypeOf(card));
 
 /** True when a card still has holes your notes need to fill. */
 export function hasGap(card: Card): boolean {

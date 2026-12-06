@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import mi from '../decks/mi.json';
-import { validateDeck } from '../src/core/validate';
+import shoulder from '../decks/shoulder.json';
+import { listItems, validateDeck } from '../src/core/validate';
 
 describe('validateDeck', () => {
   it('passes the MI deck', () => {
@@ -18,5 +19,40 @@ describe('validateDeck', () => {
     });
     expect(errors.join('\n')).toMatch(/not an index/);
     expect(errors.join('\n')).toMatch(/reuses id/);
+  });
+
+  it('passes the shoulder deck', () => {
+    expect(validateDeck(shoulder, 'shoulder.json').errors).toEqual([]);
+  });
+
+  it('checks classify cards', () => {
+    const { errors } = validateDeck({
+      id: 'x',
+      title: 'X',
+      cards: [{ id: 'a', type: 'classify', quote: 'I will...', categories: ['Desire', 'Commitment'], answer: 'Need' }],
+    });
+    expect(errors.join('\n')).toMatch(/isn't one of its categories/);
+  });
+
+  it('warns on long lists and repeated prompts', () => {
+    const { warnings } = validateDeck({
+      id: 'x',
+      title: 'X',
+      source_url: 'https://example.com',
+      cards: [
+        { id: 'a', type: 'flip', front: 'Name them', back: 'Elevation, depression, protraction, retraction, upward rotation.' },
+        { id: 'b', type: 'flip', front: 'name them ', back: 'Two.' },
+      ],
+    });
+    expect(warnings.join('\n')).toMatch(/list of 5 items/);
+    expect(warnings.join('\n')).toMatch(/same thing as a/);
+  });
+});
+
+describe('listItems', () => {
+  it('counts short list items but not ordinary clauses', () => {
+    expect(listItems('Elevation, depression, protraction, retraction, upward rotation, downward rotation.')).toBe(6);
+    expect(listItems('Stabilizes, flexes, and adducts the shoulder joint, alongside the rotator cuff and pectoralis major.')).toBe(0);
+    expect(listItems('The sternum (breastbone) and the clavicle (collarbone).')).toBe(0);
   });
 });

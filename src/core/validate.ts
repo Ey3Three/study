@@ -1,7 +1,9 @@
 // Checks a deck file for mistakes. Self-contained so `npm run check-decks` can run it with plain Node.
 
 const KNOWN_TYPES = ['mc', 'flip', 'classify', 'rewrite', 'map'];
-const BUILT_TYPES = ['mc', 'flip'];
+const BUILT_TYPES = ['mc', 'flip', 'classify'];
+/** More items than this in one answer is hard to recall as a unit. */
+export const MAX_LIST_ITEMS = 4;
 
 export interface DeckReport {
   errors: string[];
@@ -26,6 +28,9 @@ export function validateDeck(deck: any, fileName = 'deck'): DeckReport {
 
   const conceptIds = new Set((deck.concepts ?? []).map((c: any) => c?.id));
   const seen = new Set<string>();
+  const prompts = new Map<string, string>();
+  let noSource = 0;
+  const deckSource = isText(deck.source_url) && deck.source_url !== 'GAP';
 
   deck.cards.forEach((card: any, i: number) => {
     const where = `card ${i + 1}${card?.id ? ` (${card.id})` : ''}`;
@@ -48,14 +53,47 @@ export function validateDeck(deck: any, fileName = 'deck'): DeckReport {
       if (!isText(card.front)) err(`${where} needs a "front"`);
       if (!isText(card.back)) err(`${where} needs a "back"`);
     }
+    if (type === 'classify') {
+      if (!isText(card.quote)) err(`${where} needs a "quote"`);
+      if (!Array.isArray(card.categories) || card.categories.length < 2) err(`${where} needs at least two "categories"`);
+      else if (!card.categories.includes(card.answer)) err(`${where} has "answer" = ${JSON.stringify(card.answer)}, which isn't one of its categories`);
+    }
+
+    const prompt = card.q ?? card.front ?? card.quote;
+    if (isText(prompt)) {
+      const k = String(prompt).trim().toLowerCase();
+      if (prompts.has(k)) warn(`${where} asks the same thing as ${prompts.get(k)}`);
+      else prompts.set(k, card.id ?? where);
+    }
+    const answer = type === 'flip' ? card.back : type === 'mc' && Array.isArray(card.o) ? card.o[card.c] : undefined;
+    const items = listItems(answer);
+    if (items > MAX_LIST_ITEMS)
+      warn(`${where} asks for a list of ${items} items. Lists that long are hard to recall in one go; consider splitting it in your notes`);
 
     if (card.concept && card.concept !== 'GAP' && !conceptIds.has(card.concept))
       warn(`${where} uses concept "${card.concept}", which isn't listed in the deck's "concepts"`);
-    if (!card.source_url) warn(`${where} has no "source_url"`);
+    if (!isText(card.source_url) || card.source_url === 'GAP') noSource++;
     const gapFields = Object.entries(card).filter(([, v]) => v === 'GAP').map(([k]) => k);
     if (gapFields.length || (card.gaps ?? []).length)
       warn(`${where} has gaps (${[...new Set([...gapFields, ...(card.gaps ?? [])])].join(', ')}) and stays out of reviews`);
   });
 
+  if (noSource && !deckSource)
+    warn(`${noSource} ${noSource === 1 ? 'card has' : 'cards have'} no Notion link, and neither does the deck ("source_url"), so the answer side can't link back to your notes`);
   return { errors, warnings };
+}
+
+/**
+ * How many items the longest list in an answer has: a sentence of short,
+ * comma- or semicolon-separated items ("Elevation, depression, protraction, ...").
+ * Ordinary sentences with a clause or two don't count.
+ */
+export function listItems(text: unknown): number {
+  if (typeof text !== 'string') return 0;
+  let most = 0;
+  for (const sentence of text.split(/(?<=[.!?])\s+|\n+/)) {
+    const parts = sentence.split(/[,;]/).map((p) => p.trim().replace(/^(and|or)\s+/i, '').replace(/[.!?]$/, '')).filter(Boolean);
+    if (parts.length > 2 && parts.every((p) => p.split(/\s+/).length <= 4)) most = Math.max(most, parts.length);
+  }
+  return most;
 }

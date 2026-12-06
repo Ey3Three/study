@@ -1,5 +1,7 @@
-// Flip card: recall the answer, reveal it, then grade yourself honestly.
+// Flip card: commit to an answer, reveal it, then grade yourself honestly.
+// Typing a few words or saying it out loud first turns "that looks familiar" into real recall.
 import { useState } from 'react';
+import { useApp } from '../state';
 import type { FlipCard as Flip, Grade } from '../core/types';
 import { SourceLink, XpBadge, type CardProps } from './shared';
 
@@ -12,7 +14,11 @@ const GRADES: { grade: Grade; label: string; hint: string }[] = [
 
 export function FlipCard({ item, mode, onGrade, onNext }: CardProps) {
   const card = item.card as Flip;
+  const { settings } = useApp();
   const [shown, setShown] = useState(false);
+  const [attempt, setAttempt] = useState('');
+  const [saidIt, setSaidIt] = useState(false);
+  const committed = !settings.commitBeforeReveal || attempt.trim().length > 0 || saidIt;
   const [graded, setGraded] = useState<Grade | null>(null);
   const [xp, setXp] = useState<number | null>(null);
 
@@ -27,14 +33,39 @@ export function FlipCard({ item, mode, onGrade, onNext }: CardProps) {
       <div className="tag">{item.deck.title}{item.isNew ? ' · new' : ''}</div>
       <p className="prompt">{card.front}</p>
 
+      {!shown && settings.commitBeforeReveal && (
+        <div className="commit">
+          <label className="field" style={{ marginTop: 0 }}>
+            <span>Your answer first</span>
+            <textarea
+              rows={2}
+              value={attempt}
+              onChange={(e) => setAttempt(e.target.value)}
+              placeholder="A few words is enough"
+              autoFocus
+            />
+          </label>
+          <label className="toggle small" style={{ minHeight: 40 }}>
+            <span>I said it out loud instead</span>
+            <input type="checkbox" checked={saidIt} onChange={(e) => setSaidIt(e.target.checked)} />
+          </label>
+        </div>
+      )}
+
       {!shown && (
-        <button className="btn primary block" onClick={() => setShown(true)} autoFocus>
+        <button className="btn primary block" onClick={() => setShown(true)} disabled={!committed} autoFocus={!settings.commitBeforeReveal}>
           Show answer
         </button>
       )}
 
       {shown && (
         <>
+          {attempt.trim() && (
+            <div className="attempt">
+              <span className="muted small">You said</span>
+              <div>{attempt}</div>
+            </div>
+          )}
           <div className="answer">{card.back}</div>
           {card.x && <p>{card.x}</p>}
           <SourceLink url={card.source_url ?? item.deck.source_url} />

@@ -52,6 +52,25 @@ export function Settings() {
             onChange={(e) => updateSettings({ newPerDay: Math.max(0, Math.min(100, Number(e.target.value) || 0)) })}
           />
         </label>
+        <label className="field">
+          <span>Weekly review limit (new cards are held back when the coming week would pass it; 0 turns it off)</span>
+          <input
+            type="number"
+            min={0}
+            max={2000}
+            step={10}
+            value={settings.weeklyCap}
+            onChange={(e) => updateSettings({ weeklyCap: Math.max(0, Math.min(2000, Number(e.target.value) || 0)) })}
+          />
+        </label>
+        <label className="toggle">
+          <span>Answer before you reveal <span className="muted small" style={{ display: 'block' }}>On flip cards, type a few words or say it out loud first</span></span>
+          <input
+            type="checkbox"
+            checked={settings.commitBeforeReveal}
+            onChange={(e) => updateSettings({ commitBeforeReveal: e.target.checked })}
+          />
+        </label>
         <p className="muted small" style={{ margin: 0 }}>Animations follow your device's reduce motion setting.</p>
       </div>
 

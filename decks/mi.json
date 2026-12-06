@@ -179,6 +179,153 @@
       "x": "Do not use MI when there's an actual risk in the room. Safety is the number one priority. You cannot drive a car by pulling the emergency brake every 20 minutes.",
       "ok": "Emergency brake.",
       "no": "That's a different analogy."
+    },
+    {
+      "id": "mi-011",
+      "type": "classify",
+      "concept": "darn",
+      "to_confirm": [
+        "concept"
+      ],
+      "source_url": "https://app.notion.com/p/41ada0eb6b0e814ab168f06fa71da7c6",
+      "quote": "I really want to have more energy in the morning.",
+      "categories": [
+        "Desire",
+        "Ability",
+        "Reason",
+        "Need",
+        "Commitment",
+        "Activation",
+        "Taking steps"
+      ],
+      "answer": "Desire",
+      "x": "Desire: wants or wishes."
+    },
+    {
+      "id": "mi-012",
+      "type": "classify",
+      "concept": "darn",
+      "to_confirm": [
+        "concept"
+      ],
+      "source_url": "https://app.notion.com/p/41ada0eb6b0e814ab168f06fa71da7c6",
+      "quote": "I managed to stick to a routine before so I know I am capable.",
+      "categories": [
+        "Desire",
+        "Ability",
+        "Reason",
+        "Need",
+        "Commitment",
+        "Activation",
+        "Taking steps"
+      ],
+      "answer": "Ability",
+      "x": "Ability: capability or confidence."
+    },
+    {
+      "id": "mi-013",
+      "type": "classify",
+      "concept": "darn",
+      "to_confirm": [
+        "concept"
+      ],
+      "source_url": "https://app.notion.com/p/41ada0eb6b0e814ab168f06fa71da7c6",
+      "quote": "If I quit, I will improve...",
+      "categories": [
+        "Desire",
+        "Ability",
+        "Reason",
+        "Need",
+        "Commitment",
+        "Activation",
+        "Taking steps"
+      ],
+      "answer": "Reason",
+      "x": "Reason: a specific argument."
+    },
+    {
+      "id": "mi-014",
+      "type": "classify",
+      "concept": "darn",
+      "to_confirm": [
+        "concept"
+      ],
+      "source_url": "https://app.notion.com/p/41ada0eb6b0e814ab168f06fa71da7c6",
+      "quote": "I can't keep doing this or this might happen.",
+      "categories": [
+        "Desire",
+        "Ability",
+        "Reason",
+        "Need",
+        "Commitment",
+        "Activation",
+        "Taking steps"
+      ],
+      "answer": "Need",
+      "x": "Need: urgency or imperative."
+    },
+    {
+      "id": "mi-015",
+      "type": "classify",
+      "concept": "cats",
+      "to_confirm": [
+        "concept"
+      ],
+      "source_url": "https://app.notion.com/p/41ada0eb6b0e814ab168f06fa71da7c6",
+      "quote": "I will...",
+      "categories": [
+        "Desire",
+        "Ability",
+        "Reason",
+        "Need",
+        "Commitment",
+        "Activation",
+        "Taking steps"
+      ],
+      "answer": "Commitment",
+      "x": "Commitment: a resolution to act."
+    },
+    {
+      "id": "mi-016",
+      "type": "classify",
+      "concept": "cats",
+      "to_confirm": [
+        "concept"
+      ],
+      "source_url": "https://app.notion.com/p/41ada0eb6b0e814ab168f06fa71da7c6",
+      "quote": "I am ready to...",
+      "categories": [
+        "Desire",
+        "Ability",
+        "Reason",
+        "Need",
+        "Commitment",
+        "Activation",
+        "Taking steps"
+      ],
+      "answer": "Activation",
+      "x": "Activation: expressing readiness."
+    },
+    {
+      "id": "mi-017",
+      "type": "classify",
+      "concept": "cats",
+      "to_confirm": [
+        "concept"
+      ],
+      "source_url": "https://app.notion.com/p/41ada0eb6b0e814ab168f06fa71da7c6",
+      "quote": "I (performed the action) yesterday.",
+      "categories": [
+        "Desire",
+        "Ability",
+        "Reason",
+        "Need",
+        "Commitment",
+        "Activation",
+        "Taking steps"
+      ],
+      "answer": "Taking steps",
+      "x": "Taking steps: action already taken."
     }
   ]
 }

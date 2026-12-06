@@ -65,6 +65,15 @@ Decks are JSON files in [`decks/`](decks). Every file there becomes a deck. Afte
       "front": "Prompt",
       "back": "Answer",
       "x": "Optional extra note"
+    },
+    {
+      "id": "mi-011",
+      "type": "classify",           // tap the category a quote belongs to
+      "concept": "darn",
+      "quote": "A quote from my notes",
+      "categories": ["Desire", "Ability", "Reason", "Need"],
+      "answer": "Desire",           // must match one of the categories exactly
+      "x": "Explanation shown after answering"
     }
   ]
 }
@@ -72,20 +81,47 @@ Decks are JSON files in [`decks/`](decks). Every file there becomes a deck. Afte
 
 - **Only copy from my notes.** If a field's text isn't in my notes yet, write `"GAP"` as its value, or list the field in `"gaps": ["x"]`. The card then shows under *Needs your notes* on its deck page and stays out of reviews.
 - `"to_confirm": ["concept"]` marks a value Claude filled in (never study content) for me to check. Delete the line once I've confirmed it.
-- `x`, `ok`, `no` and `concept` are optional. Classify, rewrite and map cards come in later phases.
+- `x`, `ok`, `no` and `concept` are optional. Rewrite and map cards come in later phases.
+- **Give every card a concept.** New cards unlock one concept at a time (see *How I learn with it*). A card with no concept is always open.
+- `npm run check-decks` also warns when an answer is a list of more than 4 items (sh-010 lists 6) and when two cards ask the same thing. Lists that long are hard to recall in one go, so consider splitting them in your notes.
 - Fixing a typo in a card keeps its progress. Changing a card's `id` starts it over.
+
+## How I learn with it
+
+The method comes from my [Study → Create → Teach → Audit](https://app.notion.com/p/381da0eb6b0e81bdb5ebf8d048133d3d) page and the study videos: learn it first, retrieve it with effort, and let teaching show what I really know.
+
+- **Study a concept before drilling it.** A concept's new cards stay locked until I open it (Decks → deck → concept), study it from my notes, and tap *I've studied it*. I can read its cards with their answers first. A concept I'd already started is unlocked automatically.
+- **Answer before I reveal.** On flip cards I type a few words, or tick *I said it out loud*, before *Show answer* works. What I typed sits next to the real answer. Settings can turn this off.
+- **Mastery uses the stages from my study loop:**
+  - **New:** not studied yet.
+  - **Rookie:** studied, so its cards are in my reviews.
+  - **Ranger:** every card in the concept holds for a week or more (FSRS memory stability of at least 7 days).
+  - **Retired:** I marked that it showed up in class without planning it (my Saturday audit). Its cards keep coming back, further apart.
+- **New cards come in a different order each day,** and reviews are shuffled, so I learn the card, not its neighbors.
+- **Keep the load sustainable.**
+  - *The week ahead* on Today shows the reviews already scheduled for the next 7 days.
+  - When today's new cards would push that week past my weekly limit (150 by default, set in Settings), they're held back. *Add new anyway* overrides that.
+  - FSRS fuzz spreads cards learned together over a few days, so they don't all come back at once.
+- **Quick 5** runs the 5 most overdue cards when I only have a minute.
+- **Suspend** a card I don't need (from the review screen). Bring it back from its deck page.
+- **Leeches:** a card forgotten 8 or more times is tagged as a leech. It stays in my reviews, flagged as worth rewriting in my notes.
 
 ## How scoring works
 
 - **Scheduling** uses [FSRS](https://github.com/open-spaced-repetition/ts-fsrs). Each card comes back right before I'd likely forget it, aiming for 90% recall.
-- **Multiple choice:** right counts as *Good* and wrong as *Again*. **Flip cards:** I grade myself *Again*, *Hard*, *Good* or *Easy*.
+- **Multiple choice and classify:** right counts as *Good* and wrong as *Again*. **Flip cards:** I grade myself *Again*, *Hard*, *Good* or *Easy*.
 - **XP follows real recall.** A card I knew for sure earns about 1 XP. A hard card remembered after a long gap earns 15–25. A miss earns 1, so honest grading never costs me. A brand new card earns 5.
 - **No farming.** Only due cards earn XP, at most once per card per day. *Practice anyway* (on a deck's page) drills any card at any time, but earns nothing and doesn't move the schedule.
 - **Levels:** each deck levels up from its own XP.
 - **Streak:** a day counts when I answer at least one card. One missed day a week is covered automatically by a freeze. Two missed days in a row, or a second miss in the same week, ends the streak.
-- **Progress** compares this week's XP with last week's and shows my personal bests.
+- **Progress** compares this week's XP with last week's, shows a calendar of every day I studied, my personal bests, and badges.
+- **Badges are milestones only:**
+  - 7- and 30-day streaks.
+  - 100 and 1,000 scheduled reviews.
+  - My first concept at ranger, and a whole deck at ranger.
+  - My first concept retired.
 
-All of this is recalculated from a log of my answers, so nothing can drift out of step.
+All of this is recalculated from a log of my answers and marks (studied, retired, suspended), so nothing can drift out of step. Marks sync and back up the same way answers do.
 
 ## Back up my progress
 
@@ -119,6 +155,7 @@ scripts/          deck checker
 ## Roadmap
 
 1. ✅ Multiple choice and flip cards, FSRS, XP, levels, streak, daily review, backup, sync
-2. Classify and rewrite cards, mastery stages (Study → Practice → Rehearse → Teach), daily quest, weekly boss round, badges
-3. Map rebuild with the GRINDE review
-4. Pull decks from Notion, so my Notion pages are the one source of truth
+2. ✅ Study a concept before its cards unlock, answer before reveal, classify cards, mastery stages (rookie, ranger, retired), the week ahead and a weekly limit, Quick 5, suspend, leeches, study calendar, badges
+3. A brain dump per concept (explain it from memory, then check against the cards), a weekly review of cards to go deeper on and cards ready to upgrade, my own hooks and notes on cards, rewrite cards
+4. Map rebuild with the GRINDE review
+5. Pull decks from Notion, so my Notion pages are the one source of truth

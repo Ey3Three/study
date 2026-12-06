@@ -8,11 +8,14 @@ export { State };
 /**
  * Day-based scheduling: a missed card comes back tomorrow, not in ten minutes.
  * Missed cards still get one more look at the end of a session, as practice.
+ * Fuzz spreads intervals by a day or two so cards learned together don't all come back
+ * on the same day. Its randomness is seeded from the review itself, so every device
+ * replaying the same log gets the same schedule.
  */
 export const scheduler = fsrs({
   request_retention: 0.9,
   enable_short_term: false,
-  enable_fuzz: false,
+  enable_fuzz: true,
 });
 
 export const newCard = (now: number): FsrsCard => createEmptyCard(new Date(now));

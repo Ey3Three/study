@@ -1,10 +1,12 @@
 // A review session: one card at a time, then a short summary.
 import { useState } from 'react';
+import { ClassifyCard } from '../cards/ClassifyCard';
 import { FlipCard } from '../cards/FlipCard';
 import { McCard } from '../cards/McCard';
 import type { CardProps } from '../cards/shared';
 import type { QueueItem } from '../core/queue';
-import { cardTypeOf, type Grade } from '../core/types';
+import { isLeech } from '../core/mastery';
+import { cardKey, cardTypeOf, type Grade } from '../core/types';
 import { useApp } from '../state';
 import { playChime } from '../ui/sound';
 
@@ -16,7 +18,7 @@ interface Props {
 }
 
 export function Session({ items, mode: startMode, title, onExit }: Props) {
-  const { record, settings, stats } = useApp();
+  const { record, settings, stats, mark, replayed } = useApp();
   const [queue, setQueue] = useState(items);
   const [mode, setMode] = useState(startMode);
   const [index, setIndex] = useState(0);
@@ -65,6 +67,13 @@ export function Session({ items, mode: startMode, title, onExit }: Props) {
     );
   }
 
+  const key = cardKey(item.deck.id, item.card.id);
+  const leech = isLeech(replayed.progress.get(key));
+  async function suspend() {
+    await mark({ mark: 'suspended', on: true, deckId: item.deck.id, target: item.card.id });
+    setIndex((i) => i + 1);
+  }
+
   const props: CardProps = { item, mode, onGrade, onNext: () => setIndex((i) => i + 1) };
   const type = cardTypeOf(item.card);
 
@@ -78,12 +87,21 @@ export function Session({ items, mode: startMode, title, onExit }: Props) {
       <div className="bar" aria-hidden="true"><i style={{ width: `${(index / queue.length) * 100}%` }} /></div>
       {type === 'mc' && <McCard key={`${index}-${item.card.id}`} {...props} />}
       {type === 'flip' && <FlipCard key={`${index}-${item.card.id}`} {...props} />}
-      {type !== 'mc' && type !== 'flip' && (
+      {type === 'classify' && <ClassifyCard key={`${index}-${item.card.id}`} {...props} />}
+      {type !== 'mc' && type !== 'flip' && type !== 'classify' && (
         <div className="card">
           <p>This is a {type} card, which arrives in a later phase.</p>
           <button className="btn block" onClick={props.onNext}>Skip</button>
         </div>
       )}
+      <div className="card-tools">
+        {leech && (
+          <span className="pill" title="Forgotten 8 or more times after learning it">
+            Leech: worth rewriting in your notes
+          </span>
+        )}
+        <button className="btn quiet small" onClick={suspend}>Suspend this card</button>
+      </div>
     </div>
   );
 }

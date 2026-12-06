@@ -3,7 +3,7 @@ import { isDue, isNew, newCard, retrievability, schedule, type FsrsCard } from '
 import { dayKey } from './dates';
 import { sortEvents } from './log';
 import { xpForReview } from './scoring';
-import { cardKey, type ReviewEvent } from './types';
+import { cardKey, isReview, type LogEvent, type ReviewEvent } from './types';
 
 export interface CardProgress {
   fsrs: FsrsCard;
@@ -36,11 +36,11 @@ export interface ReplayResult {
  * A review counts toward the schedule and XP only if the card was due at that moment,
  * so a card reviewed twice (say on two devices) only counts once.
  */
-export function replay(events: ReviewEvent[]): ReplayResult {
+export function replay(events: LogEvent[]): ReplayResult {
   const progress = new Map<string, CardProgress>();
   const scored: ScoredEvent[] = [];
 
-  for (const event of sortEvents(events)) {
+  for (const event of sortEvents(events.filter(isReview))) {
     const key = cardKey(event.deckId, event.cardId);
     let p = progress.get(key);
     if (!p) {

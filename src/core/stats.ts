@@ -14,6 +14,10 @@ export interface Stats {
   bestWeek: { week: string; xp: number } | null;
   reviewsToday: number;
   totalReviews: number;
+  /** Scheduled reviews only (practice left out), for milestones. */
+  scheduledReviews: number;
+  /** Cards answered per day, practice included, for the calendar. */
+  reviewsByDay: Map<string, number>;
   streak: StreakInfo;
 }
 
@@ -22,6 +26,8 @@ export function computeStats(scored: ScoredEvent[], now: number): Stats {
   const xpByDay = new Map<string, number>();
   const xpByWeek = new Map<string, number>();
   const activeDays = new Set<string>();
+  const reviewsByDay = new Map<string, number>();
+  let scheduledReviews = 0;
   const today = dayKey(now);
   let totalXp = 0;
   let reviewsToday = 0;
@@ -29,6 +35,8 @@ export function computeStats(scored: ScoredEvent[], now: number): Stats {
   for (const s of scored) {
     const day = dayKey(s.event.ts);
     activeDays.add(day);
+    reviewsByDay.set(day, (reviewsByDay.get(day) ?? 0) + 1);
+    if (s.scheduled) scheduledReviews++;
     if (day === today) reviewsToday++;
     if (s.xp === 0) continue;
     totalXp += s.xp;
@@ -52,6 +60,8 @@ export function computeStats(scored: ScoredEvent[], now: number): Stats {
     bestWeek: maxEntry(xpByWeek, 'week'),
     reviewsToday,
     totalReviews: scored.length,
+    scheduledReviews,
+    reviewsByDay,
     streak: computeStreak(activeDays, now),
   };
 }

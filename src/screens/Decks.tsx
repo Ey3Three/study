@@ -1,15 +1,16 @@
-// Decks: level and XP per deck, practice any time, and cards waiting on your notes.
+// Decks: level and mastery per deck, concepts to study, practice any time, and cards waiting on your notes.
 import { useState } from 'react';
 import { isNew } from '../core/fsrs';
+import { isLeech, STAGES, type ConceptInfo, type Stage } from '../core/mastery';
 import { shuffle, type QueueItem } from '../core/queue';
 import { levelFor } from '../core/scoring';
-import { cardKey, cardTypeOf, hasGap, type Deck } from '../core/types';
+import { cardAnswer, cardKey, cardPrompt, hasGap, isBuilt, type Card, type Deck } from '../core/types';
 import { DECKS } from '../decks';
 import { useApp } from '../state';
 
-const BUILT = new Set(['mc', 'flip']);
+type StartFn = (items: QueueItem[], title: string, mode: 'practice') => void;
 
-export function Decks({ onStart }: { onStart: (items: QueueItem[], title: string, mode: 'practice') => void }) {
+export function Decks({ onStart }: { onStart: StartFn }) {
   const [open, setOpen] = useState<string | null>(null);
   const deck = DECKS.find((d) => d.id === open);
   if (deck) return <DeckDetail deck={deck} onBack={() => setOpen(null)} onStart={onStart} />;
@@ -30,7 +31,7 @@ export function Decks({ onStart }: { onStart: (items: QueueItem[], title: string
 }
 
 function useDeckNumbers(deck: Deck) {
-  const { stats, replayed, queue } = useApp();
+  const { stats, replayed, queue, concepts } = useApp();
   const xp = stats.xpByDeck.get(deck.id) ?? 0;
   let learned = 0;
   for (const c of deck.cards) {
@@ -43,7 +44,28 @@ function useDeckNumbers(deck: Deck) {
     learned,
     due: queue.due.filter((i) => i.deck.id === deck.id).length,
     gaps: deck.cards.filter(hasGap).length,
+    concepts: concepts.find((c) => c.deck.id === deck.id)?.info ?? [],
   };
+}
+
+const stageLabel = (s: Stage) => STAGES.find((x) => x.id === s)!.label;
+
+/** One bar split by how many concepts sit at each stage. */
+function StageBar({ info }: { info: ConceptInfo[] }) {
+  if (info.length === 0) return null;
+  const counts = STAGES.map((s) => ({ ...s, n: info.filter((i) => i.stage === s.id).length }));
+  return (
+    <>
+      <div className="stage-bar" role="img" aria-label={counts.map((c) => `${c.n} ${c.label.toLowerCase()}`).join(', ')}>
+        {counts.map((c) => c.n > 0 && <i key={c.id} className={`st-${c.id}`} style={{ flexGrow: c.n }} />)}
+      </div>
+      <div className="stage-key small muted">
+        {counts.map((c) => (
+          <span key={c.id}><i className={`dot st-${c.id}`} />{c.n} {c.label.toLowerCase()}</span>
+        ))}
+      </div>
+    </>
+  );
 }
 
 function DeckSummary({ deck, onOpen }: { deck: Deck; onOpen: () => void }) {
@@ -60,14 +82,19 @@ function DeckSummary({ deck, onOpen }: { deck: Deck; onOpen: () => void }) {
       <div className="muted small num">
         {deck.cards.length} cards · {n.learned} started · {n.due} due{n.gaps ? ` · ${n.gaps} GAP` : ''} · {n.xp} XP
       </div>
+      <StageBar info={n.concepts} />
     </button>
   );
 }
 
-function DeckDetail({ deck, onBack, onStart }: { deck: Deck; onBack: () => void; onStart: (items: QueueItem[], title: string, mode: 'practice') => void }) {
+function DeckDetail({ deck, onBack, onStart }: { deck: Deck; onBack: () => void; onStart: StartFn }) {
   const n = useDeckNumbers(deck);
-  const { replayed } = useApp();
-  const playable = deck.cards.filter((c) => !hasGap(c) && BUILT.has(cardTypeOf(c)));
+  const { marks } = useApp();
+  const [conceptId, setConceptId] = useState<string | null>(null);
+  const concept = n.concepts.find((c) => c.id === conceptId);
+  if (concept) return <ConceptDetail deck={deck} info={concept} onBack={() => setConceptId(null)} onStart={onStart} />;
+
+  const playable = deck.cards.filter((c) => !hasGap(c) && isBuilt(c) && !marks.suspended.has(cardKey(deck.id, c.id)));
   const gapCards = deck.cards.filter(hasGap);
   const toConfirm = deck.cards.filter((c) => c.to_confirm?.length);
   const conceptLabel = (id?: string) => deck.concepts?.find((c) => c.id === id)?.label ?? id ?? 'none';
@@ -80,6 +107,30 @@ function DeckDetail({ deck, onBack, onStart }: { deck: Deck; onBack: () => void;
         Level {n.level.level} · {n.level.into} / {n.level.span} XP to level {n.level.level + 1}
       </p>
       <div className="bar"><i style={{ width: `${(n.level.into / n.level.span) * 100}%` }} /></div>
+
+      {n.concepts.length > 0 && (
+        <>
+          <h2>Concepts</h2>
+          <StageBar info={n.concepts} />
+          <ul className="list" style={{ marginTop: 8 }}>
+            {n.concepts.map((c) => (
+              <li key={c.id}>
+                <button className="row-btn" onClick={() => setConceptId(c.id)}>
+                  <span>
+                    {c.label}
+                    <span className="muted small num" style={{ display: 'block' }}>
+                      {c.stage === 'new'
+                        ? `${c.playable.length} cards to add once you've studied it`
+                        : `${c.steady} of ${c.playable.length} cards steady`}
+                    </span>
+                  </span>
+                  <span className={`pill st-${c.stage}`}>{stageLabel(c.stage)}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
 
       <div className="panel" style={{ marginTop: 16 }}>
         <h3>Practice anyway</h3>
@@ -116,7 +167,7 @@ function DeckDetail({ deck, onBack, onStart }: { deck: Deck; onBack: () => void;
             {toConfirm.map((c) => (
               <li key={c.id}>
                 <b>{c.id}</b> → {conceptLabel(c.concept)}
-                <div className="muted small">{'q' in c ? c.q : c.front}</div>
+                <div className="muted small">{cardPrompt(c)}</div>
               </li>
             ))}
           </ul>
@@ -124,18 +175,122 @@ function DeckDetail({ deck, onBack, onStart }: { deck: Deck; onBack: () => void;
       )}
 
       <h2>Cards</h2>
-      <ul className="list">
-        {deck.cards.map((c) => {
-          const p = replayed.progress.get(cardKey(deck.id, c.id));
-          const status = hasGap(c) ? 'GAP' : !p || isNew(p.fsrs) ? 'new' : `back ${p.fsrs.due.toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}`;
-          return (
-            <li key={c.id} className="small">
-              <div className="deck-head"><span>{'q' in c ? c.q : c.front}</span><span className="muted" style={{ whiteSpace: 'nowrap' }}>{status}</span></div>
-            </li>
-          );
-        })}
-        {deck.cards.length === 0 && <li className="muted small">No cards yet. Add them to decks/{deck.id}.json from your notes.</li>}
-      </ul>
+      <CardList deck={deck} cards={deck.cards} />
     </div>
+  );
+}
+
+function ConceptDetail({ deck, info, onBack, onStart }: { deck: Deck; info: ConceptInfo; onBack: () => void; onStart: StartFn }) {
+  const { mark } = useApp();
+  const stage = STAGES.find((s) => s.id === info.stage)!;
+  const source = info.cards.find((c) => c.source_url && c.source_url !== 'GAP')?.source_url
+    ?? (deck.source_url !== 'GAP' ? deck.source_url : undefined);
+  const set = (m: 'studied' | 'retired', on: boolean) => mark({ mark: m, on, deckId: deck.id, target: info.id });
+  const built = info.playable.filter(isBuilt);
+
+  return (
+    <div className="screen">
+      <button className="btn quiet" style={{ paddingLeft: 0 }} onClick={onBack}>← {deck.title}</button>
+      <h1>{info.label}</h1>
+      <p style={{ margin: '6px 0 0' }}>
+        <span className={`pill st-${info.stage}`}>{stage.label}</span>{' '}
+        <span className="muted small">{stage.hint}</span>
+      </p>
+
+      {info.stage === 'new' && (
+        <div className="panel" style={{ marginTop: 16 }}>
+          <h3>Study it first</h3>
+          <p className="small" style={{ margin: '6px 0 12px' }}>
+            Learn the idea before you drill it. Read this part of your notes, then try to explain it out loud without
+            looking. When you can, add its {info.playable.length} cards to your reviews.
+          </p>
+          {source && (
+            <p className="small" style={{ margin: '0 0 12px' }}>
+              <a href={source} target="_blank" rel="noreferrer">Open your notes in Notion ↗</a>
+            </p>
+          )}
+          <button className="btn primary block" disabled={info.playable.length === 0} onClick={() => set('studied', true)}>
+            I've studied it. Add its cards
+          </button>
+        </div>
+      )}
+
+      {info.stage !== 'new' && (
+        <div className="panel" style={{ marginTop: 16 }}>
+          <p className="num" style={{ margin: 0 }}>
+            <b>{info.steady}</b> of {info.playable.length} cards steady <span className="muted small">(holding for a week or more)</span>
+          </p>
+          <div className="bar" style={{ marginTop: 8 }}><i style={{ width: `${info.playable.length ? (info.steady / info.playable.length) * 100 : 0}%` }} /></div>
+          <button
+            className="btn block"
+            style={{ marginTop: 12 }}
+            disabled={built.length === 0}
+            onClick={() => onStart(shuffle(built).map((card) => ({ deck, card, isNew: false })), info.label, 'practice')}
+          >
+            Practice this concept <span className="muted small">no XP</span>
+          </button>
+        </div>
+      )}
+
+      {info.stage === 'ranger' && (
+        <div className="panel">
+          <h3>Did it show up in class?</h3>
+          <p className="small" style={{ margin: '6px 0 12px' }}>
+            Your Saturday audit: if this came out in the room without you planning it, it's yours. Mark it retired.
+            Its cards keep coming back, further apart.
+          </p>
+          <button className="btn block" onClick={() => set('retired', true)}>It showed up. Mark retired</button>
+        </div>
+      )}
+      {info.stage === 'retired' && (
+        <p className="small"><button className="btn quiet" style={{ paddingLeft: 0 }} onClick={() => set('retired', false)}>Undo retired</button></p>
+      )}
+
+      <h2>Cards</h2>
+      {info.stage === 'new' ? (
+        <details className="panel">
+          <summary>Read the cards with their answers</summary>
+          <CardList deck={deck} cards={info.cards} showAnswers />
+        </details>
+      ) : (
+        <CardList deck={deck} cards={info.cards} />
+      )}
+    </div>
+  );
+}
+
+function CardList({ deck, cards, showAnswers = false }: { deck: Deck; cards: Card[]; showAnswers?: boolean }) {
+  const { replayed, marks, mark } = useApp();
+  if (cards.length === 0) return <p className="muted small">No cards yet. Add them to decks/{deck.id}.json from your notes.</p>;
+  return (
+    <ul className="list">
+      {cards.map((c) => {
+        const key = cardKey(deck.id, c.id);
+        const p = replayed.progress.get(key);
+        const suspended = marks.suspended.has(key);
+        const status = hasGap(c)
+          ? 'GAP'
+          : suspended
+            ? 'suspended'
+            : !p || isNew(p.fsrs)
+              ? 'new'
+              : `back ${p.fsrs.due.toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}`;
+        return (
+          <li key={c.id} className="small">
+            <div className="deck-head">
+              <span>{cardPrompt(c)}</span>
+              <span className="muted" style={{ whiteSpace: 'nowrap' }}>{status}</span>
+            </div>
+            {showAnswers && !hasGap(c) && <div className="answer small-answer">{cardAnswer(c)}</div>}
+            {isLeech(p) && <span className="pill">Leech: forgotten {p!.fsrs.lapses} times. Worth rewriting in your notes</span>}
+            {suspended && (
+              <button className="btn quiet small" style={{ paddingLeft: 0, minHeight: 32 }} onClick={() => mark({ mark: 'suspended', on: false, deckId: deck.id, target: c.id })}>
+                Bring it back
+              </button>
+            )}
+          </li>
+        );
+      })}
+    </ul>
   );
 }

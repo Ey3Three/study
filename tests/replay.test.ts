@@ -30,7 +30,7 @@ describe('FSRS scheduling through replay', () => {
     const after = dueIn([first, second, lapse]);
     expect(before).toBeGreaterThan(5);
     expect(after).toBeLessThan(before / 2);
-    expect(after).toBeLessThanOrEqual(3);
+    expect(after).toBeLessThanOrEqual(4); // about 3 days, give or take a day of fuzz
   });
 
   it('ignores practice reviews and early reviews for the schedule and XP', () => {
@@ -67,5 +67,26 @@ describe('FSRS scheduling through replay', () => {
     const a = ev(day(2026, 11, 1), 3);
     const b = ev(day(2026, 11, 9), 3);
     expect(replay([b, a]).scored.map((s) => s.xp)).toEqual(replay([a, b]).scored.map((s) => s.xp));
+  });
+
+  it('fuzzes intervals the same way on every device', () => {
+    const first = ev(day(2026, 11, 1), 3);
+    const second = ev(new Date(first.ts + 4 * DAY), 3);
+    const a = replay([first, second]).progress.get('mi/mi-001')!.fsrs.due.getTime();
+    const b = replay([second, first]).progress.get('mi/mi-001')!.fsrs.due.getTime();
+    expect(a).toBe(b);
+  });
+
+  it('spreads cards learned together over more than one day', () => {
+    const t = day(2026, 11, 1).getTime();
+    const dues = new Set<number>();
+    for (let i = 0; i < 20; i++) {
+      const cardId = `c${i}`;
+      const e1 = ev(new Date(t + i * 60_000), 3, { cardId });
+      const d1 = replay([e1]).progress.get(`mi/${cardId}`)!.fsrs.due.getTime();
+      const e2 = ev(new Date(d1 + i * 60_000), 3, { cardId });
+      dues.add(Math.floor((replay([e1, e2]).progress.get(`mi/${cardId}`)!.fsrs.due.getTime() - t) / DAY));
+    }
+    expect(dues.size).toBeGreaterThan(1);
   });
 });

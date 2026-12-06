@@ -40,7 +40,7 @@ export function App() {
 
   return (
     <div className="app">
-      {tab === 'today' && <Today onStart={(items, title) => setSession({ items, title, mode: 'due' })} />}
+      {tab === 'today' && <Today onStart={(items, title) => setSession({ items, title, mode: 'due' })} onOpenDecks={() => setTab('decks')} />}
       {tab === 'decks' && <Decks onStart={(items, title, mode) => setSession({ items, title, mode })} />}
       {tab === 'progress' && <Progress />}
       {tab === 'settings' && <Settings />}
