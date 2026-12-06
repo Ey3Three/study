@@ -8,7 +8,8 @@
     "build": "npm run check-decks && tsc && vite build",
     "preview": "vite preview --host",
     "test": "vitest run",
-    "check-decks": "node scripts/check-decks.ts"
+    "check-decks": "node scripts/check-decks.ts",
+    "notion:pull": "node scripts/notion-pull.ts"
   },
   "dependencies": {
     "idb": "^8.0.4",

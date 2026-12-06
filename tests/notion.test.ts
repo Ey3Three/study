@@ -1,0 +1,41 @@
+import { describe, expect, it } from 'vitest';
+import mi from '../decks/mi.json';
+import shoulder from '../decks/shoulder.json';
+import config from '../notion.config.json';
+import { cardToRow, rowsToDecks, type NotionConfig, type Row } from '../src/core/notionRows';
+
+const cfg = config as NotionConfig;
+const decks = [mi, shoulder] as any[];
+const allRows = (): Row[] =>
+  decks.flatMap((d) => {
+    const dc = cfg.decks.find((x) => x.id === d.id)!;
+    return d.cards.map((c: any, i: number) => ({ ...cardToRow(c, dc, i + 1), pageId: `page-${d.id}-${i}` }));
+  });
+
+describe('Notion rows', () => {
+  it('rebuild today\'s decks exactly: cards → rows → cards', () => {
+    const { decks: pulled, warnings } = rowsToDecks(allRows(), cfg);
+    expect(warnings).toEqual([]);
+    expect(pulled.find((d) => d.id === 'mi')).toEqual(mi);
+    expect(pulled.find((d) => d.id === 'shoulder')).toEqual(shoulder);
+  });
+
+  it('keeps cards in Order, leaves out Paused rows, and gives a new row an id from its page', () => {
+    const rows = allRows().filter((r) => r.deck === 'Shoulder anatomy').slice(0, 3);
+    rows[0].order = 99;
+    rows[1].status = 'Paused';
+    rows[2].cardId = '';
+    rows[2].pageId = '1234abcd-5678-90ab-cdef-1234567890ab';
+    const deck = rowsToDecks(rows, cfg).decks.find((d) => d.id === 'shoulder');
+    expect(deck.cards.map((c: any) => c.id)).toEqual(['n-1234abcd', 'sh-001']);
+  });
+
+  it('marks empty required fields GAP and warns about new concepts', () => {
+    const row = { ...allRows().find((r) => r.cardId === 'sh-001')!, answer: '', concept: 'Brand new idea' };
+    const { decks: pulled, warnings } = rowsToDecks([row], cfg);
+    const card = pulled.find((d) => d.id === 'shoulder').cards[0];
+    expect(card.back).toBe('GAP');
+    expect(card.concept).toBe('brand-new-idea');
+    expect(warnings.join('\n')).toMatch(/Brand new idea/);
+  });
+});

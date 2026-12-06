@@ -34,9 +34,41 @@ Open https://ey3three.github.io/study/ in Safari (iPhone) or Chrome (Android), t
 
 Each push to `main` tests, builds and publishes the app. For the very first deploy, go to the repository's **Settings → Pages** and set **Source** to **GitHub Actions**.
 
-## Add or edit a deck
+## Edit cards in Notion
 
-Decks are JSON files in [`decks/`](decks). Every file there becomes a deck. After editing, run `npm run check-decks`.
+Cards live in the Notion database [Study Cards](https://app.notion.com/p/42eda0eb6b0e8192a4f4cc6acac9bedb), one row per card. The files in `decks/` are now generated from it, so edit cards in Notion, not in the JSON.
+
+| Property | Used for |
+|---|---|
+| Prompt | The question (multiple choice), front (flip), quote (classify), directive cue (rewrite) or title (map) |
+| Card ID | The card's permanent id. **Never change it**: your progress is tied to it. Leave it empty on a new card and the pull gives it one from the page id. |
+| Deck, Type, Concept | Which deck, which kind of card, which concept |
+| Order | Position in the deck |
+| Answer | Back (flip), right category (classify), my example (rewrite) |
+| Options, Correct option | One option per line, and the number of the right one (1 = first). Classify cards list their categories here. |
+| Explanation, Right line, Wrong line | Shown after answering |
+| Task | The rewrite card's label |
+| Source | The Notion page the card comes from |
+| To confirm | What I still need to check (concept, task, groups) |
+| Status | **Paused** keeps a row out of the app without deleting it |
+
+- An empty required field becomes **GAP**, and the card waits in "Needs your notes" until I fill it.
+- A map card keeps its keywords, groups and links as JSON in a code block in the page body.
+- A new Concept option works straight away, but add it to [`notion.config.json`](notion.config.json) so its id stays fixed if I rename it.
+
+**Pulling.** The **Pull decks from Notion** action runs every day, and on demand from **Actions → Pull decks from Notion → Run workflow**. It reads the database, checks every card, and if anything changed it runs the tests, commits the decks and deploys the app. If a row is broken (say, two cards share a Card ID) it stops, changes nothing, and the run's log says which row to fix.
+
+**One-time setup.**
+1. In Notion, go to **Settings → Connections → Develop or manage integrations → New integration**. Make it an internal integration in this workspace and give it **Read content** only.
+2. Open the Study Cards database, then **••• → Connections → Connect to** and choose the integration.
+3. Copy the integration's secret. In this repo on GitHub, go to **Settings → Secrets and variables → Actions → New repository secret**, name it `NOTION_TOKEN`, and paste it.
+4. Run the action once from the Actions tab.
+
+To pull on my laptop instead: `NOTION_TOKEN=… npm run notion:pull` (add `-- --dry-run` to see what would change without writing).
+
+## Deck file format
+
+The files in [`decks/`](decks) are what the app reads. Every file there becomes a deck. They're written by the Notion pull, but the format is below in case I need to edit one by hand. After editing, run `npm run check-decks`.
 
 ```jsonc
 {
@@ -181,7 +213,8 @@ src/store/        IndexedDB, backup files, Gist sync
 src/cards/        one component per card type
 src/screens/      Today, Decks, Progress, Settings, review session
 tests/            Vitest tests
-scripts/          deck checker
+scripts/          deck checker, Notion pull
+notion.config.json  which Notion decks and concepts map to which deck files
 ```
 
 ## Roadmap
@@ -190,4 +223,4 @@ scripts/          deck checker
 2. ✅ Study a concept before its cards unlock, answer before reveal, classify cards, mastery stages (rookie, ranger, retired), the week ahead and a weekly limit, Quick 5, suspend, leeches, study calendar, badges
 3. ✅ Brain dump and mirror per concept, weekly review (go deeper, upgrade, consolidate, preview), hooks, my own cards, rewrite cards
 4. ✅ Map rebuild with the GRINDE review
-5. Pull decks from Notion, so my Notion pages are the one source of truth
+5. ✅ Pull decks from Notion, so my Notion pages are the one source of truth

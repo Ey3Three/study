@@ -1,0 +1,40 @@
+{
+  "database_id": "42eda0eb6b0e8192a4f4cc6acac9bedb",
+  "decks": [
+    {
+      "id": "mi",
+      "notion": "Motivational Interviewing",
+      "title": "Motivational Interviewing",
+      "version": 1,
+      "source_url": "https://app.notion.com/p/41ada0eb6b0e814ab168f06fa71da7c6",
+      "concepts": [
+        { "id": "righting-reflex", "label": "Righting reflex" },
+        { "id": "reactance", "label": "Reactance" },
+        { "id": "spirit-pace", "label": "Spirit (PACE)" },
+        { "id": "darn", "label": "DARN" },
+        { "id": "cats", "label": "CATS" },
+        { "id": "reflections", "label": "Reflections" },
+        { "id": "elicit-provide-elicit", "label": "Elicit, Provide, Elicit", "notion": "Elicit Provide Elicit" },
+        { "id": "four-processes", "label": "Four processes" },
+        { "id": "when-to-put-it-down", "label": "When to put it down" },
+        { "id": "evocative-cueing", "label": "Evocative cueing in the room" },
+        { "id": "oars", "label": "OARS" }
+      ]
+    },
+    {
+      "id": "shoulder",
+      "notion": "Shoulder anatomy",
+      "title": "Shoulder anatomy",
+      "version": 1,
+      "source_url": "GAP",
+      "concepts": [
+        { "id": "joints", "label": "Joints" },
+        { "id": "scapular-movements", "label": "Scapular movements" },
+        { "id": "rotator-cuff", "label": "Rotator cuff" },
+        { "id": "scapular-muscles", "label": "Scapular muscles" },
+        { "id": "ball-and-socket", "label": "Ball-and-socket movers" },
+        { "id": "upper-arm", "label": "Upper arm muscles" }
+      ]
+    }
+  ]
+}
