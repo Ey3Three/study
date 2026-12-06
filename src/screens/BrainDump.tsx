@@ -5,6 +5,7 @@ import type { ConceptInfo } from '../core/mastery';
 import type { QueueItem } from '../core/queue';
 import { cardAnswer, cardPrompt, isBuilt, type Deck } from '../core/types';
 import { useApp } from '../state';
+import { Importance } from '../ui/Importance';
 
 /** Your mirror grading prompt, word for word from Study → Create → Teach → Audit (Tools and Prompts). */
 const MIRROR_PROMPT =
@@ -132,6 +133,9 @@ export function BrainDump({ deck, info, onStart }: { deck: Deck; info: ConceptIn
           Practice the {missed.length} you missed <span className="muted small">no XP</span>
         </button>
       )}
+      <div style={{ margin: '4px 0 12px' }}>
+        <Importance deckId={deck.id} conceptId={info.id} value={info.importance} label="Now judge it: how important is this to your teaching?" />
+      </div>
       <CopyButton text={mirrorPrompt(info.label, text.trim())} label="Copy with my mirror grading prompt" />
       <p className="muted small" style={{ margin: '6px 0 12px' }}>Paste it into the matching Track notebook to check it against your sources.</p>
       <button className="btn quiet" style={{ paddingLeft: 0 }} onClick={reset}>Done</button>

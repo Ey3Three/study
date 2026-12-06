@@ -92,6 +92,7 @@ async function fetchRows(): Promise<Row[]> {
         driveSource: text(p['Drive source']),
         citedAs: text(p['Cited as']),
         inMyWords: text(p['In my words']),
+        infoType: text(p['Info type']),
         toConfirm: (p['To confirm']?.multi_select ?? []).map((o: any) => o.name),
         status: text(p['Status']),
       };

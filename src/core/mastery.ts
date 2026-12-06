@@ -46,6 +46,8 @@ export interface ConceptInfo {
   dumps: Dump[];
   /** A brain dump that covered every playable card. */
   clean: boolean;
+  /** How important you rated it after a brain dump, 1 to 10. */
+  importance?: number;
 }
 
 /** True when a dump covered every card in the list. */
@@ -73,8 +75,12 @@ export function conceptInfo(deck: Deck, progress: Map<string, CardProgress>, mar
     if (isUnlocked(deck, id, progress, marks)) stage = 'rookie';
     if (stage === 'rookie' && clean && playable.length > 0 && steadyCount === playable.length) stage = 'ranger';
     if (stage !== 'new' && marks.retired.has(`${deck.id}/${id}`)) stage = 'retired';
-    return { id, label, stage, cards, playable, started: ps.filter(started).length, steady: steadyCount, dumps, clean };
+    const importance = notes.ranks?.get(`${deck.id}/${id}`);
+    return { id, label, stage, cards, playable, started: ps.filter(started).length, steady: steadyCount, dumps, clean, importance };
   });
 }
+
+/** A studied concept whose cards haven't all settled yet (rookie, not every card steady). */
+export const inProgress = (c: ConceptInfo) => c.stage === 'rookie' && c.playable.length > 0 && c.steady < c.playable.length;
 
 export const isLeech = (p?: CardProgress) => !!p && p.fsrs.lapses >= LEECH_LAPSES;

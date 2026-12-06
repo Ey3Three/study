@@ -8,6 +8,8 @@ import { cardAnswer, cardKey, cardPrompt, hasGap, isBuilt, MINE, type Card, type
 import { BrainDump, DumpHistory } from './BrainDump';
 import { UserCardForm } from './UserCardForm';
 import { useApp } from '../state';
+import { Importance } from '../ui/Importance';
+import { conceptsInProgress } from '../core/plan';
 
 type StartFn = (items: QueueItem[], title: string, mode: 'practice') => void;
 
@@ -144,6 +146,7 @@ function DeckDetail({ deck, onBack, onStart }: { deck: Deck; onBack: () => void;
                   <StageRing c={c} />
                   <span style={{ flex: 1 }}>
                     {c.label}
+                    {c.importance != null && <span className="imp" title="Your importance rating">{c.importance}/10</span>}
                     <span className="muted small num" style={{ display: 'block' }}>
                       {c.stage === 'new'
                         ? `${c.playable.length} cards to add once you've studied it`
@@ -207,7 +210,10 @@ function DeckDetail({ deck, onBack, onStart }: { deck: Deck; onBack: () => void;
 }
 
 function ConceptDetail({ deck, info, onBack, onStart }: { deck: Deck; info: ConceptInfo; onBack: () => void; onStart: StartFn }) {
-  const { mark } = useApp();
+  const { mark, concepts, settings } = useApp();
+  const [anyway, setAnyway] = useState(false);
+  const busy = conceptsInProgress(concepts).filter((b) => !(b.deck.id === deck.id && b.concept.id === info.id));
+  const atCap = settings.conceptCap > 0 && busy.length >= settings.conceptCap;
   const stage = STAGES.find((s) => s.id === info.stage)!;
   const source = info.cards.find((c) => c.source_url && c.source_url !== 'GAP')?.source_url
     ?? (deck.source_url !== 'GAP' ? deck.source_url : undefined);
@@ -235,9 +241,22 @@ function ConceptDetail({ deck, info, onBack, onStart }: { deck: Deck; info: Conc
               <a href={source} target="_blank" rel="noreferrer">Open your notes in Notion ↗</a>
             </p>
           )}
-          <button className="btn primary block" disabled={info.playable.length === 0} onClick={() => set('studied', true)}>
-            I've studied it. Add its cards
-          </button>
+          {atCap && !anyway ? (
+            <>
+              <p className="small" style={{ margin: '0 0 12px' }}>
+                You have {busy.length} concepts in progress: {busy.map((b) => b.concept.label).join(', ')}. One or two at a
+                time keeps them from crowding each other out. Preview this one now (read the cards below), and add its
+                cards once one of those is steady.
+              </p>
+              <button className="btn block" disabled={info.playable.length === 0} onClick={() => setAnyway(true)}>
+                Add its cards anyway
+              </button>
+            </>
+          ) : (
+            <button className="btn primary block" disabled={info.playable.length === 0} onClick={() => set('studied', true)}>
+              I've studied it. Add its cards
+            </button>
+          )}
         </div>
       )}
 
@@ -264,6 +283,10 @@ function ConceptDetail({ deck, info, onBack, onStart }: { deck: Deck; info: Conc
           {info.steady === info.playable.length ? '✓ every card holding for a week' : `${info.playable.length - info.steady} more cards holding for a week`}.
         </p>
       )}
+
+      <div className="panel">
+        <Importance deckId={deck.id} conceptId={info.id} value={info.importance} />
+      </div>
 
       {info.stage !== 'new' && <BrainDump deck={deck} info={info} onStart={onStart} />}
 

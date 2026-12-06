@@ -4,7 +4,7 @@ import { useMemo, useState } from 'react';
 import { GRINDE, scoreMap, type AttemptEdge, type MapScore, type Placement } from '../core/map';
 import { shuffle } from '../core/queue';
 import type { Grade, MapCard as MapCardT, MapKeyword } from '../core/types';
-import { SourceLink, XpBadge, type CardProps, YourWords } from './shared';
+import { SourceLink, XpBadge, type CardProps, YourWords, InfoLine } from './shared';
 
 const GRADES: { grade: Grade; label: string; hint: string }[] = [
   { grade: 1, label: 'Again', hint: 'lost the shape' },
@@ -49,6 +49,7 @@ export function MapCard({ item, mode, onGrade, onNext }: CardProps) {
           <Compare card={card} placement={placement} score={score} />
           <SourceLink url={card.source_url ?? item.deck.source_url} drive={card.drive_url} cite={card.cite} />
           <YourWords mine={card.mine} notionUrl={card.notion_url} />
+          <InfoLine info={card.info} />
 
           <h3 style={{ marginTop: 18 }}>GRINDE check</h3>
           <p className="muted small" style={{ margin: '2px 0 8px' }}>Tick what your rebuild did.</p>

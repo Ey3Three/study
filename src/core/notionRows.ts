@@ -47,6 +47,8 @@ export interface Row {
   citedAs?: string;
   /** Your own version of the answer. */
   inMyWords?: string;
+  /** PACER type, as the Notion option (Procedural, Analogous, ...). */
+  infoType?: string;
   toConfirm: string[];
   status: string;
   /** Map cards: the JSON in the page's code block ({ keywords, groups, edges }). */
@@ -129,6 +131,8 @@ export function rowToCard(r: Row, concept: string | undefined, warnings: string[
   if (opt(r.driveSource ?? '')) card.drive_url = r.driveSource!.trim();
   if (opt(r.citedAs ?? '')) card.cite = r.citedAs!.trim();
   if (opt(r.inMyWords ?? '')) card.mine = r.inMyWords!.trim();
+  const info = (r.infoType ?? '').trim().toLowerCase();
+  if (['procedural', 'analogous', 'conceptual', 'evidence', 'reference'].includes(info)) card.info = info;
   const hex = r.pageId.replace(/-/g, '');
   if (/^[0-9a-f]{32}$/i.test(hex)) card.notion_url = `https://app.notion.com/p/${hex}`;
   switch (type) {
@@ -202,6 +206,7 @@ export function cardToRow(card: any, deck: DeckConfig, order: number): Row {
     driveSource: card.drive_url ?? '',
     citedAs: card.cite ?? '',
     inMyWords: card.mine ?? '',
+    infoType: card.info ? card.info[0].toUpperCase() + card.info.slice(1) : '',
     toConfirm: card.to_confirm ?? [],
     status: 'Active',
   };

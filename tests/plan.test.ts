@@ -57,3 +57,33 @@ describe('daily plan', () => {
     expect(plan.steps).toEqual([]);
   });
 });
+
+describe('Sung features', () => {
+  const info = (id: string, stage: string, extra: object = {}) =>
+    ({ id, label: id, stage, cards: [], playable: [mc(`${id}-1`, id)], started: 1, steady: 0, dumps: [], clean: false, ...extra }) as never;
+
+  it('counts started, unsteady concepts as in progress', async () => {
+    const { conceptsInProgress } = await import('../src/core/plan');
+    const busy = conceptsInProgress([{ deck, info: [info('a', 'rookie'), info('b', 'rookie', { steady: 1 }), info('c', 'new')] }]);
+    expect(busy.map((b) => b.concept.id)).toEqual(['a']);
+  });
+
+  it('turns the next concept into a preview when you are at the limit', () => {
+    const now = day(2026, 12, 6).getTime();
+    const { progress, scored, queue } = setup([], now);
+    const concepts = [{ deck, info: [info('a', 'rookie'), info('b', 'rookie'), info('c', 'new')] }];
+    const capped = dailyPlan({ decks: [deck], progress, scored, queue, concepts, newToday: [], now, conceptCap: 2 });
+    expect(capped.steps.at(-1)?.kind).toBe('preview');
+    const open = dailyPlan({ decks: [deck], progress, scored, queue, concepts, newToday: [], now, conceptCap: 0 });
+    expect(open.steps.at(-1)?.kind).toBe('study');
+  });
+
+  it('stores a 1 to 10 rating and clears it', async () => {
+    const { computeNotes } = await import('../src/core/notes');
+    const base = { kind: 'note', note: 'rank', deckId: 'mi', target: 'c1', covered: [] } as const;
+    const set = computeNotes([{ ...base, ts: 1, text: '8' }] as never);
+    expect(set.ranks.get('mi/c1')).toBe(8);
+    const cleared = computeNotes([{ ...base, ts: 1, text: '8' }, { ...base, ts: 2, text: '' }] as never);
+    expect(cleared.ranks.has('mi/c1')).toBe(false);
+  });
+});

@@ -17,6 +17,7 @@ const POSE_FOR: Record<PlanStep['kind'], Pose> = {
   drill: 'downdog',
   explain: 'seated',
   new: 'tree',
+  preview: 'seated',
   study: 'tree',
 };
 
@@ -32,7 +33,7 @@ export function Today({ onStart, onOpenDecks, onOpenWeekly }: { onStart: Start; 
   const reviewCount = due.length + newToday.length;
   const { streak } = stats;
   const lockedConcepts = new Set(queue.locked.map((i) => `${i.deck.id}/${i.card.concept}`)).size;
-  const plan = dailyPlan({ decks, progress: replayed.progress, scored: replayed.scored, queue, concepts, newToday, now: Date.now() });
+  const plan = dailyPlan({ decks, progress: replayed.progress, scored: replayed.scored, queue, concepts, newToday, now: Date.now(), conceptCap: settings.conceptCap });
   const steps = plan.steps;
   const mins = steps.reduce((a, s) => a + (s.minutes ?? 0), 0);
   const nextDay = next7.findIndex((n, i) => i > 0 && n > 0);
