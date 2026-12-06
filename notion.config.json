@@ -132,6 +132,55 @@
           "label": "Feet and ground force"
         }
       ]
+    },
+    {
+      "id": "poses",
+      "notion": "Pose anatomy",
+      "title": "Pose anatomy",
+      "version": 1,
+      "source_url": "https://app.notion.com/p/429da0eb6b0e80a4a777c675c4b42d21",
+      "concepts": [
+        {
+          "id": "warrior-ii",
+          "label": "Warrior II"
+        },
+        {
+          "id": "triangle",
+          "label": "Triangle"
+        },
+        {
+          "id": "half-moon",
+          "label": "Half Moon"
+        },
+        {
+          "id": "extended-side-angle",
+          "label": "Extended Side Angle"
+        },
+        {
+          "id": "side-plank-basics",
+          "label": "Side Plank Basics"
+        },
+        {
+          "id": "supported-side-plank",
+          "label": "Supported Side Plank"
+        },
+        {
+          "id": "visvamitrasana",
+          "label": "Visvamitrasana"
+        },
+        {
+          "id": "visvamitrasana-variation",
+          "label": "Visvamitrasana variation"
+        },
+        {
+          "id": "anjaneyasana-side-bend",
+          "label": "Anjaneyasana side bend"
+        },
+        {
+          "id": "lizard-lunge-side-bend",
+          "label": "Lizard Lunge side bend"
+        }
+      ]
     }
   ]
 }

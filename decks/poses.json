@@ -1,0 +1,594 @@
+{
+  "id": "poses",
+  "title": "Pose anatomy",
+  "version": 1,
+  "source_url": "https://app.notion.com/p/429da0eb6b0e80a4a777c675c4b42d21",
+  "concepts": [
+    {
+      "id": "warrior-ii",
+      "label": "Warrior II"
+    },
+    {
+      "id": "triangle",
+      "label": "Triangle"
+    },
+    {
+      "id": "half-moon",
+      "label": "Half Moon"
+    },
+    {
+      "id": "extended-side-angle",
+      "label": "Extended Side Angle"
+    },
+    {
+      "id": "side-plank-basics",
+      "label": "Side Plank Basics"
+    },
+    {
+      "id": "supported-side-plank",
+      "label": "Supported Side Plank"
+    },
+    {
+      "id": "visvamitrasana",
+      "label": "Visvamitrasana"
+    },
+    {
+      "id": "visvamitrasana-variation",
+      "label": "Visvamitrasana variation"
+    },
+    {
+      "id": "anjaneyasana-side-bend",
+      "label": "Anjaneyasana side bend"
+    },
+    {
+      "id": "lizard-lunge-side-bend",
+      "label": "Lizard Lunge side bend"
+    }
+  ],
+  "cards": [
+    {
+      "id": "po-001",
+      "type": "flip",
+      "concept": "warrior-ii",
+      "source_url": "https://app.notion.com/p/429da0eb6b0e80a4a777c675c4b42d21",
+      "front": "Warrior II: what is lengthening?",
+      "back": "The adductors on both legs.",
+      "x": "Your Warrior II notes: \"The adductors on both legs are lengthening.\""
+    },
+    {
+      "id": "po-002",
+      "type": "flip",
+      "concept": "warrior-ii",
+      "source_url": "https://app.notion.com/p/429da0eb6b0e80a4a777c675c4b42d21",
+      "front": "Warrior II: which leg and hip muscles work isometrically?",
+      "back": "The anterior shin muscles on the back leg, both sets of quadriceps, the external rotators and the gluteus maximus.",
+      "x": "Your Warrior II notes: \"The anterior shin muscles on the back leg are working isometrically and both sets of quadriceps are also working isometrically... The external rotators and the gluteus maximus are working isometrically.\""
+    },
+    {
+      "id": "po-003",
+      "type": "flip",
+      "concept": "warrior-ii",
+      "source_url": "https://app.notion.com/p/429da0eb6b0e80a4a777c675c4b42d21",
+      "front": "Warrior II: which torso, arm and foot muscles work isometrically?",
+      "back": "Pelvic floor, abdominals and erector spinae. Triceps. Deltoids, supraspinatus and other superior shoulder muscles. All intrinsic and extrinsic muscles of both feet.",
+      "x": "Your Warrior II notes: \"Your pelvic floor muscles, abdominals, and erector spinae are all working isometrically. / Your triceps are working isometrically. / Your deltoids, supraspinatus, and other superior shoulder muscles are also working isometrically. / All of the intrinsic and extrinsic muscles of both feet are working isometrically.\""
+    },
+    {
+      "id": "po-004",
+      "type": "flip",
+      "concept": "warrior-ii",
+      "source_url": "https://app.notion.com/p/429da0eb6b0e80a4a777c675c4b42d21",
+      "front": "Warrior II: what are the leg and pelvis joint actions?",
+      "back": "Back leg abducted and slightly externally rotated. Pelvis laterally rotated. Front knee at 90° of flexion. A little elevation of the front hip to keep the pelvis neutral.",
+      "x": "Your Warrior II notes: \"Your back leg is abducted and slightly externally rotated. / Your pelvis is laterally rotated. / Your front knee is bent at 90° of flexion. / You have a little bit of elevation of that front hip just to create and maintain a neutral position of the pelvis.\""
+    },
+    {
+      "id": "po-005",
+      "type": "flip",
+      "concept": "warrior-ii",
+      "source_url": "https://app.notion.com/p/429da0eb6b0e80a4a777c675c4b42d21",
+      "front": "Warrior II: what are the spine and arm joint actions?",
+      "back": "Spine neutral. Glenohumeral joints abducted, scapulae protracted.",
+      "x": "Your Warrior II notes: \"Your spine is in a neutral position. / Your glenohumeral joints are abducted and your scapulae are protracted.\""
+    },
+    {
+      "id": "po-006",
+      "type": "flip",
+      "concept": "warrior-ii",
+      "source_url": "https://app.notion.com/p/429da0eb6b0e80a4a777c675c4b42d21",
+      "front": "Warrior II: how much does it load the gluteus medius (research check)?",
+      "back": "Very little. Lehecka 2021 found Warrior Two had the lowest gluteus medius values of the five poses tested on both legs (front 7.7%, back 10.5% of MVIC). Half Moon and Warrior Three had the highest.",
+      "x": "Your Warrior II notes: \"By the paper's Table 4, Warrior Two had the lowest gluteus medius values of the five poses tested on both legs; Half Moon and Warrior Three had the highest.\""
+    },
+    {
+      "id": "po-007",
+      "type": "classify",
+      "concept": "warrior-ii",
+      "source_url": "https://app.notion.com/p/429da0eb6b0e80a4a777c675c4b42d21",
+      "quote": "Warrior II: adductors on both legs",
+      "categories": [
+        "Lengthening",
+        "Working isometrically"
+      ],
+      "answer": "Lengthening",
+      "x": "Your Warrior II notes: \"The adductors on both legs are lengthening.\""
+    },
+    {
+      "id": "po-008",
+      "type": "flip",
+      "concept": "triangle",
+      "source_url": "https://app.notion.com/p/429da0eb6b0e80b3b317fbd1d859025f",
+      "front": "Triangle: what is lengthening?",
+      "back": "In the front leg, the adductors, especially the hamstrings. Also the pectoralis major, pectoralis minor and anterior deltoids.",
+      "x": "Your Triangle notes: \"In the front leg the adductors, especially the hamstrings, are lengthening. / The pectoralis major, pectoralis minor, and anterior deltoids are lengthening.\""
+    },
+    {
+      "id": "po-009",
+      "type": "flip",
+      "concept": "triangle",
+      "source_url": "https://app.notion.com/p/429da0eb6b0e80b3b317fbd1d859025f",
+      "front": "Triangle: which leg muscles work isometrically?",
+      "back": "Front leg: quadriceps, psoas and hip flexors. Back leg: quadriceps, gluteus maximus and external rotators, which balance each other's work out.",
+      "x": "Your Triangle notes: \"The quadriceps are working isometrically. The psoas and the hip flexors are also working isometrically. / On the back leg the quadriceps, the gluteus maximus, and the external rotators are all working isometrically and they balance each other's work out.\""
+    },
+    {
+      "id": "po-010",
+      "type": "flip",
+      "concept": "triangle",
+      "source_url": "https://app.notion.com/p/429da0eb6b0e80b3b317fbd1d859025f",
+      "front": "Triangle: which torso muscles are engaged?",
+      "back": "The pelvic floor; the obliques, multifidi and additional spinal muscles; and the quadratus lumborum on the top side, isometrically.",
+      "x": "Your Triangle notes: \"The pelvic floor muscles are engaged. / The obliques, multifidai, and additional spinal muscles are also engaged. / The quadratus lumborum on the top side is isometrically engaged.\""
+    },
+    {
+      "id": "po-011",
+      "type": "flip",
+      "concept": "triangle",
+      "source_url": "https://app.notion.com/p/429da0eb6b0e80b3b317fbd1d859025f",
+      "front": "Triangle: the pelvis does a combination of which three things?",
+      "back": "Lateral rotation, lateral tilt, and forward flexion.",
+      "x": "Your Triangle notes: \"Your pelvis is really doing a combination of three things: lateral rotation, lateral tilt, and forward flexion.\""
+    },
+    {
+      "id": "po-012",
+      "type": "flip",
+      "concept": "triangle",
+      "source_url": "https://app.notion.com/p/429da0eb6b0e80b3b317fbd1d859025f",
+      "front": "Triangle: what are the back leg, spine and arm joint actions?",
+      "back": "Back leg externally rotated and abducted. Spine rotating. Glenohumeral joints abducted; scapulae protracted and slightly depressed.",
+      "x": "Your Triangle notes: \"On your back leg your leg is externally rotated and abducted. / Your spine is rotating. / ...your glenohumeral joints are abducted and your scapulae are both protracted and slightly depressed.\""
+    },
+    {
+      "id": "po-013",
+      "type": "classify",
+      "concept": "triangle",
+      "source_url": "https://app.notion.com/p/429da0eb6b0e80b3b317fbd1d859025f",
+      "quote": "Triangle: quadratus lumborum on the top side",
+      "categories": [
+        "Lengthening",
+        "Working isometrically"
+      ],
+      "answer": "Working isometrically",
+      "x": "Your Triangle notes: \"The quadratus lumborum on the top side is isometrically engaged.\""
+    },
+    {
+      "id": "po-014",
+      "type": "classify",
+      "concept": "triangle",
+      "source_url": "https://app.notion.com/p/429da0eb6b0e80b3b317fbd1d859025f",
+      "quote": "Triangle: pectoralis major, pectoralis minor, anterior deltoids",
+      "categories": [
+        "Lengthening",
+        "Working isometrically"
+      ],
+      "answer": "Lengthening",
+      "x": "Your Triangle notes: \"The pectoralis major, pectoralis minor, and anterior deltoids are lengthening.\""
+    },
+    {
+      "id": "po-015",
+      "type": "flip",
+      "concept": "half-moon",
+      "source_url": "https://app.notion.com/p/429da0eb6b0e80f49ceec0cd5111a4fa",
+      "front": "Half Moon: what is lengthening?",
+      "back": "On the bottom leg, the hamstrings and adductors. Also the pec major, pec minor and anterior deltoids.",
+      "x": "Your Half Moon notes: \"On the bottom leg your hamstrings and adductors are lengthening. / The pec major, pec minor, and also your anterior deltoids are lengthening in this posture.\""
+    },
+    {
+      "id": "po-016",
+      "type": "flip",
+      "concept": "half-moon",
+      "source_url": "https://app.notion.com/p/429da0eb6b0e80f49ceec0cd5111a4fa",
+      "front": "Half Moon: which leg muscles work isometrically?",
+      "back": "Bottom leg: quadriceps and additional hip flexors, in a shortened position. Top leg: the outer hip muscles (abductors).",
+      "x": "Your Half Moon notes: \"On your bottom leg your quadriceps and additional hip flexors are working isometrically in a shortened position. On the top leg your outer hip muscles, or your abductors, are working isometrically.\""
+    },
+    {
+      "id": "po-017",
+      "type": "flip",
+      "concept": "half-moon",
+      "source_url": "https://app.notion.com/p/429da0eb6b0e80f49ceec0cd5111a4fa",
+      "front": "Half Moon: which spine and core muscles work?",
+      "back": "The quadratus lumborum on the top side, isometrically, plus the rotational muscles of the spine and core: obliques, multifidi and more.",
+      "x": "Your Half Moon notes: \"With regard to your spine your quadratus lumborum on the top side is working isometrically, as well as the rotational muscles of your spine and core. Your obliques, your multifidi, and more are working.\""
+    },
+    {
+      "id": "po-018",
+      "type": "flip",
+      "concept": "half-moon",
+      "source_url": "https://app.notion.com/p/429da0eb6b0e80f49ceec0cd5111a4fa",
+      "front": "Half Moon: the pelvis does a combination of which three things?",
+      "back": "Lateral rotation, lateral tilt, and anterior tilt.",
+      "x": "Your Half Moon notes: \"Your pelvis is doing a combination of three things: lateral rotation, lateral tilt, and anterior tilt.\""
+    },
+    {
+      "id": "po-019",
+      "type": "flip",
+      "concept": "half-moon",
+      "source_url": "https://app.notion.com/p/429da0eb6b0e80f49ceec0cd5111a4fa",
+      "front": "Half Moon: what are the top leg, spine and arm joint actions?",
+      "back": "Top leg externally rotating and abducting. Spine lengthening and rotating. Scapulae protracted and depressed; glenohumeral joints abducted.",
+      "x": "Your Half Moon notes: \"Your top leg is externally rotating and abducting. Your spine is lengthening and rotating. Your scapulae are both protracted and depressed and your glenohumeral joints are abducted.\""
+    },
+    {
+      "id": "po-020",
+      "type": "classify",
+      "concept": "half-moon",
+      "source_url": "https://app.notion.com/p/429da0eb6b0e80f49ceec0cd5111a4fa",
+      "quote": "Half Moon: abductors (outer hip) of the top leg",
+      "categories": [
+        "Lengthening",
+        "Working isometrically"
+      ],
+      "answer": "Working isometrically",
+      "x": "Your Half Moon notes: \"On the top leg your outer hip muscles, or your abductors, are working isometrically.\""
+    },
+    {
+      "id": "po-021",
+      "type": "flip",
+      "concept": "extended-side-angle",
+      "source_url": "https://app.notion.com/p/429da0eb6b0e8020bef0e01fb0193cb1",
+      "front": "Extended Side Angle: what is lengthening?",
+      "back": "The adductors on both legs.",
+      "x": "Your Extended Side Angle notes: \"The adductors on both legs are lengthening.\""
+    },
+    {
+      "id": "po-022",
+      "type": "flip",
+      "concept": "extended-side-angle",
+      "source_url": "https://app.notion.com/p/429da0eb6b0e8020bef0e01fb0193cb1",
+      "front": "Extended Side Angle: which leg, hip and pelvic muscles work isometrically?",
+      "back": "The quadriceps on both legs, the gluteus maximus and external rotators of both hips, and the pelvic floor.",
+      "x": "Your Extended Side Angle notes: \"The quadriceps on both legs are engaging isometrically. / The gluteus maximus and external rotators of both hips are working isometrically. / The pelvic floor muscles are working isometrically.\""
+    },
+    {
+      "id": "po-023",
+      "type": "flip",
+      "concept": "extended-side-angle",
+      "source_url": "https://app.notion.com/p/429da0eb6b0e8020bef0e01fb0193cb1",
+      "front": "Extended Side Angle: which torso muscles work?",
+      "back": "The obliques, multifidi and other rotational spinal muscles, and the quadratus lumborum on the top side, isometrically.",
+      "x": "Your Extended Side Angle notes: \"The obliques, multifidii, and other rotational spinal muscles are working and the quadratus lumborum on the top side is also working isometrically.\""
+    },
+    {
+      "id": "po-024",
+      "type": "flip",
+      "concept": "extended-side-angle",
+      "source_url": "https://app.notion.com/p/429da0eb6b0e8020bef0e01fb0193cb1",
+      "front": "Extended Side Angle: what do the arm muscles do?",
+      "back": "Bottom arm: the latissimus dorsi and lower trapezius draw the shoulder blade downward. Top arm: the deltoid, supraspinatus and superior shoulder muscles raise the arm.",
+      "x": "Your Extended Side Angle notes: \"The latissimus dorsi and lower fibers of the trapezius on the bottom arm are working to draw the shoulder blade downward. / The deltoid, supraspinatus, and superior shoulder muscles on the top arm are working actively to raise the arm.\""
+    },
+    {
+      "id": "po-025",
+      "type": "flip",
+      "concept": "extended-side-angle",
+      "source_url": "https://app.notion.com/p/429da0eb6b0e8020bef0e01fb0193cb1",
+      "front": "Extended Side Angle: what are the dominant joint actions?",
+      "back": "Back leg externally rotated and abducted. Pelvis laterally rotated and laterally tilted. Spine in rotation. Bottom scapula depressed. Top arm: glenohumeral flexion, scapula in lateral rotation.",
+      "x": "Your Extended Side Angle notes: \"Your back leg is externally rotated and abducted. / Your pelvis is laterally rotated. / Your pelvis is also laterally tilted. / Your spine is in rotation. / Your bottom scapula is depressed. / In the top arm the glenohumeral joint is in flexion and the top scapula is in lateral rotation.\""
+    },
+    {
+      "id": "po-026",
+      "type": "classify",
+      "concept": "extended-side-angle",
+      "source_url": "https://app.notion.com/p/429da0eb6b0e8020bef0e01fb0193cb1",
+      "quote": "Extended Side Angle: quadratus lumborum on the top side",
+      "categories": [
+        "Lengthening",
+        "Working isometrically"
+      ],
+      "answer": "Working isometrically",
+      "x": "Your Extended Side Angle notes: \"the quadratus lumborum on the top side is also working isometrically.\""
+    },
+    {
+      "id": "po-027",
+      "type": "flip",
+      "concept": "side-plank-basics",
+      "source_url": "https://app.notion.com/p/429da0eb6b0e80ba81dacfcd910be357",
+      "front": "Side Plank Basics: why teach it to students at every level?",
+      "back": "It's so good at strengthening the outer hips and the bottom waist.",
+      "x": "Your Side Plank Basics notes: \"I actually teach this to students at every level because it's so good at strengthening the outer hips and the bottom waist.\""
+    },
+    {
+      "id": "po-028",
+      "type": "flip",
+      "concept": "side-plank-basics",
+      "source_url": "https://app.notion.com/p/429da0eb6b0e80ba81dacfcd910be357",
+      "front": "Side Plank Basics: why press the top foot strongly into the floor?",
+      "back": "It engages the top leg's quadriceps and gives the bottom gluteus medius and minimus and the bottom quadratus lumborum resistance to lift up against.",
+      "x": "Your Side Plank Basics notes: \"That is what gives the bottom gluteus medius and minimus and the bottom quadratus lumborum resistance to lift up against.\""
+    },
+    {
+      "id": "po-029",
+      "type": "flip",
+      "concept": "side-plank-basics",
+      "source_url": "https://app.notion.com/p/429da0eb6b0e80ba81dacfcd910be357",
+      "front": "Side Plank Basics: what else is working?",
+      "back": "Bottom leg quadriceps. Abdominals and erector spinae, isometrically. The whole rotator cuff, especially infraspinatus and teres minor. Triceps and serratus anterior on the bottom side.",
+      "x": "Your Side Plank Basics notes: \"in your bottom leg your quadriceps are engaged. In your torso your abdominals and your erector spinae are all engaged isometrically. / All of your rotator cuff muscles are working to stabilize the joint, but especially your infraspinatus and teres minor. Your triceps on that side are working strong and so is your serratus anterior.\""
+    },
+    {
+      "id": "po-030",
+      "type": "flip",
+      "concept": "side-plank-basics",
+      "source_url": "https://app.notion.com/p/429da0eb6b0e80ba81dacfcd910be357",
+      "front": "Side Plank Basics: what are the primary joint actions?",
+      "back": "Top hip flexed and adducted. Spine neutral. Both glenohumeral joints abducted; both scapulae protracting. Some external rotation on the bottom arm (situational on the top arm).",
+      "x": "Your Side Plank Basics notes: \"On your top leg that hip is flexed and adducted. Your spine is in a neutral position and... both of your arms' glenohumeral joints are abducted. Your scapula on both sides are protracting and on the bottom arm you have a little bit of additional external rotation.\""
+    },
+    {
+      "id": "po-031",
+      "type": "flip",
+      "concept": "supported-side-plank",
+      "source_url": "https://app.notion.com/p/429da0eb6b0e8013a723f6c1b89c8c75",
+      "front": "Supported Side Plank: why teach it to beginners?",
+      "back": "It's the most accessible arm balance: a great technical, mental, and physical preparation for other arm balances to come.",
+      "x": "Your Supported Side Plank notes: \"It's a great technical, mental, and physical preparation for other arm balances to come.\""
+    },
+    {
+      "id": "po-032",
+      "type": "flip",
+      "concept": "supported-side-plank",
+      "source_url": "https://app.notion.com/p/429da0eb6b0e8013a723f6c1b89c8c75",
+      "front": "Supported Side Plank: what is the bottom arm doing?",
+      "back": "The entire shoulder girdle and rotator cuff work, especially infraspinatus and teres minor. The triceps play a major role of support. The serratus anterior pulls the shoulder blade away from the spine and helps the arm press down.",
+      "x": "Your Supported Side Plank notes: \"your entire shoulder girdle is working and your entire rotator cuff group is working... especially your infraspinatus and your teres minor. The triceps on the bottom arm are playing a major role of support. / The serratus anterior on the bottom arm is really working to pull the shoulder blade away from the spine and help the bottom arm press down.\""
+    },
+    {
+      "id": "po-033",
+      "type": "flip",
+      "concept": "supported-side-plank",
+      "source_url": "https://app.notion.com/p/429da0eb6b0e8013a723f6c1b89c8c75",
+      "front": "Supported Side Plank: what works in the torso and legs?",
+      "back": "The abdominals and erector spinae, isometrically, because the torso is lateral to gravity. The quadriceps on the back leg, isometrically.",
+      "x": "Your Supported Side Plank notes: \"All of the abdominals and erector spinae have a certain amount of isometric engagement just because the torso is in this lateral position relative to gravity. Amongst other things your back quadriceps, or quadriceps on the back leg, are working isometrically.\""
+    },
+    {
+      "id": "po-034",
+      "type": "flip",
+      "concept": "supported-side-plank",
+      "source_url": "https://app.notion.com/p/429da0eb6b0e8013a723f6c1b89c8c75",
+      "front": "Supported Side Plank: which side's quadratus lumborum should you teach as working (research check)?",
+      "back": "The floor side. The video labels the top side, but Imai 2017 found the floor side QL changed more, and Side Plank Basics and both Visvamitrasana videos also name the floor side.",
+      "x": "Your Supported Side Plank notes: \"This video labels the top side QL as the one working. Imai 2017 (JOSPT; side bridge on the right forearm and foot) found the floor side QL changed more than the top side QL. Side Plank Basics and both Visvamitrasana videos also name the floor side. Teach the floor side QL for this pose.\""
+    },
+    {
+      "id": "po-035",
+      "type": "flip",
+      "concept": "supported-side-plank",
+      "source_url": "https://app.notion.com/p/429da0eb6b0e8013a723f6c1b89c8c75",
+      "front": "Supported Side Plank: what are the primary joint actions?",
+      "back": "Both scapulae protracting; both arm bones abducting; bottom arm slightly externally rotating. Spine neutral or laterally flexing. Back thigh abducting. Front hip (coxal joint) flexing.",
+      "x": "Your Supported Side Plank notes: \"Both of your scapula... are protracting. / Both of your arm bones are abducting. / The bottom arm is also externally rotating slightly. / The spine can either be in a neutral position or laterally flexing. / The back thigh is abducting. / That front thigh, or that front hip joint, the coxal joint, is flexing.\""
+    },
+    {
+      "id": "po-036",
+      "type": "flip",
+      "concept": "visvamitrasana",
+      "source_url": "https://app.notion.com/p/429da0eb6b0e80298312f10b594b1b0b",
+      "front": "Visvamitrasana: phase one (knee toward the base arm): what is working?",
+      "back": "Infraspinatus and teres minor externally rotate and stabilize the arm. Triceps straighten the arm. The hip flexors of the leading (bottom) leg work strongly. Abdominals and erector spinae stabilize.",
+      "x": "Your Visvamitrasana notes: \"The infraspinatus and the teres minor are working to help externally rotate and stabilize that arm. The triceps are working to straighten the arm and keep it straight. The hip flexors on the leading leg, which is the bottom leg in this pose, are working strongly and all of the abdominals and erector spinae are kicking in to stabilize the pose.\""
+    },
+    {
+      "id": "po-037",
+      "type": "flip",
+      "concept": "visvamitrasana",
+      "source_url": "https://app.notion.com/p/429da0eb6b0e80298312f10b594b1b0b",
+      "front": "Visvamitrasana: phase two: what is lengthening?",
+      "back": "Top side: latissimus dorsi, teres major and quadratus lumborum. Bottom side: the hamstrings and adductors of the stretched leg.",
+      "x": "Your Visvamitrasana notes: \"On the top side of the body the latissimus dorsi and teres major are lengthening. / On the top side of the body the quadratus lumborum is lengthening. / On the bottom side of the body, the side with the stretched forward leg, the hamstrings and the adductors are lengthening.\""
+    },
+    {
+      "id": "po-038",
+      "type": "flip",
+      "concept": "visvamitrasana",
+      "source_url": "https://app.notion.com/p/429da0eb6b0e80298312f10b594b1b0b",
+      "front": "Visvamitrasana: phase two: what is working on the bottom side?",
+      "back": "The serratus anterior protracts the bottom scapula. The bottom-side quadratus lumborum works strongly, isometrically, to elevate the posture and keep the side bend.",
+      "x": "Your Visvamitrasana notes: \"On the bottom arm the serratus anterior is working strongly to help protract that bottom scapula. / On the bottom side of the torso, the bottom waist, the quadratus lumborum is working strongly isometrically to help elevate the posture and maintain that side bend.\""
+    },
+    {
+      "id": "po-039",
+      "type": "flip",
+      "concept": "visvamitrasana",
+      "source_url": "https://app.notion.com/p/429da0eb6b0e80298312f10b594b1b0b",
+      "front": "Visvamitrasana: what are the essential joint actions?",
+      "back": "Top arm: glenohumeral flexion, scapula laterally rotating. Spine laterally flexing. Back thigh abducting. Front thigh: flexion, abduction and external rotation. Bottom arm: glenohumeral external rotation, scapula protracting.",
+      "x": "Your Visvamitrasana notes: \"On the top arm that glenohumeral joint is both flexing and the scapula is laterally rotating. / the spine is laterally flexing. / The back thigh is abducting. / The front thigh is doing a combination of flexion, abduction, and external rotation. / On the bottom arm that glenohumeral joint is externally rotating and the scapula is protracting.\""
+    },
+    {
+      "id": "po-040",
+      "type": "classify",
+      "concept": "visvamitrasana",
+      "source_url": "https://app.notion.com/p/429da0eb6b0e80298312f10b594b1b0b",
+      "quote": "Visvamitrasana: quadratus lumborum on the top side (phase two)",
+      "categories": [
+        "Lengthening",
+        "Working isometrically"
+      ],
+      "answer": "Lengthening",
+      "x": "Your Visvamitrasana notes: \"On the top side of the body the quadratus lumborum is lengthening.\""
+    },
+    {
+      "id": "po-041",
+      "type": "classify",
+      "concept": "visvamitrasana",
+      "source_url": "https://app.notion.com/p/429da0eb6b0e80298312f10b594b1b0b",
+      "quote": "Visvamitrasana: quadratus lumborum on the bottom side (phase two)",
+      "categories": [
+        "Lengthening",
+        "Working isometrically"
+      ],
+      "answer": "Working isometrically",
+      "x": "Your Visvamitrasana notes: \"the quadratus lumborum is working strongly isometrically to help elevate the posture and maintain that side bend.\""
+    },
+    {
+      "id": "po-042",
+      "type": "flip",
+      "concept": "visvamitrasana-variation",
+      "source_url": "https://app.notion.com/p/429da0eb6b0e80cca692d930b484fff5",
+      "front": "Visvamitrasana variation: phase one (bottom knee to bottom arm): what works isometrically?",
+      "back": "Bottom arm triceps; infraspinatus and teres minor; abdominals and erector spinae for stability; bottom hip flexors pulling the knee to the elbow.",
+      "x": "Your Visvamitrasana variation notes: \"the triceps on the bottom arm are working isometrically. The infraspinatus and teres minor... are working isometrically. All of your abdominals and erector spinae are working just to create stability... On the bottom hip your hip flexors are working isometrically to pull the knee to the elbow.\""
+    },
+    {
+      "id": "po-043",
+      "type": "flip",
+      "concept": "visvamitrasana-variation",
+      "source_url": "https://app.notion.com/p/429da0eb6b0e80cca692d930b484fff5",
+      "front": "Visvamitrasana variation: phase two (leg out, side bend): what is working?",
+      "back": "Bottom serratus anterior protracts the shoulder blade, whatever the side bend depth. Bottom quadratus lumborum elevates the torso. Bottom hip gluteus medius and minimus, isometrically.",
+      "x": "Your Visvamitrasana variation notes: \"On the bottom side, regardless of the depth of your side bend, your serratus anterior is working to help protract your bottom shoulder blade. Your quadratus lumborum on the bottom side is working strongly to help elevate and support the height of the torso. ...the gluteus medius and minimus, are working isometrically.\""
+    },
+    {
+      "id": "po-044",
+      "type": "flip",
+      "concept": "visvamitrasana-variation",
+      "source_url": "https://app.notion.com/p/429da0eb6b0e80cca692d930b484fff5",
+      "front": "Visvamitrasana variation: when does the top-side quadratus lumborum lengthen?",
+      "back": "If you add enough of a side bend.",
+      "x": "Your Visvamitrasana variation notes: \"If you add enough of a side bend, the quadratus lumborum on the top side is going to lengthen.\""
+    },
+    {
+      "id": "po-045",
+      "type": "flip",
+      "concept": "visvamitrasana-variation",
+      "source_url": "https://app.notion.com/p/429da0eb6b0e80cca692d930b484fff5",
+      "front": "Visvamitrasana variation: what are the joint actions?",
+      "back": "Both scapulae protracting. Top glenohumeral joint abducting. Bottom arm externally rotating and abducting. Spine laterally flexing. Back thigh abducting. Front hip simply flexing.",
+      "x": "Your Visvamitrasana variation notes: \"On both shoulders your scapulae are protracting. / On the top arm... the glenohumeral joint is abducting. / On the bottom arm the arm is externally rotating and abducting. / The spine is laterally flexing. / Your back thigh is abducting. / That front hip is simply flexing.\""
+    },
+    {
+      "id": "po-046",
+      "type": "flip",
+      "concept": "anjaneyasana-side-bend",
+      "source_url": "https://app.notion.com/p/429da0eb6b0e8049a126c0615c330647",
+      "front": "Anjaneyasana side bend: what works isometrically?",
+      "back": "Gluteus maximus, erector spinae, and the glenohumeral flexors: supraspinatus, deltoids and biceps brachii.",
+      "x": "Your Anjaneyasana side bend notes: \"In this posture your gluteus maximus are engaging isometrically. Your erector spinae are also engaging isometrically and all of the muscles that flex the glenohumeral joint (your supraspinatus, your deltoids, and your biceps brachii) are working isometrically.\""
+    },
+    {
+      "id": "po-047",
+      "type": "flip",
+      "concept": "anjaneyasana-side-bend",
+      "source_url": "https://app.notion.com/p/429da0eb6b0e8049a126c0615c330647",
+      "front": "Anjaneyasana side bend: what is lengthening?",
+      "back": "All four quadriceps; the obliques and other abdominals; latissimus dorsi and teres major; the psoas and the quadratus lumborum.",
+      "x": "Your Anjaneyasana side bend notes: \"All of the quadriceps... are all lengthening. Your obliques and additional abdominal muscles are lengthening and so are your latissimus dorsi and teres major. ...the quadratus lumborum are also lengthening.\""
+    },
+    {
+      "id": "po-048",
+      "type": "flip",
+      "concept": "anjaneyasana-side-bend",
+      "source_url": "https://app.notion.com/p/429da0eb6b0e8049a126c0615c330647",
+      "front": "Anjaneyasana side bend: why does it lengthen the psoas so well?",
+      "back": "Because you're both extending the hip and laterally flexing the spine.",
+      "x": "Your Anjaneyasana side bend notes: \"This posture also lengthens the psoas incredibly well because you're both extending the hip and laterally flexing the spine.\""
+    },
+    {
+      "id": "po-049",
+      "type": "flip",
+      "concept": "anjaneyasana-side-bend",
+      "source_url": "https://app.notion.com/p/429da0eb6b0e8049a126c0615c330647",
+      "front": "Anjaneyasana side bend: what are the joint actions?",
+      "back": "Back hip in extension. Front hip in flexion. Spine lengthening, but mainly laterally flexing. Top arm: glenohumeral flexion with the shoulder blade laterally rotating.",
+      "x": "Your Anjaneyasana side bend notes: \"Your back hip is in extension. / Your front hip is in flexion. / Your spine is lengthening but the dominant thing it's doing is laterally flexing. / On your top arm your top glenohumeral joint is flexing while your shoulder blade is laterally rotating.\""
+    },
+    {
+      "id": "po-050",
+      "type": "classify",
+      "concept": "anjaneyasana-side-bend",
+      "source_url": "https://app.notion.com/p/429da0eb6b0e8049a126c0615c330647",
+      "quote": "Anjaneyasana side bend: gluteus maximus",
+      "categories": [
+        "Lengthening",
+        "Working isometrically"
+      ],
+      "answer": "Working isometrically",
+      "x": "Your Anjaneyasana side bend notes: \"In this posture your gluteus maximus are engaging isometrically.\""
+    },
+    {
+      "id": "po-051",
+      "type": "classify",
+      "concept": "anjaneyasana-side-bend",
+      "source_url": "https://app.notion.com/p/429da0eb6b0e8049a126c0615c330647",
+      "quote": "Anjaneyasana side bend: psoas",
+      "categories": [
+        "Lengthening",
+        "Working isometrically"
+      ],
+      "answer": "Lengthening",
+      "x": "Your Anjaneyasana side bend notes: \"This posture also lengthens the psoas incredibly well\""
+    },
+    {
+      "id": "po-052",
+      "type": "flip",
+      "concept": "lizard-lunge-side-bend",
+      "source_url": "https://app.notion.com/p/429da0eb6b0e8092bcfdcf5c1f21dcf5",
+      "front": "Lizard Lunge side bend: what does this hip opener mostly focus on?",
+      "back": "The muscles that are lengthening throughout the entire pose.",
+      "x": "Your Lizard Lunge side bend notes: \"we're mostly going to focus on the muscles that are lengthening throughout the entire duration of the pose.\""
+    },
+    {
+      "id": "po-053",
+      "type": "flip",
+      "concept": "lizard-lunge-side-bend",
+      "source_url": "https://app.notion.com/p/429da0eb6b0e8092bcfdcf5c1f21dcf5",
+      "front": "Lizard Lunge side bend: what lengthens on the back leg?",
+      "back": "The rectus femoris and the psoas.",
+      "x": "Your Lizard Lunge side bend notes: \"On the back leg the rectus femoris and the psoas are lengthening.\""
+    },
+    {
+      "id": "po-054",
+      "type": "flip",
+      "concept": "lizard-lunge-side-bend",
+      "source_url": "https://app.notion.com/p/429da0eb6b0e8092bcfdcf5c1f21dcf5",
+      "front": "Lizard Lunge side bend: once you walk away from the front leg and add the side bend, what else lengthens?",
+      "back": "Front leg adductors and hamstrings. On the long side: quadratus lumborum, erector spinae, latissimus dorsi and teres major.",
+      "x": "Your Lizard Lunge side bend notes: \"on your front leg your adductors and hamstrings are lengthening... we're starting to create greater length in the quadratus lumborum and the erector spinae on the long side. ...you're lengthening your latissimus dorsi and your teres major.\""
+    },
+    {
+      "id": "po-055",
+      "type": "flip",
+      "concept": "lizard-lunge-side-bend",
+      "source_url": "https://app.notion.com/p/429da0eb6b0e8092bcfdcf5c1f21dcf5",
+      "front": "Lizard Lunge side bend: what are the primary joint actions?",
+      "back": "Back hip extending. Front hip flexing and slightly abducting. Spine flexing and laterally flexing. Reaching arm: glenohumeral flexion with upward rotation of the scapula.",
+      "x": "Your Lizard Lunge side bend notes: \"Your back hip is extending. / Your front hip is flexing and slightly abducting. / Your spine is both flexing and laterally flexing. / On the arm that you're reaching, the glenohumeral joint is in flexion and you have upward rotation of your scapula.\""
+    },
+    {
+      "id": "po-056",
+      "type": "classify",
+      "concept": "lizard-lunge-side-bend",
+      "source_url": "https://app.notion.com/p/429da0eb6b0e8092bcfdcf5c1f21dcf5",
+      "quote": "Lizard Lunge side bend: rectus femoris of the back leg",
+      "categories": [
+        "Lengthening",
+        "Working isometrically"
+      ],
+      "answer": "Lengthening",
+      "x": "Your Lizard Lunge side bend notes: \"On the back leg the rectus femoris and the psoas are lengthening.\""
+    }
+  ]
+}
