@@ -47,7 +47,7 @@ export function MapCard({ item, mode, onGrade, onNext }: CardProps) {
       {step === 'compare' && score && (
         <>
           <Compare card={card} placement={placement} score={score} />
-          <SourceLink url={card.source_url ?? item.deck.source_url} />
+          <SourceLink url={card.source_url ?? item.deck.source_url} drive={card.drive_url} cite={card.cite} />
 
           <h3 style={{ marginTop: 18 }}>GRINDE check</h3>
           <p className="muted small" style={{ margin: '2px 0 8px' }}>Tick what your rebuild did.</p>

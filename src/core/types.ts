@@ -13,6 +13,10 @@ interface BaseCard {
   concept?: string;
   /** Link back to the Notion page the card came from. */
   source_url?: string;
+  /** The Google Doc in your Drive library that backs this card. */
+  drive_url?: string;
+  /** How you cite it out loud, for example "Jason Module 3, rotator cuff". */
+  cite?: string;
   /** Fields you still need to fill from your notes. Cards with gaps stay out of reviews. */
   gaps?: string[];
   /** Fields Claude filled in (never study content) that you should confirm. */

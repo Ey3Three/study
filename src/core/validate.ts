@@ -30,6 +30,7 @@ export function validateDeck(deck: any, fileName = 'deck'): DeckReport {
   const seen = new Set<string>();
   const prompts = new Map<string, string>();
   let noSource = 0;
+  let noDrive = 0;
   const deckSource = isText(deck.source_url) && deck.source_url !== 'GAP';
 
   deck.cards.forEach((card: any, i: number) => {
@@ -99,11 +100,14 @@ export function validateDeck(deck: any, fileName = 'deck'): DeckReport {
     if (card.concept && card.concept !== 'GAP' && !conceptIds.has(card.concept))
       warn(`${where} uses concept "${card.concept}", which isn't listed in the deck's "concepts"`);
     if (!isText(card.source_url) || card.source_url === 'GAP') noSource++;
+    if (!isText(card.drive_url) || card.drive_url === 'GAP') noDrive++;
     const gapFields = Object.entries(card).filter(([, v]) => v === 'GAP').map(([k]) => k);
     if (gapFields.length || (card.gaps ?? []).length)
       warn(`${where} has gaps (${[...new Set([...gapFields, ...(card.gaps ?? [])])].join(', ')}) and stays out of reviews`);
   });
 
+  if (noDrive)
+    warn(`${noDrive} ${noDrive === 1 ? 'card has' : 'cards have'} no Drive source yet ("drive_url"), so you can't cite where the answer comes from`);
   if (noSource && !deckSource)
     warn(`${noSource} ${noSource === 1 ? 'card has' : 'cards have'} no Notion link, and neither does the deck ("source_url"), so the answer side can't link back to your notes`);
   return { errors, warnings };

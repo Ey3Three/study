@@ -41,7 +41,7 @@ export function ClassifyCard({ item, mode, onGrade, onNext }: CardProps) {
             <span style={{ marginLeft: 'auto' }}><XpBadge xp={xp} mode={mode} /></span>
           </div>
           {card.x && <p>{card.x}</p>}
-          <SourceLink url={card.source_url ?? item.deck.source_url} />
+          <SourceLink url={card.source_url ?? item.deck.source_url} drive={card.drive_url} cite={card.cite} />
         </div>
       )}
       {answered && (

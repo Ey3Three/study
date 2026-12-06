@@ -51,7 +51,7 @@ export function RewriteCard({ item, mode, onGrade, onNext }: CardProps) {
           <span className="muted small">Your notes</span>
           <div className="answer">“{card.example}”</div>
           {card.x && <p>{card.x}</p>}
-          <SourceLink url={card.source_url ?? item.deck.source_url} />
+          <SourceLink url={card.source_url ?? item.deck.source_url} drive={card.drive_url} cite={card.cite} />
           <Hook deckId={item.deck.id} cardId={item.card.id} />
 
           {!graded ? (

@@ -131,6 +131,9 @@ h3 { font-size: 18px; }
 .feedback.wrong .verdict { color: var(--bad); }
 .feedback p { margin: 6px 0 0; }
 .source { display: inline-block; margin-top: 10px; font-size: 14px; }
+.sources { margin-top: 10px; }
+.sources .cite { font-size: 14px; }
+.sources .cite + .source { margin-top: 4px; }
 
 .grades { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 16px; }
 .grades .btn { padding: 0 6px; flex-direction: column; gap: 0; min-height: 56px; font-size: 15px; }

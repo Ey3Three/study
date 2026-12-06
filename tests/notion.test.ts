@@ -38,4 +38,19 @@ describe('Notion rows', () => {
     expect(card.concept).toBe('brand-new-idea');
     expect(warnings.join('\n')).toMatch(/Brand new idea/);
   });
+
+  it('carries the Drive source and how you cite it, both ways', () => {
+    const row = {
+      ...allRows().find((r) => r.cardId === 'sh-001')!,
+      driveSource: 'https://docs.google.com/document/d/abc',
+      citedAs: 'Jason Module 3, rotator cuff',
+    };
+    const dc = cfg.decks.find((d) => d.id === 'shoulder')!;
+    const card = rowsToDecks([row], cfg).decks.find((d) => d.id === 'shoulder').cards[0];
+    expect(card.drive_url).toBe('https://docs.google.com/document/d/abc');
+    expect(card.cite).toBe('Jason Module 3, rotator cuff');
+    const back = cardToRow(card, dc, 1);
+    expect(back.driveSource).toBe(row.driveSource);
+    expect(back.citedAs).toBe(row.citedAs);
+  });
 });

@@ -12,12 +12,26 @@ export interface CardProps {
   onNext: () => void;
 }
 
-export function SourceLink({ url }: { url?: string }) {
-  if (!url || url === 'GAP') return null;
+/** The answer side's sources: the Drive doc that backs the card (cited the way you'd say it), and your Notion notes. */
+export function SourceLink({ url, drive, cite }: { url?: string; drive?: string; cite?: string }) {
+  const notion = url && url !== 'GAP' ? url : undefined;
+  const doc = drive && drive !== 'GAP' ? drive : undefined;
+  const label = cite && cite !== 'GAP' ? cite : undefined;
+  if (!notion && !doc && !label) return null;
   return (
-    <a className="source" href={url} target="_blank" rel="noreferrer">
-      From your notes in Notion ↗
-    </a>
+    <div className="sources">
+      {(doc || label) && (
+        <div className="cite">
+          <span className="muted small">Source</span>{' '}
+          {doc ? <a href={doc} target="_blank" rel="noreferrer">{label ?? 'Drive doc'} ↗</a> : <span>{label}</span>}
+        </div>
+      )}
+      {notion && (
+        <a className="source" href={notion} target="_blank" rel="noreferrer">
+          From your notes in Notion ↗
+        </a>
+      )}
+    </div>
   );
 }
 
