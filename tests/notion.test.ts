@@ -53,4 +53,17 @@ describe('Notion rows', () => {
     expect(back.driveSource).toBe(row.driveSource);
     expect(back.citedAs).toBe(row.citedAs);
   });
+
+  it('carries your words both ways and links each card to its own row', () => {
+    const row = {
+      ...allRows().find((r) => r.cardId === 'sh-001')!,
+      pageId: '1234abcd-5678-90ab-cdef-1234567890ab',
+      inMyWords: 'Four joints: three true ones and the scapula sliding on the ribs.',
+    };
+    const dc = cfg.decks.find((d) => d.id === 'shoulder')!;
+    const card = rowsToDecks([row], cfg).decks.find((d) => d.id === 'shoulder').cards[0];
+    expect(card.mine).toBe(row.inMyWords);
+    expect(card.notion_url).toBe('https://app.notion.com/p/1234abcd567890abcdef1234567890ab');
+    expect(cardToRow(card, dc, 1).inMyWords).toBe(row.inMyWords);
+  });
 });

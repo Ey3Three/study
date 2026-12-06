@@ -1,10 +1,9 @@
 // Flip card: commit to an answer, reveal it, then grade yourself honestly.
 // Typing a few words or saying it out loud first turns "that looks familiar" into real recall.
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import { useApp } from '../state';
 import type { FlipCard as Flip, Grade } from '../core/types';
-import { Hook, SourceLink, XpBadge, type CardProps } from './shared';
-import { canListen, canSpeak, listen, speak } from '../ui/voice';
+import { Hook, SourceLink, Stamp, XpBadge, YourWords, type CardProps } from './shared';
 
 const GRADES: { grade: Grade; label: string; hint: string }[] = [
   { grade: 1, label: 'Again', hint: "didn't recall" },
@@ -22,29 +21,6 @@ export function FlipCard({ item, mode, onGrade, onNext }: CardProps) {
   const committed = !settings.commitBeforeReveal || attempt.trim().length > 0 || saidIt;
   const [graded, setGraded] = useState<Grade | null>(null);
   const [xp, setXp] = useState<number | null>(null);
-  const voice = canSpeak && settings.voice;
-  const [listening, setListening] = useState(false);
-  const [micNote, setMicNote] = useState('');
-  const stopRef = useRef<() => void>(() => {});
-
-  function toggleMic() {
-    if (listening) return stopRef.current();
-    setMicNote('');
-    setListening(true);
-    stopRef.current = listen(
-      (text) => setAttempt(text),
-      (error) => {
-        setListening(false);
-        if (error) setMicNote(error);
-      },
-    );
-  }
-  useEffect(() => () => stopRef.current(), []);
-
-  // Voice mode reads the answer back when you reveal it.
-  useEffect(() => {
-    if (shown && voice) speak(card.back);
-  }, [shown, voice, card.back]);
 
   async function grade(g: Grade) {
     if (graded) return;
@@ -69,12 +45,6 @@ export function FlipCard({ item, mode, onGrade, onNext }: CardProps) {
               autoFocus
             />
           </label>
-          {voice && canListen && (
-            <button className={`btn block ${listening ? 'listening' : ''}`} style={{ marginBottom: 8 }} onClick={toggleMic}>
-              {listening ? 'Listening… tap to stop' : 'Answer out loud'}
-            </button>
-          )}
-          {micNote && <p className="muted small" style={{ marginTop: 0 }}>{micNote}</p>}
           <label className="toggle small" style={{ minHeight: 40 }}>
             <span>I said it out loud instead</span>
             <input type="checkbox" checked={saidIt} onChange={(e) => setSaidIt(e.target.checked)} />
@@ -89,16 +59,30 @@ export function FlipCard({ item, mode, onGrade, onNext }: CardProps) {
       )}
 
       {shown && (
-        <>
+        <div className="flip-in">
           {attempt.trim() && (
             <div className="attempt">
               <span className="muted small">You said</span>
               <div>{attempt}</div>
             </div>
           )}
-          <div className="answer">{card.back}</div>
+          {card.mine ? (
+            <>
+              <div className="mine">
+                <span className="muted small">In your words</span>
+                <div>{card.mine}</div>
+              </div>
+              <div className="source-says">
+                <span className="muted small">The source says</span>
+                <div>{card.back}</div>
+              </div>
+            </>
+          ) : (
+            <div className="answer">{card.back}</div>
+          )}
           {card.x && <p>{card.x}</p>}
           <SourceLink url={card.source_url ?? item.deck.source_url} drive={card.drive_url} cite={card.cite} />
+          <YourWords notionUrl={card.notion_url} mine={card.mine} hideText />
           <Hook deckId={item.deck.id} cardId={item.card.id} />
 
           {!graded ? (
@@ -118,9 +102,10 @@ export function FlipCard({ item, mode, onGrade, onNext }: CardProps) {
               </div>
             </div>
           )}
-        </>
+        </div>
       )}
 
+      {graded && <Stamp right={graded > 1} />}
       {graded && (
         <button className="btn primary block" style={{ marginTop: 16 }} onClick={onNext} autoFocus>
           Continue
