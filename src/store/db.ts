@@ -9,13 +9,15 @@ export interface Settings {
   weeklyCap: number;
   /** On flip cards, type or say your answer before the answer is shown. */
   commitBeforeReveal: boolean;
+  /** Read cards out loud in reviews, and answer flip cards by talking. */
+  voice: boolean;
   /** GitHub token for Gist sync. Stays on this device; never exported. */
   gistToken?: string;
   gistId?: string;
   lastSync?: number;
 }
 
-export const DEFAULT_SETTINGS: Settings = { sound: false, newPerDay: 10, weeklyCap: 150, commitBeforeReveal: true };
+export const DEFAULT_SETTINGS: Settings = { sound: false, newPerDay: 10, weeklyCap: 150, commitBeforeReveal: true, voice: false };
 
 let dbPromise: Promise<IDBPDatabase> | null = null;
 
