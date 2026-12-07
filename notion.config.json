@@ -182,5 +182,10 @@
         }
       ]
     }
-  ]
+  ],
+  "speech": {
+    "cue_bank_page": "386da0eb6b0e81839b48f2ed523fbaca",
+    "pose_bank_database": "429da0eb6b0e816ea83cfcb31b334daa",
+    "track3_page": "267da0eb6b0e80f78dcbfb021600cdb3"
+  }
 }

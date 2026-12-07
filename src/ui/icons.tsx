@@ -19,3 +19,6 @@ export const IconCheck = () => (
 export const IconCross = () => (
   <svg className="check" viewBox="0 0 24 24" aria-hidden="true" {...base} strokeWidth={2.2}><circle cx="12" cy="12" r="10" /><path d="m9 9 6 6M15 9l-6 6" /></svg>
 );
+export const IconSpeech = () => (
+  <svg viewBox="0 0 24 24" aria-hidden="true" {...base}><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8" /></svg>
+);
