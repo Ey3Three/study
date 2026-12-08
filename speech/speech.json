@@ -1,0 +1,145 @@
+{
+  "updated": "2026-12-07",
+  "sprint": {
+    "title": "Rule of Three (began Dec 7, 2026)",
+    "focus": "Three cues for each pose, or three cues for each transition. Three beats, and let that be enough.",
+    "rehearsal": "Out loud, your Oct 3 Low Lunge chunk: \"Press your foot down, lift your hip point, engage the back of your hip.\" Then stop.",
+    "audit": "Did I get three beats and let that be enough?"
+  },
+  "cues": [
+    "Same thing we've done the entire class.",
+    "Feel the tone.",
+    "Stretch your arms back, palms face down next to the hips. Feel your back muscles engage.",
+    "The pelvis tilts first. The spine follows.",
+    "Stretch into your side bend and maintain your active tone there.",
+    "The long side lengthens and works.",
+    "The floor side lifts.",
+    "Breath is your bridge to your body.",
+    "If you lost your bridge, build it back and connect to yourself.",
+    "Some of us have a habit of holding stress.",
+    "Be where you are with a little more presence.",
+    "Something you can learn from this practice.",
+    "Can you occupy the pause.",
+    "Feel your body alongside your breath.",
+    "Sending a signal to your nervous system.",
+    "Some of us have a mind.",
+    "Open awareness.",
+    "Try your best.",
+    "Grounding",
+    "Feel the grounding.",
+    "Stay long enough to move deeper.",
+    "Exhale, sending the signal to relax.",
+    "For some of us with a really active nervous system.",
+    "Are you giving your body the fullest breath right now?",
+    "What can you allow to soften here?",
+    "Where is there more effort than necessary?",
+    "What do you do when there isn't a lot to do? How does your mind navigate a pause?",
+    "Root the ball of your back foot down and drag it back toward your front heel.",
+    "Refuse to let your front hip drop or hike — keep the pelvis level.",
+    "motivate from what I see, not from performing.",
+    "Do your practice. Not the one next to you.",
+    "Imperfectly yours beats perfectly someone else’s.",
+    "Better to be bad at your own life than good at someone else’s.",
+    "It doesn’t have to look good. It just has to be actually yours.",
+    "Press the front foot down and drag it back.",
+    "Find the amount of effort you can hold without your breath changing.",
+    "Inhale, high lunge. Exhale, forward fold.",
+    "Inhale, Warrior 2",
+    "Feel the front of your hip. Now the back.",
+    "What feels different in your body when you press down?",
+    "Notice the pattern.",
+    "Explore your range.",
+    "Feel that control over your breath come back in.",
+    "Holding your leg in space is what builds hip flexor strength.",
+    "Your quad is working to bend the knee.",
+    "We are lengthening and engaging at the same time.",
+    "Gravity is always trying to crush us. This is you resisting where it wants to take you.",
+    "Create that pulling action.",
+    "Make that hip a little more active in this position.",
+    "So that your arms are active.",
+    "Try to press down so that you feel the outer hip switch on.",
+    "Breath is your home base. Your anchor.",
+    "The pause is practice.",
+    "Lean into the practice of a slower exhale.",
+    "Let your body help you get out of your head.",
+    "The patterns you have in this room may be patterns you have in other spaces.",
+    "I want you to",
+    "I want you to concentrate on...",
+    "Concentrate on the outer hip.",
+    "press the front foot down",
+    "press your front foot down.",
+    "feel the tilt of the hips",
+    "feel the tilt of your hips.",
+    "Take the depth you can hold — not the one you can reach",
+    "We create stress and try to relax in it, so we know we can manage it",
+    "Feel your hips work with your spine to support your spine.",
+    "Inhale, half lift, lengthen. Exhale, forward fold, release.",
+    "Press your foot down, lift your hip point, engage the back of your hip."
+  ],
+  "poses": [
+    {
+      "name": "Lizard Lunge with a side bend",
+      "sanskrit": "Utthan Pristhasana (variation)",
+      "family": "Side Bend family"
+    },
+    {
+      "name": "Anjaneyasana with a side bend",
+      "sanskrit": "Anjaneyasana (variation)",
+      "family": "Side Bend family"
+    },
+    {
+      "name": "Revolved Head-to-Knee Pose",
+      "sanskrit": "Parivrtta Janu Sirsasana",
+      "family": "Side Bend family"
+    },
+    {
+      "name": "Gate Pose",
+      "sanskrit": "Parighasana",
+      "family": "Side Bend family"
+    },
+    {
+      "name": "Warrior II",
+      "sanskrit": "Virabhadrasana II",
+      "family": "Warrior family"
+    },
+    {
+      "name": "Visvamitrasana",
+      "sanskrit": "Visvamitrasana",
+      "family": "Side Plank family"
+    },
+    {
+      "name": "Visvamitrasana variation (bottom leg extended)",
+      "sanskrit": "Visvamitrasana (variation)",
+      "family": "Side Bend family"
+    },
+    {
+      "name": "Triangle",
+      "sanskrit": "Utthita Trikonasana",
+      "family": "Triangle and Side Angle family"
+    },
+    {
+      "name": "Half Moon",
+      "sanskrit": "Ardha Chandrasana"
+    },
+    {
+      "name": "Supported Side Plank",
+      "sanskrit": "Vasisthasana (modified)",
+      "family": "Side Plank family"
+    },
+    {
+      "name": "Extended Side Angle",
+      "sanskrit": "Utthita Parsvakonasana",
+      "family": "Triangle and Side Angle family"
+    },
+    {
+      "name": "Side Plank Basics (top foot down)",
+      "sanskrit": "Vasisthasana (variation)",
+      "family": "Side Plank family"
+    }
+  ],
+  "sources": {
+    "cueBank": "https://app.notion.com/p/386da0eb6b0e81839b48f2ed523fbaca",
+    "poseBank": "https://app.notion.com/p/429da0eb6b0e816ea83cfcb31b334daa",
+    "track3": "https://app.notion.com/p/267da0eb6b0e80f78dcbfb021600cdb3"
+  }
+}

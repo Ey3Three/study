@@ -6,10 +6,15 @@ import { cardToRow, rowsToDecks, type NotionConfig, type Row } from '../src/core
 
 const cfg = config as NotionConfig;
 const decks = [mi, shoulder] as any[];
+// A pulled card keeps the link to its own row; rebuild the row's page id from it so the round trip stays exact.
+const pageIdOf = (c: any): string | undefined => {
+  const hex = c.notion_url?.split('/p/')[1];
+  return hex ? `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}` : undefined;
+};
 const allRows = (): Row[] =>
   decks.flatMap((d) => {
     const dc = cfg.decks.find((x) => x.id === d.id)!;
-    return d.cards.map((c: any, i: number) => ({ ...cardToRow(c, dc, i + 1), pageId: `page-${d.id}-${i}` }));
+    return d.cards.map((c: any, i: number) => ({ ...cardToRow(c, dc, i + 1), pageId: pageIdOf(c) ?? `page-${d.id}-${i}` }));
   });
 
 describe('Notion rows', () => {

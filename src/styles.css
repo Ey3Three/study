@@ -392,3 +392,14 @@ h3 { font-size: 11px; line-height: 1.6; }
 .source-says { margin: 0 0 8px; color: var(--muted); white-space: pre-wrap; }
 .source-says .muted { display: block; }
 .source + .source { margin-left: 14px; }
+
+/* Speech tab */
+.beat { width: 40px; height: 40px; display: inline-grid; place-items: center; border: 3px solid var(--frame); font-family: var(--pixel); font-size: 12px; color: var(--muted); background: var(--sunk); }
+.beat.on { background: var(--maroon); color: var(--maroon-ink); border-color: var(--maroon); }
+.counters { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 8px; }
+.counter { display: flex; gap: 6px; }
+.counter .btn { padding: 0 12px; }
+.counter-hit { flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 8px 10px; min-height: 56px; border: 2px solid var(--frame); background: var(--card); color: var(--ink); cursor: pointer; text-align: left; }
+.counter-hit b { font-family: var(--pixel); font-size: 14px; color: var(--maroon); }
+.counter-hit span { font-size: 13px; color: var(--muted); }
+.counter-hit:active { background: var(--maroon-soft); }

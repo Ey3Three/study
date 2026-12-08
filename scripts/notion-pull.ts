@@ -145,3 +145,81 @@ for (const deck of decks) {
   if (!dryRun) writeFileSync(file, JSON.stringify(deck, null, 2) + '\n');
 }
 console.log(changed ? `${changed} deck(s) ${dryRun ? 'would change' : 'changed'}.` : 'All decks already match Notion.');
+
+// ---- Speech tab: cues from the Cue Bank, poses from the Pose Bank, the sprint from Track 3. ----
+// Runs after the decks. If Notion refuses one of these pages (the integration isn't connected to it),
+// the last saved speech/speech.json stays as it is and the decks still go through.
+await pullSpeech().catch((e) => console.warn(`  ! Speech tab not refreshed: ${(e as Error).message.split('\n')[0]}`));
+
+async function children(blockId: string): Promise<any[]> {
+  const all: any[] = [];
+  let cursor: string | undefined;
+  do {
+    const q = cursor ? `?start_cursor=${cursor}&page_size=100` : '?page_size=100';
+    const res = await api(`blocks/${blockId}/children${q}`);
+    all.push(...res.results);
+    cursor = res.has_more ? res.next_cursor : undefined;
+  } while (cursor);
+  return all;
+}
+
+// Every block under a page, depth first, skipping child pages and databases.
+async function walk(blockId: string, out: any[] = []): Promise<any[]> {
+  for (const b of await children(blockId)) {
+    out.push(b);
+    if (b.has_children && b.type !== 'child_page' && b.type !== 'child_database') await walk(b.id, out);
+  }
+  return out;
+}
+
+const richOf = (b: any): any[] => b?.[b.type]?.rich_text ?? [];
+const plain = (b: any): string => richOf(b).map((t: any) => t.plain_text).join('').trim();
+
+async function pullSpeech() {
+  const { cleanCues, quotedItalics } = await import('../src/core/speech.ts');
+  const ids = (config as any).speech;
+  const file = join(root, 'speech', 'speech.json');
+  const before = JSON.parse(readFileSync(file, 'utf8'));
+
+  const cueBlocks = await walk(ids.cue_bank_page);
+  const cues = cleanCues(cueBlocks.flatMap((b) => quotedItalics(richOf(b))));
+
+  const poses: any[] = [];
+  let cursor: string | undefined;
+  do {
+    const res = await api(`databases/${ids.pose_bank_database}/query`, { page_size: 100, start_cursor: cursor });
+    for (const p of res.results) {
+      const name = text(p.properties['Pose']);
+      if (!name) continue;
+      const pose: any = { name };
+      const sanskrit = text(p.properties['Sanskrit']);
+      const family = text(p.properties['Family']);
+      if (sanskrit) pose.sanskrit = sanskrit;
+      if (family) pose.family = family;
+      poses.push(pose);
+    }
+    cursor = res.has_more ? res.next_cursor : undefined;
+  } while (cursor);
+
+  // The sprint lives in the Track 3 Control Panel callout: a "Sprint · …" line, then The focus / Rehearsal / Audit question.
+  let sprint = before.sprint;
+  const t3 = await walk(ids.track3_page);
+  const start = t3.findIndex((b) => /^Sprint\s*·/.test(plain(b)));
+  if (start >= 0) {
+    const lines = t3.slice(start + 1, start + 12).map(plain);
+    const pick = (label: RegExp) => (lines.find((l) => label.test(l)) ?? '').replace(label, '').trim();
+    sprint = {
+      title: plain(t3[start]).replace(/^Sprint\s*·\s*/, ''),
+      focus: pick(/^The focus:\s*/) || before.sprint.focus,
+      rehearsal: pick(/^Rehearsal[^:]*:\s*/) || before.sprint.rehearsal,
+      audit: pick(/^Audit question:\s*/i) || before.sprint.audit,
+    };
+  }
+
+  const next = { ...before, sprint, cues: cues.length ? cues : before.cues, poses: poses.length ? poses : before.poses };
+  const same = JSON.stringify({ ...next, updated: '' }) === JSON.stringify({ ...before, updated: '' });
+  if (same) { console.log(`= speech.json: ${next.cues.length} cues, ${next.poses.length} poses, unchanged`); return; }
+  next.updated = new Date().toISOString().slice(0, 10);
+  console.log(`${dryRun ? '~' : '✓'} speech.json: ${next.cues.length} cues, ${next.poses.length} poses, ${dryRun ? 'would change' : 'updated'}`);
+  if (!dryRun) writeFileSync(file, JSON.stringify(next, null, 2) + '\n');
+}

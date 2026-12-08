@@ -4,16 +4,18 @@ import { Decks } from './screens/Decks';
 import { Progress } from './screens/Progress';
 import { Session } from './screens/Session';
 import { Settings } from './screens/Settings';
+import { Speech } from './screens/Speech';
 import { Today } from './screens/Today';
 import { Weekly } from './screens/Weekly';
 import { useApp } from './state';
-import { IconDecks, IconProgress, IconSettings, IconToday } from './ui/icons';
+import { IconDecks, IconProgress, IconSettings, IconSpeech, IconToday } from './ui/icons';
 
-type Tab = 'today' | 'decks' | 'progress' | 'settings';
+type Tab = 'today' | 'decks' | 'speech' | 'progress' | 'settings';
 
 const TABS: { id: Tab; label: string; Icon: () => React.ReactElement }[] = [
   { id: 'today', label: 'Today', Icon: IconToday },
   { id: 'decks', label: 'Decks', Icon: IconDecks },
+  { id: 'speech', label: 'Speech', Icon: IconSpeech },
   { id: 'progress', label: 'Progress', Icon: IconProgress },
   { id: 'settings', label: 'Settings', Icon: IconSettings },
 ];
@@ -26,7 +28,11 @@ interface ActiveSession {
 
 export function App() {
   const { ready, tick } = useApp();
-  const [tab, setTab] = useState<Tab>('today');
+  // ?tab=speech opens straight on a tab (Track 3 embeds the Speech tab this way).
+  const [tab, setTab] = useState<Tab>(() => {
+    const t = new URLSearchParams(location.search).get('tab') as Tab | null;
+    return t && TABS.some((x) => x.id === t) ? t : 'today';
+  });
   const [session, setSession] = useState<ActiveSession | null>(null);
   const [weeklyOpen, setWeeklyOpen] = useState(false);
 
@@ -53,6 +59,7 @@ export function App() {
         <Weekly onBack={() => setWeeklyOpen(false)} onStart={(items, title, mode) => setSession({ items, title, mode })} />
       )}
       {tab === 'decks' && <Decks onStart={(items, title, mode) => setSession({ items, title, mode })} />}
+      {tab === 'speech' && <Speech />}
       {tab === 'progress' && <Progress />}
       {tab === 'settings' && <Settings />}
       <div className="tabs">
