@@ -12,7 +12,8 @@ import { UserCardForm } from './UserCardForm';
 type StartFn = (items: QueueItem[], title: string, mode: 'practice') => void;
 
 export function Weekly({ onBack, onStart }: { onBack: () => void; onStart: StartFn }) {
-  const { weekly } = useApp();
+  const { weekly, plan } = useApp();
+  const w = plan.week;
   const { deeper, upgrade, consolidate, preview } = weekly;
   const empty = !deeper.length && !upgrade.length && !consolidate.length && !preview.length;
 
@@ -23,6 +24,23 @@ export function Weekly({ onBack, onStart }: { onBack: () => void; onStart: Start
       <p className="muted small" style={{ margin: '4px 0 0' }}>
         Pairs with your Sunday i3 Weekly Review. Work through each list; anything you handle drops off until something changes.
       </p>
+
+      <div className="panel accent" style={{ marginTop: 16 }}>
+        <h3>This week's scorecard</h3>
+        <div className="stats" style={{ margin: '8px 0 0' }}>
+          <div className="stat"><b className="num">{w.daysMet}/{w.daysSoFar}</b><span>days minimum met</span></div>
+          <div className="stat"><b className="num">{w.dumps}</b><span>brain dumps ({w.integrated} connected)</span></div>
+          <div className="stat"><b className="num">{w.handled}</b><span>review cards handled</span></div>
+        </div>
+        {w.focus.length > 0 ? (
+          <ul className="small" style={{ margin: '10px 0 0', paddingLeft: 18 }}>
+            {w.focus.map((f) => (
+              <li key={`${f.deck.id}/${f.label}`}><b>{f.label}</b>: {f.stage}{f.why ? `. Why: ${f.why}` : ''}</li>
+            ))}
+          </ul>
+        ) : <p className="small" style={{ margin: '10px 0 0' }}>No focus concept set.</p>}
+        <p style={{ margin: '10px 0 0' }}><b>Keep or change your focus?</b> <span className="muted small">Change it on the concept's page in Decks.</span></p>
+      </div>
 
       {empty && <div className="panel" style={{ marginTop: 16 }}><p style={{ margin: 0 }}>Nothing to review this week.</p></div>}
 

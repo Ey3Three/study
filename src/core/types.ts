@@ -172,11 +172,14 @@ export interface MarkEvent {
   id: string;
   ts: number;
   kind: 'mark';
-  mark: 'studied' | 'retired' | 'suspended' | 'weekly';
+  mark: 'studied' | 'retired' | 'suspended' | 'weekly' | 'focus' | 'step';
   /** true sets the mark, false clears it. */
   on: boolean;
   deckId: string;
-  /** A concept id for studied and retired, a card id for suspended and weekly (handled in the weekly review). */
+  /**
+   * A concept id for studied, retired and focus; a card id for suspended and weekly (handled in the weekly review);
+   * for step, `YYYY-MM-DD:step`, a daily plan step you finished (deckId 'plan').
+   */
   target: string;
 }
 
@@ -188,11 +191,17 @@ export interface NoteEvent {
   id: string;
   ts: number;
   kind: 'note';
-  note: 'dump' | 'hook';
+  /**
+   * dump: a brain dump on a concept. hook: a memory aid on a card. why: why a focus concept matters now.
+   * close: the day's close (cue, question, one change), target is the day key. commit: your daily commitment.
+   */
+  note: 'dump' | 'hook' | 'why' | 'close' | 'commit';
   deckId: string;
-  /** A concept id for a dump, a card id for a hook. */
+  /** A concept id for a dump or a why, a card id for a hook, a day key for a close, 'commitment' for a commit. */
   target: string;
   text: string;
+  /** For a dump: did you explain how ideas connect (integrated), or list facts (isolated)? */
+  depth?: 'integrated' | 'isolated';
   /** For a dump: the cards you ticked as covered when you checked it. */
   covered?: string[];
   /** For a dump: how many cards there were to cover. */

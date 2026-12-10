@@ -21,7 +21,11 @@ export interface Stats {
   streak: StreakInfo;
 }
 
-export function computeStats(scored: ScoredEvent[], now: number): Stats {
+/**
+ * `counted` overrides which days count toward the streak (the daily plan's minimum).
+ * Without it, any day you answered a card counts.
+ */
+export function computeStats(scored: ScoredEvent[], now: number, counted?: Iterable<string>): Stats {
   const xpByDeck = new Map<string, number>();
   const xpByDay = new Map<string, number>();
   const xpByWeek = new Map<string, number>();
@@ -62,7 +66,7 @@ export function computeStats(scored: ScoredEvent[], now: number): Stats {
     totalReviews: scored.length,
     scheduledReviews,
     reviewsByDay,
-    streak: computeStreak(activeDays, now),
+    streak: computeStreak(counted ?? activeDays, now),
   };
 }
 

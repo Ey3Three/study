@@ -9,6 +9,7 @@ export interface Dump {
   covered: string[];
   /** Cards there were to cover when you checked it. */
   of: number;
+  depth?: 'integrated' | 'isolated';
 }
 
 export interface UserCard extends FlipCard {
@@ -23,12 +24,19 @@ export interface Notes {
   dumps: Map<string, Dump[]>;
   /** Your own cards, oldest first. */
   userCards: UserCard[];
+  /** `deckId/conceptId` → why this focus matters now. */
+  whys: Map<string, string>;
+  /** Day key → that day's close. */
+  closes: Map<string, string>;
+  /** Your daily commitment, in your words. */
+  commitment: string;
 }
 
-export const NO_NOTES: Notes = { hooks: new Map(), dumps: new Map(), userCards: [] };
+const empty = (): Notes => ({ hooks: new Map(), dumps: new Map(), userCards: [], whys: new Map(), closes: new Map(), commitment: '' });
+export const NO_NOTES: Notes = empty();
 
 export function computeNotes(events: LogEvent[]): Notes {
-  const notes: Notes = { hooks: new Map(), dumps: new Map(), userCards: [] };
+  const notes = empty();
   const cards = new Map<string, UserCard & { created: number }>();
   for (const e of sortEvents(events)) {
     if (isNote(e)) addNote(notes, e);
@@ -52,12 +60,14 @@ export function computeNotes(events: LogEvent[]): Notes {
 
 function addNote(notes: Notes, e: NoteEvent) {
   const key = `${e.deckId}/${e.target}`;
-  if (e.note === 'hook') {
-    if (e.text.trim()) notes.hooks.set(key, e.text);
-    else notes.hooks.delete(key);
-  } else {
+  const latest = (map: Map<string, string>, k: string) => (e.text.trim() ? map.set(k, e.text) : map.delete(k));
+  if (e.note === 'hook') latest(notes.hooks, key);
+  else if (e.note === 'why') latest(notes.whys, key);
+  else if (e.note === 'close') latest(notes.closes, e.target);
+  else if (e.note === 'commit') notes.commitment = e.text.trim();
+  else {
     const list = notes.dumps.get(key) ?? [];
-    list.push({ id: e.id, ts: e.ts, text: e.text, covered: e.covered ?? [], of: e.of ?? 0 });
+    list.push({ id: e.id, ts: e.ts, text: e.text, covered: e.covered ?? [], of: e.of ?? 0, ...(e.depth ? { depth: e.depth } : {}) });
     notes.dumps.set(key, list);
   }
 }

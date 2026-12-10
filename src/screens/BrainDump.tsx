@@ -30,23 +30,39 @@ export function CopyButton({ text, label }: { text: string; label: string }) {
 
 type Step = 'write' | 'check' | 'done';
 
-export function BrainDump({ deck, info, onStart }: { deck: Deck; info: ConceptInfo; onStart: (items: QueueItem[], title: string, mode: 'practice') => void }) {
+export function BrainDump({ deck, info, onStart, onSaved, onDone }: {
+  deck: Deck;
+  info: ConceptInfo;
+  onStart: (items: QueueItem[], title: string, mode: 'practice') => void;
+  /** Called once the dump is saved. */
+  onSaved?: () => void;
+  /** Called when you close the result. */
+  onDone?: () => void;
+}) {
   const { addNote } = useApp();
   const [step, setStep] = useState<Step | null>(null);
   const [text, setText] = useState('');
   const [covered, setCovered] = useState<Set<string>>(new Set());
+  const [depth, setDepth] = useState<'integrated' | 'isolated' | null>(null);
   const cards = info.playable;
   const missed = cards.filter((c) => !covered.has(c.id));
 
   async function save() {
-    await addNote({ note: 'dump', deckId: deck.id, target: info.id, text: text.trim(), covered: [...covered], of: cards.length });
+    await addNote({
+      note: 'dump', deckId: deck.id, target: info.id, text: text.trim(), covered: [...covered], of: cards.length,
+      ...(depth ? { depth } : {}),
+    });
     setStep('done');
+    onSaved?.();
   }
 
   function reset() {
+    const wasDone = step === 'done';
     setStep(null);
     setText('');
     setCovered(new Set());
+    setDepth(null);
+    if (wasDone) onDone?.();
   }
 
   if (step === null) {
@@ -110,6 +126,17 @@ export function BrainDump({ deck, info, onStart }: { deck: Deck; info: ConceptIn
           <summary>Reread my dump</summary>
           <p style={{ whiteSpace: 'pre-wrap' }}>{text}</p>
         </details>
+        <fieldset className="depth">
+          <legend className="small">How did you explain it? <span className="muted">(watch for this every time)</span></legend>
+          <label className="check-row small">
+            <input type="radio" name="depth" checked={depth === 'integrated'} onChange={() => setDepth('integrated')} />
+            <span>Connected: I said what causes what, and why it matters in a pose or a cue.</span>
+          </label>
+          <label className="check-row small">
+            <input type="radio" name="depth" checked={depth === 'isolated'} onChange={() => setDepth('isolated')} />
+            <span>A list: I named facts one by one.</span>
+          </label>
+        </fieldset>
         <button className="btn primary block" onClick={save}>Save: {covered.size} of {cards.length} covered</button>
       </div>
     );

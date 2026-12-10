@@ -7,6 +7,8 @@ import { weeklyReview, type WeeklyReview } from './core/weekly';
 import { computeMarks, type Marks } from './core/marks';
 import { conceptInfo, type ConceptInfo } from './core/mastery';
 import { buildQueue, forecast, type Queue, type QueueItem } from './core/queue';
+import { dayKey } from './core/dates';
+import { countedDays, dayRecord, dueReviewsToday, missedToday, PLAN, recallCandidates, reviewsDone, stepKey, weekScore, type DayRecord, type RecallPick, type WeekScore } from './core/plan';
 import { replay, type ReplayResult } from './core/replay';
 import { computeStats, type Stats } from './core/stats';
 import { cardTypeOf, type Deck, type Grade, type LogEvent, type MarkEvent, type NoteEvent, type UserCardEvent } from './core/types';
@@ -31,6 +33,18 @@ interface AppState {
   badges: Badge[];
   /** Reviews already scheduled for each of the next 7 days, today first. */
   next7: number[];
+  /** Today's daily plan. */
+  plan: {
+    today: DayRecord;
+    recall: RecallPick[];
+    missed: ReturnType<typeof missedToday>;
+    /** Due reviews still waiting, and scheduled reviews done today. */
+    dueLeft: number;
+    dueDone: number;
+    week: WeekScore;
+  };
+  /** The record for any day, for the calendar. */
+  dayOf: (day: string) => DayRecord;
   /** Saves an answer and returns the XP it earned. */
   record: (item: QueueItem, grade: Grade, mode: 'due' | 'practice', text?: string) => Promise<number>;
   /** Saves a brain dump or a hook. */
@@ -72,9 +86,13 @@ export function AppProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const replayed = useMemo(() => replay(events), [events]);
-  const stats = useMemo(() => computeStats(replayed.scored, now), [replayed, now]);
   const marks = useMemo(() => computeMarks(events), [events]);
   const notes = useMemo(() => computeNotes(events), [events]);
+  const cardsByDay = useMemo(() => computeStats(replayed.scored, now).reviewsByDay, [replayed, now]);
+  const stats = useMemo(
+    () => computeStats(replayed.scored, now, countedDays(notes, marks, cardsByDay, now)),
+    [replayed, now, notes, marks, cardsByDay],
+  );
   const decks = useMemo(
     () => (notes.userCards.length ? [...DECKS, mineDeck(notes.userCards)] : DECKS),
     [notes],
@@ -93,6 +111,19 @@ export function AppProvider({ children }: { children: ReactNode }) {
     () => weeklyReview(decks, replayed.scored, marks, concepts, now),
     [decks, replayed, marks, concepts, now],
   );
+
+  const plan = useMemo(() => {
+    const dueLeft = queue.due.length;
+    return {
+      today: dayRecord(dayKey(now), notes, marks, cardsByDay),
+      recall: recallCandidates(concepts, marks, notes, now),
+      missed: missedToday(concepts, notes, now),
+      dueLeft,
+      dueDone: dueReviewsToday(replayed.scored, now),
+      week: weekScore(concepts, notes, marks, cardsByDay, now),
+    };
+  }, [queue, notes, marks, cardsByDay, concepts, replayed, now]);
+  const dayOf = useCallback((day: string) => dayRecord(day, notes, marks, cardsByDay), [notes, marks, cardsByDay]);
 
   const record = useCallback(async (item: QueueItem, grade: Grade, mode: 'due' | 'practice', text?: string) => {
     const event = makeEvent({ deckId: item.deck.id, cardId: item.card.id, cardType: cardTypeOf(item.card), grade, mode, text });
@@ -114,6 +145,16 @@ export function AppProvider({ children }: { children: ReactNode }) {
     (fields: Omit<UserCardEvent, 'id' | 'ts' | 'kind'>) => append(makeUserCard(fields)),
     [append],
   );
+
+  // When today's reviews are done, log it, so the day's record survives tomorrow (and syncs).
+  const today = dayKey(now);
+  const logging = useRef('');
+  useEffect(() => {
+    if (!ready || plan.today.reviews || logging.current === today) return;
+    if (!reviewsDone(plan.dueLeft, plan.dueDone)) return;
+    logging.current = today;
+    mark({ mark: 'step', on: true, deckId: PLAN, target: stepKey(today, 'reviews') });
+  }, [ready, plan, today, mark]);
 
   const importEvents = useCallback(async (incoming: LogEvent[]) => {
     await db.addEvents(incoming);
@@ -139,7 +180,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   }, [settings, updateSettings]);
 
   const value: AppState = {
-    ready, events, settings, replayed, stats, queue, decks, marks, notes, weekly, concepts, badges, next7,
+    ready, events, settings, replayed, stats, queue, decks, marks, notes, weekly, concepts, badges, next7, plan, dayOf,
     record, mark, addNote, saveUserCard, importEvents, updateSettings, sync,
     tick: () => setNow(Date.now()),
   };

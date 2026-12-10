@@ -37,7 +37,8 @@ export function mergeEvents<T extends LogEvent>(...logs: T[][]): T[] {
 }
 
 const GRADES = new Set([1, 2, 3, 4]);
-const MARKS = new Set(['studied', 'retired', 'suspended', 'weekly']);
+const MARKS = new Set(['studied', 'retired', 'suspended', 'weekly', 'focus', 'step']);
+const NOTES = new Set(['dump', 'hook', 'why', 'close', 'commit']);
 const strings = (v: unknown) => v === undefined || (Array.isArray(v) && v.every((x) => typeof x === 'string'));
 
 const isObj = (e: any) => e != null && typeof e === 'object' && typeof e.id === 'string' && typeof e.ts === 'number';
@@ -52,7 +53,7 @@ export function sanitizeEvents(input: unknown): LogEvent[] {
     if (typeof e.deckId !== 'string') return false;
     if (e.kind === 'mark') return MARKS.has(e.mark) && typeof e.on === 'boolean' && typeof e.target === 'string';
     if (e.kind === 'note')
-      return (e.note === 'dump' || e.note === 'hook') && typeof e.target === 'string' && typeof e.text === 'string' && strings(e.covered);
+      return NOTES.has(e.note) && (e.depth === undefined || e.depth === 'integrated' || e.depth === 'isolated') && typeof e.target === 'string' && typeof e.text === 'string' && strings(e.covered);
     if (e.kind !== undefined) return false;
     return (
       (e.text === undefined || typeof e.text === 'string') &&

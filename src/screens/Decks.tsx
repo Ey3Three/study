@@ -1,4 +1,5 @@
 // Decks: level and mastery per deck, concepts to study, practice any time, and cards waiting on your notes.
+import { MAX_FOCUS } from '../core/plan';
 import { useState } from 'react';
 import { isNew } from '../core/fsrs';
 import { isLeech, STAGES, type ConceptInfo, type Stage } from '../core/mastery';
@@ -203,6 +204,8 @@ function ConceptDetail({ deck, info, onBack, onStart }: { deck: Deck; info: Conc
         <span className="muted small">{stage.hint}</span>
       </p>
 
+      <FocusPanel deck={deck} info={info} />
+
       {info.stage === 'new' && (
         <div className="panel" style={{ marginTop: 16 }}>
           <h3>Study it first</h3>
@@ -272,6 +275,60 @@ function ConceptDetail({ deck, info, onBack, onStart }: { deck: Deck; info: Conc
       ) : (
         <CardList deck={deck} cards={info.cards} />
       )}
+    </div>
+  );
+}
+
+/** Make a concept one of your 1–2 focus concepts, with why it matters now. New cards come only from your focus. */
+function FocusPanel({ deck, info }: { deck: Deck; info: ConceptInfo }) {
+  const { marks, notes, mark, addNote } = useApp();
+  const key = `${deck.id}/${info.id}`;
+  const on = marks.focus.has(key);
+  const savedWhy = notes.whys.get(key) ?? '';
+  const [editing, setEditing] = useState(false);
+  const [why, setWhy] = useState(savedWhy);
+  const full = !on && marks.focus.size >= MAX_FOCUS;
+
+  async function save() {
+    if (why.trim() !== savedWhy) await addNote({ note: 'why', deckId: deck.id, target: info.id, text: why.trim() });
+    if (!on) await mark({ mark: 'focus', on: true, deckId: deck.id, target: info.id });
+    setEditing(false);
+  }
+
+  if (editing) {
+    return (
+      <div className="panel accent" style={{ marginTop: 16 }}>
+        <h3>Why does {info.label} matter now?</h3>
+        <label className="field">
+          <span>A class this week, a carousel, a student's question. One line.</span>
+          <input value={why} onChange={(e) => setWhy(e.target.value)} autoFocus />
+        </label>
+        <div className="row">
+          <button className="btn primary" disabled={!why.trim()} onClick={save}>{on ? 'Save' : 'Make it a focus'}</button>
+          <button className="btn quiet" onClick={() => setEditing(false)}>Cancel</button>
+        </div>
+      </div>
+    );
+  }
+  if (on) {
+    return (
+      <div className="panel accent" style={{ marginTop: 16 }}>
+        <h3>Your focus</h3>
+        {savedWhy && <p className="why small">Why now: {savedWhy}</p>}
+        <div className="row">
+          <button className="btn quiet" style={{ paddingLeft: 0 }} onClick={() => setEditing(true)}>Edit why</button>
+          <button className="btn quiet" onClick={() => mark({ mark: 'focus', on: false, deckId: deck.id, target: info.id })}>Stop focusing</button>
+        </div>
+      </div>
+    );
+  }
+  return (
+    <div className="panel" style={{ marginTop: 16 }}>
+      <p className="small" style={{ margin: '0 0 10px' }}>
+        Not a focus right now: its cards you've started stay in reviews, but no new ones join.
+        {full && ` You have ${MAX_FOCUS} focus concepts already; stop one first.`}
+      </p>
+      <button className="btn block" disabled={full} onClick={() => setEditing(true)}>Make this a focus</button>
     </div>
   );
 }

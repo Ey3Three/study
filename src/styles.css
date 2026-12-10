@@ -269,3 +269,35 @@ h2 .pill { vertical-align: middle; font-family: var(--body); }
 .grinde li { padding: 8px 0; }
 .progress-line > * { white-space: nowrap; }
 .progress-line > span:nth-child(2) { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; text-align: center; }
+
+/* Phase 6: the daily plan, focus, the calendar */
+.heat i { cursor: pointer; }
+.heat i.day-full { background: var(--maroon); }
+.heat i.day-minimum { background: color-mix(in srgb, var(--maroon) 55%, var(--paper)); }
+.heat i.day-some { background: color-mix(in srgb, var(--maroon) 18%, var(--paper)); }
+.heat i.day-frozen { background: var(--paper); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--maroon) 45%, var(--paper)); }
+.heat i.day-future { background: transparent; cursor: default; }
+.heat i.today { outline: 2px solid var(--ink); outline-offset: 1px; }
+.heat i.picked { outline: 2px solid var(--maroon); outline-offset: 1px; }
+.legend { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+.legend i { display: inline-block; width: 11px; height: 11px; border-radius: 3px; vertical-align: -1px; background: var(--line); }
+.legend i.day-full { background: var(--maroon); }
+.legend i.day-minimum { background: color-mix(in srgb, var(--maroon) 55%, var(--paper)); }
+.legend i.day-some { background: color-mix(in srgb, var(--maroon) 18%, var(--paper)); }
+.legend i.day-frozen { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--maroon) 45%, var(--paper)); background: var(--paper); }
+.plan { list-style: none; padding: 0; margin: 0; }
+.plan > li { display: grid; grid-template-columns: 32px 1fr; gap: 10px; padding: 14px 0; border-top: 1px solid var(--line); }
+.plan > li:first-child { border-top: 0; padding-top: 4px; }
+.plan .num-dot {
+  width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-weight: 600; font-size: 14px;
+  border: 1.5px solid var(--maroon); color: var(--maroon); font-variant-numeric: tabular-nums;
+}
+.plan li.done .num-dot { background: var(--maroon); color: var(--maroon-ink); }
+.plan li.done h3 { color: var(--muted); }
+.plan h3 { margin: 2px 0 0; }
+.plan .why { border-left: 3px solid var(--maroon); padding-left: 10px; margin: 6px 0; }
+.banner { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 14px; border-radius: 12px; background: var(--maroon-soft); margin: 12px 0; font-size: 14px; }
+.banner.met { background: var(--maroon); color: var(--maroon-ink); }
+.commit { font-family: var(--display); font-style: italic; margin: 4px 0 0; }
+.depth { border: 0; padding: 0; margin: 12px 0; display: grid; gap: 8px; }
+.depth legend { margin-bottom: 6px; font-weight: 500; }

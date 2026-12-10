@@ -49,9 +49,14 @@ const shoulder: Deck = {
 describe('concept unlock', () => {
   const now = day(2026, 11, 19).getTime();
 
+  const focusAll = [
+    makeMark({ mark: 'focus', on: true, deckId: 'sh', target: 'joints' }, now - 5000),
+    makeMark({ mark: 'focus', on: true, deckId: 'sh', target: 'cuff' }, now - 5000),
+  ];
+
   it('holds back new cards until their concept is studied; cards with no concept are open', () => {
     const { progress, scored } = replay([]);
-    const q = buildQueue([shoulder], progress, scored, now, 10, NO_MARKS);
+    const q = buildQueue([shoulder], progress, scored, now, 10, computeMarks(focusAll));
     expect(q.fresh.map((i) => i.card.id)).toEqual(['sh-3']);
     expect(q.locked.map((i) => i.card.id).sort()).toEqual(['sh-1', 'sh-2']);
   });
@@ -59,18 +64,36 @@ describe('concept unlock', () => {
   it('unlocks a concept once you mark it studied, and locks it again if you undo', () => {
     const on = makeMark({ mark: 'studied', on: true, deckId: 'sh', target: 'joints' }, now - 1000);
     const { progress, scored } = replay([on]);
-    let q = buildQueue([shoulder], progress, scored, now, 10, computeMarks([on]));
+    let q = buildQueue([shoulder], progress, scored, now, 10, computeMarks([...focusAll, on]));
     expect(q.fresh.map((i) => i.card.id).sort()).toEqual(['sh-1', 'sh-3']);
     const off = makeMark({ mark: 'studied', on: false, deckId: 'sh', target: 'joints' }, now - 500);
-    q = buildQueue([shoulder], progress, scored, now, 10, computeMarks([off, on]));
+    q = buildQueue([shoulder], progress, scored, now, 10, computeMarks([...focusAll, off, on]));
     expect(q.fresh.map((i) => i.card.id)).toEqual(['sh-3']);
   });
 
   it('treats a concept you already started as unlocked', () => {
     const events = [ev(day(2026, 11, 1), 3, { deckId: 'sh', cardId: 'sh-2' })];
     const { progress, scored } = replay(events);
-    const q = buildQueue([shoulder], progress, scored, now, 10, NO_MARKS);
+    const q = buildQueue([shoulder], progress, scored, now, 10, computeMarks(focusAll));
     expect(q.locked.map((i) => i.card.id)).toEqual(['sh-1']);
+  });
+
+  it('adds new cards only from focus concepts; the rest wait as unfocused', () => {
+    const studied = ['joints', 'cuff'].map((t) => makeMark({ mark: 'studied', on: true, deckId: 'sh', target: t }, now - 4000));
+    const { progress, scored } = replay([]);
+    const focus = makeMark({ mark: 'focus', on: true, deckId: 'sh', target: 'cuff' }, now - 3000);
+    let q = buildQueue([shoulder], progress, scored, now, 10, computeMarks([...studied, focus]));
+    expect(q.fresh.map((i) => i.card.id).sort()).toEqual(['sh-2', 'sh-3']);
+    expect(q.unfocused.map((i) => i.card.id)).toEqual(['sh-1']);
+    const stop = makeMark({ mark: 'focus', on: false, deckId: 'sh', target: 'cuff' }, now - 2000);
+    q = buildQueue([shoulder], progress, scored, now, 10, computeMarks([...studied, focus, stop]));
+    expect(q.fresh.map((i) => i.card.id)).toEqual(['sh-3']);
+  });
+
+  it('keeps reviewing started cards of a concept that is not a focus', () => {
+    const { progress, scored } = replay([ev(day(2026, 10, 1), 3, { deckId: 'sh', cardId: 'sh-1' })]);
+    const q = buildQueue([shoulder], progress, scored, now, 10, NO_MARKS);
+    expect(q.due.map((i) => i.card.id)).toEqual(['sh-1']);
   });
 
   it('keeps suspended cards out of due and new', () => {

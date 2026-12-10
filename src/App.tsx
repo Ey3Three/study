@@ -6,6 +6,7 @@ import { Session } from './screens/Session';
 import { Settings } from './screens/Settings';
 import { Today } from './screens/Today';
 import { Weekly } from './screens/Weekly';
+import { HowTo } from './screens/HowTo';
 import { useApp } from './state';
 import { IconDecks, IconProgress, IconSettings, IconToday } from './ui/icons';
 
@@ -28,7 +29,7 @@ export function App() {
   const { ready, tick } = useApp();
   const [tab, setTab] = useState<Tab>('today');
   const [session, setSession] = useState<ActiveSession | null>(null);
-  const [weeklyOpen, setWeeklyOpen] = useState(false);
+  const [page, setPage] = useState<'weekly' | 'howto' | null>(null);
 
   if (!ready) return <div className="app"><div className="screen muted">Loading…</div></div>;
 
@@ -42,23 +43,25 @@ export function App() {
 
   return (
     <div className="app">
-      {tab === 'today' && !weeklyOpen && (
+      {tab === 'today' && page === null && (
         <Today
-          onStart={(items, title) => setSession({ items, title, mode: 'due' })}
+          onStart={(items, title, mode = 'due') => setSession({ items, title, mode })}
           onOpenDecks={() => setTab('decks')}
-          onOpenWeekly={() => setWeeklyOpen(true)}
+          onOpenWeekly={() => setPage('weekly')}
+          onOpenHowTo={() => setPage('howto')}
         />
       )}
-      {tab === 'today' && weeklyOpen && (
-        <Weekly onBack={() => setWeeklyOpen(false)} onStart={(items, title, mode) => setSession({ items, title, mode })} />
+      {tab === 'today' && page === 'weekly' && (
+        <Weekly onBack={() => setPage(null)} onStart={(items, title, mode) => setSession({ items, title, mode })} />
       )}
+      {tab === 'today' && page === 'howto' && <HowTo onBack={() => setPage(null)} />}
       {tab === 'decks' && <Decks onStart={(items, title, mode) => setSession({ items, title, mode })} />}
       {tab === 'progress' && <Progress />}
       {tab === 'settings' && <Settings />}
       <div className="tabs">
         <nav aria-label="Main">
           {TABS.map(({ id, label, Icon }) => (
-            <button key={id} aria-current={tab === id ? 'page' : undefined} onClick={() => { setTab(id); setWeeklyOpen(false); tick(); }}>
+            <button key={id} aria-current={tab === id ? 'page' : undefined} onClick={() => { setTab(id); setPage(null); tick(); }}>
               <Icon />
               {label}
             </button>

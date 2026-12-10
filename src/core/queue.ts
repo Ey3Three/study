@@ -18,6 +18,8 @@ export interface Queue {
   fresh: QueueItem[];
   /** New cards waiting for you to study their concept. */
   locked: QueueItem[];
+  /** New cards in concepts that aren't a focus right now. */
+  unfocused: QueueItem[];
   /** Cards waiting on your notes. */
   gaps: QueueItem[];
   /** Cards you suspended. */
@@ -38,6 +40,7 @@ export function buildQueue(
   const due: (QueueItem & { dueAt: number })[] = [];
   const fresh: QueueItem[] = [];
   const locked: QueueItem[] = [];
+  const unfocused: QueueItem[] = [];
   const gaps: QueueItem[] = [];
   const suspended: QueueItem[] = [];
 
@@ -56,7 +59,10 @@ export function buildQueue(
       }
       if (fresh_) {
         const item = { deck, card, isNew: true };
-        if (isUnlocked(deck, conceptOf(deck, card), progress, marks)) fresh.push(item);
+        const concept = conceptOf(deck, card);
+        // New cards come only from your focus concepts. Cards with no concept (your own cards) always can.
+        if (concept !== null && !marks.focus.has(`${deck.id}/${concept}`)) unfocused.push(item);
+        else if (isUnlocked(deck, concept, progress, marks)) fresh.push(item);
         else locked.push(item);
       } else if (p.fsrs.due.getTime() <= now) due.push({ deck, card, isNew: false, dueAt: p.fsrs.due.getTime() });
     }
@@ -70,6 +76,7 @@ export function buildQueue(
     due: due.map(({ dueAt: _, ...item }) => item),
     fresh: fresh.slice(0, Math.max(0, newPerDay - startedToday)),
     locked,
+    unfocused,
     gaps,
     suspended,
   };

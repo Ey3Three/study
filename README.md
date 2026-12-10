@@ -132,6 +132,22 @@ The files in [`decks/`](decks) are what the app reads. Every file there becomes 
 
 The method comes from my [Study → Create → Teach → Audit](https://app.notion.com/p/381da0eb6b0e81bdb5ebf8d048133d3d) page and the study videos: learn it first, retrieve it with effort, and let teaching show what I really know.
 
+### The daily plan (about 30 minutes)
+
+Today is a four-step route, checked off as I go. Recall and reviews are the daily minimum; a day counts toward my streak only when both are done. The *How to study* page on Today gives the method and where each line comes from.
+
+1. **Recall (10 min, required).** A brain dump on today's concept: one of my focus concepts first, otherwise a concept whose last dump was 1, 7 or 30 days ago (my loop's step 7 spacing). After checking it against the cards, I mark whether it came out connected or as a list.
+2. **Patch the holes (10 min).** The cards my dump missed, each with its link to my notes. Done when I tick *Patched*, or by itself when the dump covered everything.
+3. **Reviews (required).** Today's due cards in bursts of 5. Done when nothing is due, or after 50 reviews on a backlog day.
+4. **Close (2 min).** One cue, one question, and one thing to change tomorrow, with a copy button for the topic page in Notion.
+
+- **Focus.** On a concept's page, *Make this a focus* with one line on why it matters now (a class, a carousel, a student's question). At most 2 at once. **New cards come only from focus concepts**; other concepts keep their started cards in reviews but add no new ones. *Stop focusing* undoes it.
+- **Commitment.** One line at the top of Today, in my words: when and where I study.
+- **Calendar.** *Days you showed up* (Today and Progress) shows 12 weeks: full plan, minimum, some work, none, or freeze. Tap a day to see its steps.
+- **Scorecard.** The weekly review opens with this week's days met, brain dumps (and how many came out connected), weekly-list cards handled, each focus concept's stage and why, and the question: keep or change my focus?
+
+### Everything else
+
 - **Study a concept before drilling it.** A concept's new cards stay locked until I open it (Decks → deck → concept), study it from my notes, and tap *I've studied it*. I can read its cards with their answers first. A concept I'd already started is unlocked automatically.
 - **Answer before I reveal.** On flip cards I type a few words, or tick *I said it out loud*, before *Show answer* works. What I typed sits next to the real answer. Settings can turn this off.
 - **Brain dump, then mirror.** On a concept's page, *Start a brain dump*: I explain everything I know from memory (typed or dictated), then tick each card my dump covered.
@@ -175,8 +191,8 @@ The method comes from my [Study → Create → Teach → Audit](https://app.noti
 - **XP follows real recall.** A card I knew for sure earns about 1 XP. A hard card remembered after a long gap earns 15–25. A miss earns 1, so honest grading never costs me. A brand new card earns 5.
 - **No farming.** Only due cards earn XP, at most once per card per day. *Practice anyway* (on a deck's page) drills any card at any time, but earns nothing and doesn't move the schedule.
 - **Levels:** each deck levels up from its own XP.
-- **Streak:** a day counts when I answer at least one card. One missed day a week is covered automatically by a freeze. Two missed days in a row, or a second miss in the same week, ends the streak.
-- **Progress** compares this week's XP with last week's, shows a calendar of every day I studied, my personal bests, and badges.
+- **Streak:** from Dec 10 2026, a day counts when the daily minimum is done (recall and reviews). Earlier days count with the old rule, one answered card, so an older streak carries over. One missed day a week is covered automatically by a freeze. Two missed days in a row, or a second miss in the same week, ends the streak.
+- **Progress** compares this week's XP with last week's, shows the calendar of days I showed up, my personal bests, and badges.
 - **Badges are milestones only:**
   - 7- and 30-day streaks.
   - 100 and 1,000 scheduled reviews.
@@ -185,7 +201,7 @@ The method comes from my [Study → Create → Teach → Audit](https://app.noti
   - My first brain dump, and my first one that covers every card in a concept.
   - My first card of my own.
 
-All of this is recalculated from one log: my answers, my marks (studied, retired, suspended), my brain dumps and hooks, and the cards I wrote. So nothing can drift out of step, and all of it syncs and backs up the same way.
+All of this is recalculated from one log: my answers, my marks (studied, retired, suspended, focus, plan steps), my brain dumps, hooks, whys, closes and commitment, and the cards I wrote. So nothing can drift out of step, and all of it syncs and backs up the same way.
 
 ## Back up my progress
 
