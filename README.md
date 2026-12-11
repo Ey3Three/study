@@ -49,6 +49,9 @@ Cards live in the Notion database [Study Cards](https://app.notion.com/p/42eda0e
 | Explanation, Right line, Wrong line | Shown after answering |
 | Task | The rewrite card's label |
 | Source | The Notion page the card comes from |
+| Drive source | The Google Doc in my Drive library that backs the card. The answer side links to it |
+| Cited as | How I cite that source out loud ("Jason Module 3, rotator cuff"). Shown with the link, so I practice naming the source along with the answer |
+| In my words | My own version of the answer. The app shows it first, with the source's wording and citation under it, and every card links to its own row here so I can rewrite it whenever it stops sounding like me. The nightly study loop never writes in it; it checks my words against the Drive source and opens a GAP note if they claim more than the source says |
 | To confirm | What I still need to check (concept, task, groups) |
 | Status | **Paused** keeps a row out of the app without deleting it |
 
@@ -180,6 +183,7 @@ Today is a four-step route, checked off as I go. Recall and reviews are the dail
   - **Preview:** the next concept waiting in each deck.
   - A card I've handled drops off until a new run of misses or recalls starts.
 - **Your cards** is a deck of cards I write myself (from the weekly review, or *Write your own card* on Decks). They're reviewed like flip cards, and I can edit or remove them.
+- **Today's plan, with my guide.** My avatar on Today lays out the day from my own answers: due cards first, then a drill of my weakest cards (missed in the last two weeks, or below 80% recall; practice, no XP), then my weakest concept to explain from memory, then new cards or the next concept to study. His pose follows the day, and tapping him runs him through all five poses.
 - **Quick 5** runs the 5 most overdue cards when I only have a minute.
 - **Suspend** a card I don't need (from the review screen). Bring it back from its deck page.
 - **Leeches:** a card forgotten 8 or more times is tagged as a leech. It stays in my reviews, flagged as worth rewriting in my notes.
@@ -216,7 +220,7 @@ Sync keeps devices in step through one private GitHub Gist.
 
 1. On GitHub, go to **Settings → Developer settings → Personal access tokens → Tokens (classic) → Generate new token**. Tick only **gist** and generate it.
 2. In the app on each device, go to **Settings → Sync between devices**, paste the token and tap **Save token**.
-3. Tap **Sync now** whenever you switch devices. Each device merges the other's answers, so nothing is lost even if both were used offline.
+3. The app then syncs on its own each time it opens or comes back on screen (at most every 5 minutes). **Sync now** still runs it by hand. Each device merges the other's answers, so nothing is lost even if both were used offline.
 
 The token stays on the device. It's never in a backup file or in this repository.
 

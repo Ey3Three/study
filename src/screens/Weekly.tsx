@@ -90,7 +90,7 @@ function ItemHead({ item }: { item: WeeklyItem }) {
       <div className="tag">{item.deck.title}</div>
       <p style={{ margin: '4px 0' }}>{cardPrompt(item.card)}</p>
       <div className="answer small-answer">{cardAnswer(item.card)}</div>
-      <SourceLink url={item.card.source_url ?? item.deck.source_url} />
+      <SourceLink url={item.card.source_url ?? item.deck.source_url} drive={item.card.drive_url} cite={item.card.cite} />
     </>
   );
 }

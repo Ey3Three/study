@@ -41,6 +41,12 @@ export interface Row {
   wrong: string;
   task: string;
   source: string;
+  /** The Google Doc in Drive that backs the card. */
+  driveSource?: string;
+  /** How the source is cited. */
+  citedAs?: string;
+  /** Your own version of the answer. */
+  inMyWords?: string;
   toConfirm: string[];
   status: string;
   /** Map cards: the JSON in the page's code block ({ keywords, groups, edges }). */
@@ -120,6 +126,11 @@ export function rowToCard(r: Row, concept: string | undefined, warnings: string[
   if (concept) card.concept = concept;
   if (r.toConfirm.length) card.to_confirm = r.toConfirm;
   if (opt(r.source)) card.source_url = r.source.trim();
+  if (opt(r.driveSource ?? '')) card.drive_url = r.driveSource!.trim();
+  if (opt(r.citedAs ?? '')) card.cite = r.citedAs!.trim();
+  if (opt(r.inMyWords ?? '')) card.mine = r.inMyWords!.trim();
+  const hex = r.pageId.replace(/-/g, '');
+  if (/^[0-9a-f]{32}$/i.test(hex)) card.notion_url = `https://app.notion.com/p/${hex}`;
   switch (type) {
     case 'mc': {
       const o = lines(r.options);
@@ -188,6 +199,9 @@ export function cardToRow(card: any, deck: DeckConfig, order: number): Row {
     wrong: card.no ?? '',
     task: card.task ?? '',
     source: card.source_url ?? '',
+    driveSource: card.drive_url ?? '',
+    citedAs: card.cite ?? '',
+    inMyWords: card.mine ?? '',
     toConfirm: card.to_confirm ?? [],
     status: 'Active',
   };

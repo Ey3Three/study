@@ -8,7 +8,9 @@ import { interleave, isHeavyWeek, shuffle, type QueueItem } from '../core/queue'
 import { cardAnswer, cardPrompt, isBuilt } from '../core/types';
 import { isWeeklyReviewDay } from '../core/weekly';
 import { useApp } from '../state';
+import { weakCards, DRILL_SIZE } from '../core/weak';
 import { DayCalendar } from '../ui/DayCalendar';
+import { Guide, type Pose } from '../ui/Guide';
 import { BrainDump, CopyButton } from './BrainDump';
 
 const BURST = 5;
@@ -16,7 +18,7 @@ const BURST = 5;
 type StartFn = (items: QueueItem[], title: string, mode?: 'due' | 'practice') => void;
 
 export function Today({ onStart, onOpenDecks, onOpenWeekly, onOpenHowTo }: { onStart: StartFn; onOpenDecks: () => void; onOpenWeekly: () => void; onOpenHowTo: () => void }) {
-  const { stats, queue, next7, settings, weekly, plan, marks } = useApp();
+  const { stats, queue, next7, settings, weekly, plan, marks, decks, replayed } = useApp();
   const sunday = isWeeklyReviewDay(Date.now());
   const [extraNew, setExtraNew] = useState(false);
   const due = queue.due.filter((i) => isBuilt(i.card));
@@ -27,11 +29,25 @@ export function Today({ onStart, onOpenDecks, onOpenWeekly, onOpenHowTo }: { onS
   const { today, week } = plan;
   const lockedConcepts = new Set(queue.locked.map((i) => `${i.deck.id}/${i.card.concept}`)).size;
   const left = [!today.recall && 'recall', !today.reviews && 'reviews'].filter(Boolean) as string[];
+  const weak = weakCards(decks, replayed.progress, replayed.scored, queue, Date.now()).slice(0, DRILL_SIZE);
+  // The guide's pose follows the next step you haven't done.
+  const next = !today.recall ? 'recall' : !today.patch ? 'patch' : !today.reviews ? 'reviews' : !today.close ? 'close' : null;
+  const pose: Pose = next === 'recall' ? 'seated' : next === 'patch' ? 'tree' : next === 'reviews' ? 'warrior' : next === 'close' ? 'downdog' : 'twist';
+  const say =
+    next === 'recall' ? 'Start with recall: close your notes and explain one concept from memory.'
+    : next === 'patch' ? 'Now patch the holes your recall left.'
+    : next === 'reviews' ? `Reviews next${due.length ? `: ${due.length} due, in bursts of ${BURST}` : ''}.`
+    : next === 'close' ? 'Minimum done. Two minutes to close and the whole plan is done.'
+    : 'Full plan done. See you tomorrow.';
 
   return (
     <div className="screen">
       <h1>Today</h1>
       <Commitment />
+
+      <Guide pose={pose}>
+        <p>{say}</p>
+      </Guide>
 
       <div className="stats">
         <div className="stat"><b>{streak.current}</b><span>day streak</span></div>
@@ -83,6 +99,15 @@ export function Today({ onStart, onOpenDecks, onOpenWeekly, onOpenHowTo }: { onS
                   onClick={() => onStart(interleave(shuffle(newToday)), 'New cards')}
                 >
                   Learn {newToday.length} new {newToday.length === 1 ? 'card' : 'cards'}{marks.focus.size ? ' from your focus' : ''} →
+                </button>
+              )}
+              {weak.length > 0 && (
+                <button
+                  className="btn quiet"
+                  style={{ paddingLeft: 0, display: 'block' }}
+                  onClick={() => onStart(interleave(shuffle(weak)), 'Weak cards', 'practice')}
+                >
+                  Drill your {weak.length} weakest {weak.length === 1 ? 'card' : 'cards'} (practice, no XP) →
                 </button>
               )}
             </div>

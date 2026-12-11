@@ -6,10 +6,15 @@ import { cardToRow, rowsToDecks, type NotionConfig, type Row } from '../src/core
 
 const cfg = config as NotionConfig;
 const decks = [mi, shoulder] as any[];
+// A pulled card keeps the link to its own row; rebuild the row's page id from it so the round trip stays exact.
+const pageIdOf = (c: any): string | undefined => {
+  const hex = c.notion_url?.split('/p/')[1];
+  return hex ? `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}` : undefined;
+};
 const allRows = (): Row[] =>
   decks.flatMap((d) => {
     const dc = cfg.decks.find((x) => x.id === d.id)!;
-    return d.cards.map((c: any, i: number) => ({ ...cardToRow(c, dc, i + 1), pageId: `page-${d.id}-${i}` }));
+    return d.cards.map((c: any, i: number) => ({ ...cardToRow(c, dc, i + 1), pageId: pageIdOf(c) ?? `page-${d.id}-${i}` }));
   });
 
 describe('Notion rows', () => {
@@ -37,5 +42,33 @@ describe('Notion rows', () => {
     expect(card.back).toBe('GAP');
     expect(card.concept).toBe('brand-new-idea');
     expect(warnings.join('\n')).toMatch(/Brand new idea/);
+  });
+
+  it('carries the Drive source and how you cite it, both ways', () => {
+    const row = {
+      ...allRows().find((r) => r.cardId === 'sh-001')!,
+      driveSource: 'https://docs.google.com/document/d/abc',
+      citedAs: 'Jason Module 3, rotator cuff',
+    };
+    const dc = cfg.decks.find((d) => d.id === 'shoulder')!;
+    const card = rowsToDecks([row], cfg).decks.find((d) => d.id === 'shoulder').cards[0];
+    expect(card.drive_url).toBe('https://docs.google.com/document/d/abc');
+    expect(card.cite).toBe('Jason Module 3, rotator cuff');
+    const back = cardToRow(card, dc, 1);
+    expect(back.driveSource).toBe(row.driveSource);
+    expect(back.citedAs).toBe(row.citedAs);
+  });
+
+  it('carries your words both ways and links each card to its own row', () => {
+    const row = {
+      ...allRows().find((r) => r.cardId === 'sh-001')!,
+      pageId: '1234abcd-5678-90ab-cdef-1234567890ab',
+      inMyWords: 'Four joints: three true ones and the scapula sliding on the ribs.',
+    };
+    const dc = cfg.decks.find((d) => d.id === 'shoulder')!;
+    const card = rowsToDecks([row], cfg).decks.find((d) => d.id === 'shoulder').cards[0];
+    expect(card.mine).toBe(row.inMyWords);
+    expect(card.notion_url).toBe('https://app.notion.com/p/1234abcd567890abcdef1234567890ab');
+    expect(cardToRow(card, dc, 1).inMyWords).toBe(row.inMyWords);
   });
 });
