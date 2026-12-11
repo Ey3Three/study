@@ -70,8 +70,8 @@ const opt = (s: string) => (s.trim() ? s.trim() : undefined);
 
 export const conceptOption = (c: ConceptConfig) => c.notion ?? c.label;
 
-/** A row id for a card with no Card ID: "n-" and the first 8 characters of the Notion page id. */
-export const pageCardId = (pageId: string) => `n-${pageId.replace(/-/g, '').slice(0, 8)}`;
+/** A card with no Card ID gets one from its Notion page. Page ids in one workspace share their start, so use the end. */
+export const pageCardId = (pageId: string) => `n-${pageId.replace(/-/g, '').slice(-8)}`;
 
 export function slug(s: string) {
   return s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');

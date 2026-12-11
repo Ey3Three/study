@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import mi from '../decks/mi.json';
 import shoulder from '../decks/shoulder.json';
 import config from '../notion.config.json';
-import { cardToRow, rowsToDecks, type NotionConfig, type Row } from '../src/core/notionRows';
+import { cardToRow, pageCardId, rowsToDecks, type NotionConfig, type Row } from '../src/core/notionRows';
 
 const cfg = config as NotionConfig;
 const decks = [mi, shoulder] as any[];
@@ -32,7 +32,7 @@ describe('Notion rows', () => {
     rows[2].cardId = '';
     rows[2].pageId = '1234abcd-5678-90ab-cdef-1234567890ab';
     const deck = rowsToDecks(rows, cfg).decks.find((d) => d.id === 'shoulder');
-    expect(deck.cards.map((c: any) => c.id)).toEqual(['n-1234abcd', 'sh-001']);
+    expect(deck.cards.map((c: any) => c.id)).toEqual(['n-567890ab', 'sh-001']);
   });
 
   it('marks empty required fields GAP and warns about new concepts', () => {
@@ -70,5 +70,14 @@ describe('Notion rows', () => {
     expect(card.mine).toBe(row.inMyWords);
     expect(card.notion_url).toBe('https://app.notion.com/p/1234abcd567890abcdef1234567890ab');
     expect(cardToRow(card, dc, 1).inMyWords).toBe(row.inMyWords);
+  });
+});
+
+describe('pageCardId', () => {
+  it('gives different ids to pages whose ids start the same', () => {
+    const a = pageCardId('42fda0eb-6b0e-813c-b962-f87c9f678dde');
+    const b = pageCardId('42fda0eb-6b0e-81f4-af70-e9b28f750148');
+    expect(a).toBe('n-9f678dde');
+    expect(a).not.toBe(b);
   });
 });
