@@ -284,6 +284,105 @@
           "label": "Care and rehab"
         }
       ]
+    },
+    {
+      "id": "upper-body",
+      "notion": "Upper Body",
+      "title": "Upper Body (Solved)",
+      "version": 1,
+      "source_url": "https://docs.google.com/document/d/19Ew-nxNKcRUce-p--9zR0yn8SLZ4ewuAF8NkW5pxr6c/edit",
+      "concepts": [
+        {
+          "id": "chaturanga-and-the-shoulder",
+          "label": "Chaturanga and the shoulder"
+        },
+        {
+          "id": "pull-down-balance",
+          "label": "Pull-down balance"
+        },
+        {
+          "id": "active-mobility",
+          "label": "Active mobility"
+        },
+        {
+          "id": "wrist-modifications",
+          "label": "Wrist modifications"
+        },
+        {
+          "id": "plank-variations",
+          "label": "Plank variations"
+        }
+      ]
+    },
+    {
+      "id": "downward-dog",
+      "notion": "Downward Dog",
+      "title": "Downward Dog (Solved)",
+      "version": 1,
+      "source_url": "https://docs.google.com/document/d/1gZ6H7ei-qTfpvMK7Zx0w0HQdZcL_SDd0tvM3HuwkFHQ/edit",
+      "concepts": [
+        {
+          "id": "load-on-hands-and-feet",
+          "label": "Load on hands and feet"
+        },
+        {
+          "id": "wrist-in-down-dog",
+          "label": "Wrist in Down Dog"
+        },
+        {
+          "id": "shoulder-in-down-dog",
+          "label": "Shoulder in Down Dog"
+        },
+        {
+          "id": "spine-and-hamstrings",
+          "label": "Spine and hamstrings"
+        },
+        {
+          "id": "legs-and-ankles",
+          "label": "Legs and ankles"
+        },
+        {
+          "id": "strength-and-inversion",
+          "label": "Strength and inversion"
+        }
+      ]
+    },
+    {
+      "id": "lunge",
+      "notion": "Lunge",
+      "title": "Lunge (Solved)",
+      "version": 1,
+      "source_url": "https://docs.google.com/document/d/1CCZfPLNlmlTyg3-34iNPLx6se4gmNWQKaXjqjg2Alds/edit",
+      "concepts": [
+        {
+          "id": "lunge-shapes-and-planes",
+          "label": "Lunge shapes and planes"
+        },
+        {
+          "id": "lunge-variables",
+          "label": "Lunge variables"
+        },
+        {
+          "id": "lunge-emg-and-load",
+          "label": "Lunge EMG and load"
+        },
+        {
+          "id": "yoga-lunge-vs-split-squat",
+          "label": "Yoga lunge vs split squat"
+        },
+        {
+          "id": "isometric-dose",
+          "label": "Isometric dose"
+        },
+        {
+          "id": "pelvic-tilt-and-range",
+          "label": "Pelvic tilt and range"
+        },
+        {
+          "id": "lunge-modifications",
+          "label": "Lunge modifications"
+        }
+      ]
     }
   ],
   "speech": {

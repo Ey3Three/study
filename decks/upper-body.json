@@ -1,0 +1,330 @@
+{
+  "id": "upper-body",
+  "title": "Upper Body (Solved)",
+  "version": 1,
+  "source_url": "https://docs.google.com/document/d/19Ew-nxNKcRUce-p--9zR0yn8SLZ4ewuAF8NkW5pxr6c/edit",
+  "concepts": [
+    {
+      "id": "chaturanga-and-the-shoulder",
+      "label": "Chaturanga and the shoulder"
+    },
+    {
+      "id": "pull-down-balance",
+      "label": "Pull-down balance"
+    },
+    {
+      "id": "active-mobility",
+      "label": "Active mobility"
+    },
+    {
+      "id": "wrist-modifications",
+      "label": "Wrist modifications"
+    },
+    {
+      "id": "plank-variations",
+      "label": "Plank variations"
+    }
+  ],
+  "cards": [
+    {
+      "id": "ub-001",
+      "type": "flip",
+      "concept": "chaturanga-and-the-shoulder",
+      "drive_url": "https://docs.google.com/document/d/19Ew-nxNKcRUce-p--9zR0yn8SLZ4ewuAF8NkW5pxr6c/edit",
+      "cite": "Upper Body Solved, Shoulder vs hip mechanics",
+      "front": "Why does the shoulder need muscle work to bear weight, compared with the hip?",
+      "back": "It has much less bony coverage; the humeral head sits shallowly in the glenoid, so it needs dynamic muscular recruitment.",
+      "x": "Upper Body Solved: \"the shoulder (glenohumeral joint) possesses significantly less bony coverage and structural reinforcement ... Because the head of the humerus sits shallowly in the glenoid fossa, bearing weight on the upper body requires dynamic muscular recruitment to maintain joint centralization\""
+    },
+    {
+      "id": "ub-002",
+      "type": "flip",
+      "concept": "chaturanga-and-the-shoulder",
+      "drive_url": "https://docs.google.com/document/d/19Ew-nxNKcRUce-p--9zR0yn8SLZ4ewuAF8NkW5pxr6c/edit",
+      "cite": "Upper Body Solved, Safe Chaturanga",
+      "front": "Chaturanga: which two muscles form the sling that holds the humeral head in the socket, and what action recruits them?",
+      "back": "Pectoralis major and latissimus dorsi, by hugging the upper arms toward the side ribs.",
+      "x": "Upper Body Solved: \"Practitioners must actively hug the upper arm bones toward the side ribs. This simultaneous recruitment of the pectoralis major and latissimus dorsi creates a muscular sling that tethers the head of the humerus into the glenoid socket\""
+    },
+    {
+      "id": "ub-003",
+      "type": "flip",
+      "concept": "chaturanga-and-the-shoulder",
+      "drive_url": "https://docs.google.com/document/d/19Ew-nxNKcRUce-p--9zR0yn8SLZ4ewuAF8NkW5pxr6c/edit",
+      "cite": "Upper Body Solved, Safe Chaturanga",
+      "front": "What is the Chaturanga \"zero point\" rule?",
+      "back": "Stop lowering when the upper arm lines up flush with the side ribs.",
+      "x": "Upper Body Solved: \"Practitioners should stop lowering when the upper arm aligns flush with the side ribs\""
+    },
+    {
+      "id": "ub-004",
+      "type": "flip",
+      "concept": "chaturanga-and-the-shoulder",
+      "drive_url": "https://docs.google.com/document/d/19Ew-nxNKcRUce-p--9zR0yn8SLZ4ewuAF8NkW5pxr6c/edit",
+      "cite": "Upper Body Solved, Safe Chaturanga",
+      "front": "What happens at the shoulder if you lower past the side ribs in Chaturanga?",
+      "back": "The shoulder goes into extension; the humeral head glides forward and down, straining the anterior shoulder tendons and ligaments.",
+      "x": "Upper Body Solved: \"Lowering past the point where the upper arms align with the side ribs forces the shoulder into extension. This mechanical lever pushes the humeral head forward and down (anterior and inferior glide), straining the anterior shoulder tendons and ligaments\""
+    },
+    {
+      "id": "ub-005",
+      "type": "flip",
+      "concept": "chaturanga-and-the-shoulder",
+      "drive_url": "https://docs.google.com/document/d/19Ew-nxNKcRUce-p--9zR0yn8SLZ4ewuAF8NkW5pxr6c/edit",
+      "cite": "Upper Body Solved, Safe Chaturanga",
+      "front": "When is lowering past the zero point appropriate?",
+      "back": "Only with advanced movers (e.g. gymnasts) or targeted end-range strength training under controlled supervision.",
+      "x": "Upper Body Solved: \"Lowering further (similar to a standard push-up) is appropriate only when working with advanced movers (e.g., gymnasts) or targeted end-range strength training under controlled supervision\""
+    },
+    {
+      "id": "ub-006",
+      "type": "flip",
+      "concept": "chaturanga-and-the-shoulder",
+      "drive_url": "https://docs.google.com/document/d/19Ew-nxNKcRUce-p--9zR0yn8SLZ4ewuAF8NkW5pxr6c/edit",
+      "cite": "Upper Body Solved, Safe Chaturanga",
+      "front": "Chaturanga: what does placing the hands slightly wider than shoulder width do?",
+      "back": "Recruits more pectoral muscle, easing the load on the triceps.",
+      "x": "Upper Body Solved: \"positioning the hands slightly wider than shoulder-width recruits additional pectoral musculature, easing the load on the triceps\""
+    },
+    {
+      "id": "ub-007",
+      "type": "flip",
+      "concept": "chaturanga-and-the-shoulder",
+      "drive_url": "https://docs.google.com/document/d/19Ew-nxNKcRUce-p--9zR0yn8SLZ4ewuAF8NkW5pxr6c/edit",
+      "cite": "Upper Body Solved, Chaturanga as a pull-down",
+      "front": "How does the doc reframe the entry into Chaturanga?",
+      "back": "As a pull-down: a lat-row motion. Squeeze the floor with the fingertips, engage the upper back, draw the elbows back along the side ribs.",
+      "x": "Upper Body Solved: \"practitioners should visualize pulling themselves down into the posture using a lat-row motion ... Squeeze the floor with the fingertips, engage the upper back, and actively draw the elbows back along the side ribs until the upper arms align with the torso\""
+    },
+    {
+      "id": "ub-008",
+      "type": "flip",
+      "concept": "pull-down-balance",
+      "drive_url": "https://docs.google.com/document/d/19Ew-nxNKcRUce-p--9zR0yn8SLZ4ewuAF8NkW5pxr6c/edit",
+      "cite": "Upper Body Solved, Yoga strength discrepancy",
+      "front": "Which three actions dominate Vinyasa, and which action is missing?",
+      "back": "Pushing forward, arm abduction and overhead flexion dominate; pulling is missing.",
+      "x": "Upper Body Solved: \"Standard Vinyasa sequences emphasize pushing forward (Plank, Chaturanga), arm abduction (Warrior II, Side Plank), and overhead shoulder flexion (Downward-Facing Dog, Handstand) ... Yoga routinely omits pulling actions\""
+    },
+    {
+      "id": "ub-009",
+      "type": "flip",
+      "concept": "pull-down-balance",
+      "drive_url": "https://docs.google.com/document/d/19Ew-nxNKcRUce-p--9zR0yn8SLZ4ewuAF8NkW5pxr6c/edit",
+      "cite": "Upper Body Solved, Yoga strength discrepancy",
+      "front": "Which muscles does yoga leave underdeveloped by omitting pulling?",
+      "back": "The latissimus dorsi and the lower fibers of the trapezius.",
+      "x": "Upper Body Solved: \"Yoga routinely omits pulling actions, leaving the latissimus dorsi (the largest upper-body muscle) and the lower fibers of the trapezius underdeveloped\""
+    },
+    {
+      "id": "ub-010",
+      "type": "flip",
+      "concept": "pull-down-balance",
+      "drive_url": "https://docs.google.com/document/d/19Ew-nxNKcRUce-p--9zR0yn8SLZ4ewuAF8NkW5pxr6c/edit",
+      "cite": "Upper Body Solved, Yoga strength discrepancy",
+      "front": "What does lower trapezius weakness do, according to the doc?",
+      "back": "It worsens upper trapezius tension and neck stress.",
+      "x": "Upper Body Solved: \"Weakness in the lower trapezius exacerbates upper trapezius tension and neck stress\""
+    },
+    {
+      "id": "ub-011",
+      "type": "flip",
+      "concept": "pull-down-balance",
+      "drive_url": "https://docs.google.com/document/d/19Ew-nxNKcRUce-p--9zR0yn8SLZ4ewuAF8NkW5pxr6c/edit",
+      "cite": "Upper Body Solved, Lat pull-down and flare-back",
+      "front": "Describe the \"flare-back\" action.",
+      "back": "External rotation: flare the backs of the hands and forearms backward while drawing the inner elbows slightly forward.",
+      "x": "Upper Body Solved: \"Externally rotate the arm by flaring the back of the hands and forearms backward while drawing the inner elbows slightly forward\""
+    },
+    {
+      "id": "ub-012",
+      "type": "flip",
+      "concept": "pull-down-balance",
+      "drive_url": "https://docs.google.com/document/d/19Ew-nxNKcRUce-p--9zR0yn8SLZ4ewuAF8NkW5pxr6c/edit",
+      "cite": "Upper Body Solved, Lat pull-down table",
+      "front": "Pull-down in Locust: setup?",
+      "back": "Ground thighs and feet, arms along the ears, make fists, pull elbows to the side ribs while lifting forearms and wrists off the mat.",
+      "x": "Upper Body Solved: \"Ground thighs and feet, extend arms along ears, make fists, and pull elbows to side ribs while lifting forearms and wrists off the mat\""
+    },
+    {
+      "id": "ub-013",
+      "type": "flip",
+      "concept": "active-mobility",
+      "drive_url": "https://docs.google.com/document/d/19Ew-nxNKcRUce-p--9zR0yn8SLZ4ewuAF8NkW5pxr6c/edit",
+      "cite": "Upper Body Solved, Mobility vs flexibility",
+      "front": "Active mobility vs passive flexibility?",
+      "back": "Active: the unassisted range a joint reaches by its own muscle control. Passive: range reached with an external force.",
+      "x": "Upper Body Solved: \"Active Mobility: The unassisted range of motion a joint can achieve through its own muscular control. Passive Flexibility: The range of motion achieved when an external force (a strap, wall, partner, or secondary body part) assists the movement\""
+    },
+    {
+      "id": "ub-014",
+      "type": "flip",
+      "concept": "active-mobility",
+      "drive_url": "https://docs.google.com/document/d/19Ew-nxNKcRUce-p--9zR0yn8SLZ4ewuAF8NkW5pxr6c/edit",
+      "cite": "Upper Body Solved, Mobility vs flexibility",
+      "front": "What should students expect from active mobility drills?",
+      "back": "More effort, and less of a passive-stretch feeling; set clear expectations.",
+      "x": "Upper Body Solved: \"Active mobility drills require higher physical effort and will feel less like a passive stretch; instructors must set clear expectations for students\""
+    },
+    {
+      "id": "ub-015",
+      "type": "flip",
+      "concept": "active-mobility",
+      "drive_url": "https://docs.google.com/document/d/19Ew-nxNKcRUce-p--9zR0yn8SLZ4ewuAF8NkW5pxr6c/edit",
+      "cite": "Upper Body Solved, Faux binds",
+      "front": "Why use faux (unclasped) binds?",
+      "back": "Without the clasp, each shoulder must build end-range strength in extension and internal rotation on its own.",
+      "x": "Upper Body Solved: \"Eliminates structural support from linked hands, forcing both shoulders to independently build end-range strength in extension and internal rotation\""
+    },
+    {
+      "id": "ub-016",
+      "type": "flip",
+      "concept": "active-mobility",
+      "drive_url": "https://docs.google.com/document/d/19Ew-nxNKcRUce-p--9zR0yn8SLZ4ewuAF8NkW5pxr6c/edit",
+      "cite": "Upper Body Solved, Scapular push-ups",
+      "front": "Scapular push-ups: the strict rule, and what to avoid?",
+      "back": "Arms stay completely straight; move only the shoulder blades, not the spine (no Cat/Cow).",
+      "x": "Upper Body Solved: \"Keep arms completely straight without bending the elbows ... Isolate movement to the scapulae, avoiding full spinal extension/flexion (Cat/Cow)\""
+    },
+    {
+      "id": "ub-017",
+      "type": "flip",
+      "concept": "active-mobility",
+      "drive_url": "https://docs.google.com/document/d/19Ew-nxNKcRUce-p--9zR0yn8SLZ4ewuAF8NkW5pxr6c/edit",
+      "cite": "Upper Body Solved, Scapular push-ups",
+      "front": "Scapular push-up progression?",
+      "back": "All Fours, then Plank, then Forearm Plank.",
+      "x": "Upper Body Solved: \"Perform on All Fours, progress to Plank, and advance to Forearm Plank\""
+    },
+    {
+      "id": "ub-018",
+      "type": "flip",
+      "concept": "active-mobility",
+      "drive_url": "https://docs.google.com/document/d/19Ew-nxNKcRUce-p--9zR0yn8SLZ4ewuAF8NkW5pxr6c/edit",
+      "cite": "Upper Body Solved, Active Eagle arms",
+      "front": "Active Eagle arms, phase 2: what does pinching the elbows in while pulling the wrists apart do?",
+      "back": "Activates the external rotators.",
+      "x": "Upper Body Solved: \"pinch elbows in while pulling the wrists apart to activate external rotators\""
+    },
+    {
+      "id": "ub-019",
+      "type": "flip",
+      "concept": "wrist-modifications",
+      "drive_url": "https://docs.google.com/document/d/19Ew-nxNKcRUce-p--9zR0yn8SLZ4ewuAF8NkW5pxr6c/edit",
+      "cite": "Upper Body Solved, Mechanics of wrist discomfort",
+      "front": "Wrist pain in Plank: front of the wrist vs back of the wrist, usual cause?",
+      "back": "Front: joint compression in 90° extension. Back: excessive tissue tension.",
+      "x": "Upper Body Solved: \"Pain on the anterior surface of the wrist typically results from joint compression in 90-degree extension (Plank/Chaturanga). Pain on the posterior surface stems from excessive tissue tension\""
+    },
+    {
+      "id": "ub-020",
+      "type": "flip",
+      "concept": "wrist-modifications",
+      "drive_url": "https://docs.google.com/document/d/19Ew-nxNKcRUce-p--9zR0yn8SLZ4ewuAF8NkW5pxr6c/edit",
+      "cite": "Upper Body Solved, Mechanics of wrist discomfort",
+      "front": "Why can wide finger spreading hurt the wrist?",
+      "back": "It can increase strain on the thumb and pinky collateral ligaments.",
+      "x": "Upper Body Solved: \"Wide finger spreading can increase strain on the thumb and pinky collateral ligaments\""
+    },
+    {
+      "id": "ub-021",
+      "type": "flip",
+      "concept": "wrist-modifications",
+      "drive_url": "https://docs.google.com/document/d/19Ew-nxNKcRUce-p--9zR0yn8SLZ4ewuAF8NkW5pxr6c/edit",
+      "cite": "Upper Body Solved, Five wrist modifications",
+      "front": "\"Mitten hands\": for which pain, and how does it help?",
+      "back": "Pain on the thumb or pinky side; fingers together reduce wrist diameter and slacken the side ligaments.",
+      "x": "Upper Body Solved: \"Pain localized on the medial (thumb) or lateral (pinky) sides of the wrist ... Pulling fingers and thumbs tightly together reduces wrist diameter and slackens side ligaments\""
+    },
+    {
+      "id": "ub-022",
+      "type": "flip",
+      "concept": "wrist-modifications",
+      "drive_url": "https://docs.google.com/document/d/19Ew-nxNKcRUce-p--9zR0yn8SLZ4ewuAF8NkW5pxr6c/edit",
+      "cite": "Upper Body Solved, Five wrist modifications",
+      "front": "Turning the hands outward (thumbs forward): what does it change?",
+      "back": "The angle of force across the carpal bones, with no props.",
+      "x": "Upper Body Solved: \"Turn hands externally until thumbs point forward. This alters the angle of force transmission across the carpal bones without requiring props\""
+    },
+    {
+      "id": "ub-023",
+      "type": "flip",
+      "concept": "wrist-modifications",
+      "drive_url": "https://docs.google.com/document/d/19Ew-nxNKcRUce-p--9zR0yn8SLZ4ewuAF8NkW5pxr6c/edit",
+      "cite": "Upper Body Solved, Five wrist modifications",
+      "front": "Hands on blocks with active gripping: why grip?",
+      "back": "Gripping engages the forearm muscles, stabilizing the wrist and shifting weight slightly toward the lower body.",
+      "x": "Upper Body Solved: \"Gripping engages forearm musculature, stabilizing the wrist while slightly shifting weight toward the lower body\""
+    },
+    {
+      "id": "ub-024",
+      "type": "flip",
+      "concept": "wrist-modifications",
+      "drive_url": "https://docs.google.com/document/d/19Ew-nxNKcRUce-p--9zR0yn8SLZ4ewuAF8NkW5pxr6c/edit",
+      "cite": "Upper Body Solved, Five wrist modifications",
+      "front": "A wedge or folded mat under the heel of the hand only: what does it do?",
+      "back": "Reduces the wrist extension angle, relieving compression on the front of the joint.",
+      "x": "Upper Body Solved: \"Reduces the total extension angle of the wrist, relieving compression on the anterior joint\""
+    },
+    {
+      "id": "ub-025",
+      "type": "flip",
+      "concept": "wrist-modifications",
+      "drive_url": "https://docs.google.com/document/d/19Ew-nxNKcRUce-p--9zR0yn8SLZ4ewuAF8NkW5pxr6c/edit",
+      "cite": "Upper Body Solved, Five wrist modifications",
+      "front": "Squared-off dumbbells in Plank or Down Dog: what wrist angle, and the prop-free alternatives?",
+      "back": "Neutral (0° extension) with an active grip; forearms or fists.",
+      "x": "Upper Body Solved: \"Maintains a neutral wrist alignment (0 degrees extension) while allowing active hand gripping to reinforce forearm stability. Forearms or fists serve as prop-free alternatives\""
+    },
+    {
+      "id": "ub-026",
+      "type": "flip",
+      "concept": "plank-variations",
+      "drive_url": "https://docs.google.com/document/d/19Ew-nxNKcRUce-p--9zR0yn8SLZ4ewuAF8NkW5pxr6c/edit",
+      "cite": "Upper Body Solved, Core and scapular protraction",
+      "front": "Plank: pressing the floor away recruits which muscle?",
+      "back": "Serratus anterior, by protracting the shoulder blades.",
+      "x": "Upper Body Solved: \"Pressing the floor away in Plank protracts the scapulae, broadening the upper back and recruiting the serratus anterior\""
+    },
+    {
+      "id": "ub-027",
+      "type": "flip",
+      "concept": "plank-variations",
+      "drive_url": "https://docs.google.com/document/d/19Ew-nxNKcRUce-p--9zR0yn8SLZ4ewuAF8NkW5pxr6c/edit",
+      "cite": "Upper Body Solved, Core and scapular protraction",
+      "front": "Plank cue to prevent \"hammocking\" (lumbar lordosis)?",
+      "back": "Draw the front ribs in and lengthen the tailbone toward the heels (slight posterior tilt).",
+      "x": "Upper Body Solved: \"Instructors should cue students to draw front ribs inward and lengthen the tailbone toward the heels. This slight posterior pelvic tilt prevents lumbar lordosis (\"hammocking\")\""
+    },
+    {
+      "id": "ub-028",
+      "type": "flip",
+      "concept": "plank-variations",
+      "drive_url": "https://docs.google.com/document/d/19Ew-nxNKcRUce-p--9zR0yn8SLZ4ewuAF8NkW5pxr6c/edit",
+      "cite": "Upper Body Solved, Plank variations",
+      "front": "Longer Plank: setup and why it is harder?",
+      "back": "Hands about one hand-length in front of the shoulders; the longer lever makes the abdominals and obliques work intensely.",
+      "x": "Upper Body Solved: \"step hands forward approximately one hand-length in front of shoulders ... Increases the lever arm, forcing the rectus abdominis, transversus abdominis, and obliques to work intensely\""
+    },
+    {
+      "id": "ub-029",
+      "type": "flip",
+      "concept": "plank-variations",
+      "drive_url": "https://docs.google.com/document/d/19Ew-nxNKcRUce-p--9zR0yn8SLZ4ewuAF8NkW5pxr6c/edit",
+      "cite": "Upper Body Solved, Plank variations",
+      "front": "One-arm, one-leg Plank: the form fault to avoid?",
+      "back": "Lifting the leg too high, which tilts the pelvis forward and hyperextends the lower back. Keep arm, torso and leg level.",
+      "x": "Upper Body Solved: \"Keep the lifted arm, torso, and lifted leg flush and level with the floor. Avoid lifting the leg too high, which causes anterior pelvic tilt and hyperextends the lower back\""
+    },
+    {
+      "id": "ub-030",
+      "type": "flip",
+      "concept": "plank-variations",
+      "drive_url": "https://docs.google.com/document/d/19Ew-nxNKcRUce-p--9zR0yn8SLZ4ewuAF8NkW5pxr6c/edit",
+      "cite": "Upper Body Solved, Plank variations",
+      "front": "Side Plank with the top foot stepped to mid-mat: which muscles fire?",
+      "back": "Outer hip abductors, quadratus lumborum, obliques and lats.",
+      "x": "Upper Body Solved: \"lifting the bottom hip and firing the outer hip abductors, quadratus lumborum, obliques, and lats\""
+    }
+  ]
+}

@@ -1,0 +1,364 @@
+{
+  "id": "downward-dog",
+  "title": "Downward Dog (Solved)",
+  "version": 1,
+  "source_url": "https://docs.google.com/document/d/1gZ6H7ei-qTfpvMK7Zx0w0HQdZcL_SDd0tvM3HuwkFHQ/edit",
+  "concepts": [
+    {
+      "id": "load-on-hands-and-feet",
+      "label": "Load on hands and feet"
+    },
+    {
+      "id": "wrist-in-down-dog",
+      "label": "Wrist in Down Dog"
+    },
+    {
+      "id": "shoulder-in-down-dog",
+      "label": "Shoulder in Down Dog"
+    },
+    {
+      "id": "spine-and-hamstrings",
+      "label": "Spine and hamstrings"
+    },
+    {
+      "id": "legs-and-ankles",
+      "label": "Legs and ankles"
+    },
+    {
+      "id": "strength-and-inversion",
+      "label": "Strength and inversion"
+    }
+  ],
+  "cards": [
+    {
+      "id": "dd-001",
+      "type": "flip",
+      "concept": "load-on-hands-and-feet",
+      "drive_url": "https://docs.google.com/document/d/1gZ6H7ei-qTfpvMK7Zx0w0HQdZcL_SDd0tvM3HuwkFHQ/edit",
+      "cite": "Downward Dog Solved, Claim 8.1; Licassi 2019, moderate",
+      "front": "Down Dog: share of body weight on the hands vs the feet?",
+      "back": "Hands 55-65%, feet 35-45%.",
+      "x": "Downward Dog Solved: \"upper extremities support 55% to 65% BW, while lower extremities bear 35% to 45% BW\""
+    },
+    {
+      "id": "dd-002",
+      "type": "flip",
+      "concept": "load-on-hands-and-feet",
+      "drive_url": "https://docs.google.com/document/d/1gZ6H7ei-qTfpvMK7Zx0w0HQdZcL_SDd0tvM3HuwkFHQ/edit",
+      "cite": "Downward Dog Solved, Claim 8.2; force plate studies, moderate",
+      "front": "Does a longer Down Dog stance shift load from the hands to the legs?",
+      "back": "No, contradicted. A longer stance raises hand load to 65-70% BW; shortening shifts weight back to the feet.",
+      "x": "Downward Dog Solved: \"Contradicted by measured data ... Lengthening the stance moves the body center of mass anteriorly toward the hands, increasing upper extremity loading up to 65%–70% BW. Shortening the stance shifts weight back to the feet\""
+    },
+    {
+      "id": "dd-003",
+      "type": "flip",
+      "concept": "load-on-hands-and-feet",
+      "drive_url": "https://docs.google.com/document/d/1gZ6H7ei-qTfpvMK7Zx0w0HQdZcL_SDd0tvM3HuwkFHQ/edit",
+      "cite": "Downward Dog Solved, Claim 8.3; incline force plate analyses, moderate",
+      "front": "Hands on 10-15 cm blocks in Down Dog: effect on hand load?",
+      "back": "Drops from about 60% to 40-45% BW.",
+      "x": "Downward Dog Solved: \"Elevating hands on 10–15 cm blocks tilts the trunk axis upward, shifting the body center of gravity posteriorly and reducing total hand loading from ~60% BW down to 40%–45% BW\""
+    },
+    {
+      "id": "dd-004",
+      "type": "flip",
+      "concept": "load-on-hands-and-feet",
+      "drive_url": "https://docs.google.com/document/d/1gZ6H7ei-qTfpvMK7Zx0w0HQdZcL_SDd0tvM3HuwkFHQ/edit",
+      "cite": "Downward Dog Solved, Knee flexion and heel elevation",
+      "front": "Lifting the heels in Down Dog: effect on hand load?",
+      "back": "Increases it by 5-8% BW (the center of pressure moves toward the toes).",
+      "x": "Downward Dog Solved: \"lifting the heels shifts the foot center of pressure anteriorly toward the toes, causing a forward projection of the body center of mass that increases upper extremity GRF by 5% to 8% BW\""
+    },
+    {
+      "id": "dd-005",
+      "type": "flip",
+      "concept": "load-on-hands-and-feet",
+      "drive_url": "https://docs.google.com/document/d/1gZ6H7ei-qTfpvMK7Zx0w0HQdZcL_SDd0tvM3HuwkFHQ/edit",
+      "cite": "Downward Dog Solved, Knee flexion and heel elevation",
+      "front": "Bending the knees 20-45° in Down Dog: effect on hand load?",
+      "back": "Decreases it by about 5-10% BW.",
+      "x": "Downward Dog Solved: \"this posterior shift in pelvic orientation shifts the overall center of pressure toward the feet, decreasing upper extremity loading by approximately 5% to 10% BW\""
+    },
+    {
+      "id": "dd-006",
+      "type": "flip",
+      "concept": "load-on-hands-and-feet",
+      "drive_url": "https://docs.google.com/document/d/1gZ6H7ei-qTfpvMK7Zx0w0HQdZcL_SDd0tvM3HuwkFHQ/edit",
+      "cite": "Downward Dog Solved, Upper extremity loading table",
+      "front": "Hand load (% BW): Down Dog vs High Plank vs Chaturanga?",
+      "back": "Down Dog 55-65%, High Plank 65-75%, Chaturanga 70-80%.",
+      "x": "Downward Dog Solved: \"Downward-Facing Dog | 55% – 65% ... High Plank Pose | 65% – 75% ... Chaturanga Dandasana | 70% – 80%\""
+    },
+    {
+      "id": "dd-007",
+      "type": "flip",
+      "concept": "wrist-in-down-dog",
+      "drive_url": "https://docs.google.com/document/d/1gZ6H7ei-qTfpvMK7Zx0w0HQdZcL_SDd0tvM3HuwkFHQ/edit",
+      "cite": "Downward Dog Solved, Wrist extension angles",
+      "front": "Wrist extension: Down Dog vs Plank vs Up Dog/Chaturanga?",
+      "back": "Down Dog 75-85°, Plank 85-90°, Up Dog and Chaturanga 85-95°.",
+      "x": "Downward Dog Solved: \"Downward-Facing Dog: Wrist extension ranges from 75° to 85° ... High Plank Pose & Push-Up Top: Wrist extension reaches 85° to 90° ... Upward-Facing Dog & Chaturanga: Wrist extension routinely reaches maximal anatomical limits at 85° to 95°\""
+    },
+    {
+      "id": "dd-008",
+      "type": "flip",
+      "concept": "wrist-in-down-dog",
+      "drive_url": "https://docs.google.com/document/d/1gZ6H7ei-qTfpvMK7Zx0w0HQdZcL_SDd0tvM3HuwkFHQ/edit",
+      "cite": "Downward Dog Solved, Claim 8.4; palmar pressure mapping, moderate (mechanism)",
+      "front": "Pressing the base of the index finger and thumb (Hasta Bandha): claimed effect?",
+      "back": "Moves pressure forward, reducing peak dorsal wrist compression by an estimated 20-30%.",
+      "x": "Downward Dog Solved: \"Shifting palmar pressure anteriorly (Hasta Bandha) shifts the COP forward, reducing peak compressive forces at the dorsal radiocarpal margin by 20% to 30%\""
+    },
+    {
+      "id": "dd-009",
+      "type": "flip",
+      "concept": "wrist-in-down-dog",
+      "drive_url": "https://docs.google.com/document/d/1gZ6H7ei-qTfpvMK7Zx0w0HQdZcL_SDd0tvM3HuwkFHQ/edit",
+      "cite": "Downward Dog Solved, Wedges, fists and wrist modifications",
+      "front": "A 15-20° wedge under the heel of the hand: effect on the wrist?",
+      "back": "Extension drops from about 80° to 60-65°; modeling shows dorsal pinching force down about 30-40%.",
+      "x": "Downward Dog Solved: \"reduces required wrist dorsiflexion relative to the forearm from ~80° down to 60°–65°. Biomechanical modeling shows that this 15°–20° reduction in extension decreases the dorsal radiocarpal pinching force by approximately 30% to 40%\""
+    },
+    {
+      "id": "dd-010",
+      "type": "flip",
+      "concept": "wrist-in-down-dog",
+      "drive_url": "https://docs.google.com/document/d/1gZ6H7ei-qTfpvMK7Zx0w0HQdZcL_SDd0tvM3HuwkFHQ/edit",
+      "cite": "Downward Dog Solved, Wedges, fists and wrist modifications",
+      "front": "Fists or blocks with handles: what happens to wrist extension and load?",
+      "back": "Extension drops to 0°; shear becomes pure axial compression along the forearm bones.",
+      "x": "Downward Dog Solved: \"completely eliminates wrist extension (0° dorsiflexion). This converts joint shear forces into pure axial compression aligned with the longitudinal axes of the radius and ulna\""
+    },
+    {
+      "id": "dd-011",
+      "type": "flip",
+      "concept": "wrist-in-down-dog",
+      "drive_url": "https://docs.google.com/document/d/1gZ6H7ei-qTfpvMK7Zx0w0HQdZcL_SDd0tvM3HuwkFHQ/edit",
+      "cite": "Downward Dog Solved, Epidemiology and pathologies",
+      "front": "Carpal tunnel pressure with the wrist loaded past 80° extension vs at rest?",
+      "back": "Over 30 mmHg (the ischemic threshold) vs a normal 2-10 mmHg.",
+      "x": "Downward Dog Solved: \"intracarpal pressures exceeding 30 mmHg (the ischemic threshold for nerve conduction impairment) when the wrist is loaded at >80° extension, compared to normal resting pressures of 2–10 mmHg\""
+    },
+    {
+      "id": "dd-012",
+      "type": "flip",
+      "concept": "wrist-in-down-dog",
+      "drive_url": "https://docs.google.com/document/d/1gZ6H7ei-qTfpvMK7Zx0w0HQdZcL_SDd0tvM3HuwkFHQ/edit",
+      "cite": "Downward Dog Solved, Epidemiology and pathologies",
+      "front": "How common is upper-limb pain in regular yoga practitioners, and what drives modifications most?",
+      "back": "10-25%; wrist pain is the main driver.",
+      "x": "Downward Dog Solved: \"upper extremity pain occurs in 10% to 25% of regular yoga practitioners, with wrist pain being the primary driver of upper limb practice modifications\""
+    },
+    {
+      "id": "dd-013",
+      "type": "flip",
+      "concept": "shoulder-in-down-dog",
+      "drive_url": "https://docs.google.com/document/d/1gZ6H7ei-qTfpvMK7Zx0w0HQdZcL_SDd0tvM3HuwkFHQ/edit",
+      "cite": "Downward Dog Solved, Glenohumeral and scapular kinematics",
+      "front": "Down Dog: shoulder flexion and scapular upward rotation?",
+      "back": "Shoulder 150-165° of flexion; scapula 35-45° of upward rotation.",
+      "x": "Downward Dog Solved: \"Reaches 150° to 165° of elevation/flexion relative to the trunk axis ... full scapulothoracic upward rotation (35° to 45°)\""
+    },
+    {
+      "id": "dd-014",
+      "type": "flip",
+      "concept": "shoulder-in-down-dog",
+      "drive_url": "https://docs.google.com/document/d/1gZ6H7ei-qTfpvMK7Zx0w0HQdZcL_SDd0tvM3HuwkFHQ/edit",
+      "cite": "Downward Dog Solved, Claim 8.5; Chopp-Hurley 2018, strong",
+      "front": "\"Push the floor away\" in Down Dog: effect on serratus anterior?",
+      "back": "Rises from about 18% to 38-52% MVIC.",
+      "x": "Downward Dog Solved: \"Active protraction/elevation (\"pushing the floor away\") elevates Serratus Anterior sEMG from baseline (~18% MVIC) up to 38%–52% MVIC\""
+    },
+    {
+      "id": "dd-015",
+      "type": "flip",
+      "concept": "shoulder-in-down-dog",
+      "drive_url": "https://docs.google.com/document/d/1gZ6H7ei-qTfpvMK7Zx0w0HQdZcL_SDd0tvM3HuwkFHQ/edit",
+      "cite": "Downward Dog Solved, Claim 8.6; Lawrence, Braman & Ludewig 2019, strong",
+      "front": "\"Draw the shoulder blades down\" with arms overhead in Down Dog: what does it do?",
+      "back": "Restricts upward rotation and narrows the subacromial space by 1.5-3.2 mm. Counterproductive.",
+      "x": "Downward Dog Solved: \"Active scapular depression during overhead arm elevation restricts upward rotation and flattens the acromial arch, decreasing subacromial space width by 1.5 mm to 3.2 mm\""
+    },
+    {
+      "id": "dd-016",
+      "type": "flip",
+      "concept": "shoulder-in-down-dog",
+      "drive_url": "https://docs.google.com/document/d/1gZ6H7ei-qTfpvMK7Zx0w0HQdZcL_SDd0tvM3HuwkFHQ/edit",
+      "cite": "Downward Dog Solved, Humeral rotation and hand width",
+      "front": "Down Dog: cue for humeral external rotation, and its estimated effect?",
+      "back": "Biceps face forward, triceps wrap toward the feet; preserves subacromial clearance by an estimated 1.8-2.5 mm.",
+      "x": "Downward Dog Solved: \"Actively driving humeral external rotation (cueing the biceps to face forward and triceps to wrap toward the feet) rotates the greater tuberosity posteriorly, preserving subacromial clearance by an estimated 1.8 mm to 2.5 mm\""
+    },
+    {
+      "id": "dd-017",
+      "type": "flip",
+      "concept": "shoulder-in-down-dog",
+      "drive_url": "https://docs.google.com/document/d/1gZ6H7ei-qTfpvMK7Zx0w0HQdZcL_SDd0tvM3HuwkFHQ/edit",
+      "cite": "Downward Dog Solved, Humeral rotation and hand width",
+      "front": "Why turn the hands out 10-15° in Down Dog?",
+      "back": "Less internal rotation torque at elbow and wrist, so full humeral external rotation is easier.",
+      "x": "Downward Dog Solved: \"Turning the hands outward (external rotation of 10°–15°) reduces internal rotational torque at the elbow and wrist, making it mechanically easier for the practitioner to achieve full humeral external rotation\""
+    },
+    {
+      "id": "dd-018",
+      "type": "flip",
+      "concept": "shoulder-in-down-dog",
+      "drive_url": "https://docs.google.com/document/d/1gZ6H7ei-qTfpvMK7Zx0w0HQdZcL_SDd0tvM3HuwkFHQ/edit",
+      "cite": "Downward Dog Solved, Novice vs expert; Williams, Dimitrov & Makin, preliminary",
+      "front": "Novice vs expert muscle use in weight-bearing poses?",
+      "back": "Novices co-activate upper trapezius and anterior deltoid 30-45% more; experts use legs and trunk and shift weight back.",
+      "x": "Downward Dog Solved: \"upper trapezius and anterior deltoid activity elevated by 30%–45% relative to experts ... Experts selectively recruit lower extremity and trunk postural stabilizers, using posterior weight shifts\""
+    },
+    {
+      "id": "dd-019",
+      "type": "flip",
+      "concept": "spine-and-hamstrings",
+      "drive_url": "https://docs.google.com/document/d/1gZ6H7ei-qTfpvMK7Zx0w0HQdZcL_SDd0tvM3HuwkFHQ/edit",
+      "cite": "Downward Dog Solved, Spinal kinematics table",
+      "front": "Down Dog with straight knees and tight hamstrings: pelvis and lumbar spine?",
+      "back": "Pelvis held in 5-15° posterior tilt; lumbar spine rounds 10-20°.",
+      "x": "Downward Dog Solved: \"Pelvic Tilt Angle | 5° – 15° Posterior Tilt ... Lumbar Spine Angle | 10° – 20° Flexion (Rounding)\""
+    },
+    {
+      "id": "dd-020",
+      "type": "flip",
+      "concept": "spine-and-hamstrings",
+      "drive_url": "https://docs.google.com/document/d/1gZ6H7ei-qTfpvMK7Zx0w0HQdZcL_SDd0tvM3HuwkFHQ/edit",
+      "cite": "Downward Dog Solved, Claim 8.9; lumbopelvic kinematics, moderate",
+      "front": "Why does bending the knees keep the spine long in Down Dog?",
+      "back": "It releases hamstring pull on the sit bones, allowing 10-20° of anterior pelvic tilt and removing 10-20° of lumbar rounding.",
+      "x": "Downward Dog Solved: \"Knee flexion releases hamstring tension on the ischial tuberosities, permitting 10° to 20° of anterior pelvic tilt and eliminating 10° to 20° of compensatory lumbar rounding\""
+    },
+    {
+      "id": "dd-021",
+      "type": "flip",
+      "concept": "spine-and-hamstrings",
+      "drive_url": "https://docs.google.com/document/d/1gZ6H7ei-qTfpvMK7Zx0w0HQdZcL_SDd0tvM3HuwkFHQ/edit",
+      "cite": "Downward Dog Solved, Claim 8.7; spinal traction studies, moderate",
+      "front": "Measured spinal lengthening in mild inversion?",
+      "back": "Total 1.2-3.5 mm; L4-S1 disc height up 0.5-1.8 mm.",
+      "x": "Downward Dog Solved: \"Gravitational axial traction in mild inversion expands intervertebral disc heights at L4–S1 by 0.5 mm to 1.8 mm, yielding overall spinal lengthening of 1.2 mm to 3.5 mm\""
+    },
+    {
+      "id": "dd-022",
+      "type": "flip",
+      "concept": "legs-and-ankles",
+      "drive_url": "https://docs.google.com/document/d/1gZ6H7ei-qTfpvMK7Zx0w0HQdZcL_SDd0tvM3HuwkFHQ/edit",
+      "cite": "Downward Dog Solved, Knee flexion vs heel elevation table",
+      "front": "Down Dog, bent knees with heels down: what is stretched, what is slack?",
+      "back": "Soleus stretched in isolation; hamstrings and gastrocnemius slackened.",
+      "x": "Downward Dog Solved: \"Bent Knees + Grounded Heels | Isolated Soleus stretch (ankle dorsiflexed 15°–20°) | Hamstrings and Gastrocnemius slackened at knee\""
+    },
+    {
+      "id": "dd-023",
+      "type": "flip",
+      "concept": "legs-and-ankles",
+      "drive_url": "https://docs.google.com/document/d/1gZ6H7ei-qTfpvMK7Zx0w0HQdZcL_SDd0tvM3HuwkFHQ/edit",
+      "cite": "Downward Dog Solved, Knee flexion vs heel elevation table",
+      "front": "Down Dog, straight knees with heels lifted: what is stretched, what is slack?",
+      "back": "Proximal hamstrings stretched; gastrocnemius and soleus slackened.",
+      "x": "Downward Dog Solved: \"Straight Knees + Elevated Heels | Proximal Hamstrings stretched at ischial origin | Gastrocnemius and Soleus slackened at ankle\""
+    },
+    {
+      "id": "dd-024",
+      "type": "flip",
+      "concept": "legs-and-ankles",
+      "drive_url": "https://docs.google.com/document/d/1gZ6H7ei-qTfpvMK7Zx0w0HQdZcL_SDd0tvM3HuwkFHQ/edit",
+      "cite": "Downward Dog Solved, Ankle dorsiflexion",
+      "front": "\"Press the heels toward the floor\": what happens in the lower leg?",
+      "back": "Co-contraction: tibialis anterior and the calves each about 25-35% MVIC; Achilles strain rises even if the angle barely changes.",
+      "x": "Downward Dog Solved: \"the tibialis anterior contracts (25%–35% MVIC) to pull the foot into dorsiflexion, while the triceps surae complex (gastrocnemius/soleus) reacts with resistive isometric force (25%–35% MVIC) ... generates high tensile strain across the Achilles tendon without significantly changing joint angle\""
+    },
+    {
+      "id": "dd-025",
+      "type": "flip",
+      "concept": "strength-and-inversion",
+      "drive_url": "https://docs.google.com/document/d/1gZ6H7ei-qTfpvMK7Zx0w0HQdZcL_SDd0tvM3HuwkFHQ/edit",
+      "cite": "Downward Dog Solved, Claim 8.11; Chopp-Hurley 2018 & Ni 2014, moderate",
+      "front": "Does Down Dog build upper-body strength?",
+      "back": "Qualified: muscle activity is 15-35% MVIC, below the 60% strength threshold. It works as an endurance stimulus.",
+      "x": "Downward Dog Solved: \"Peak muscle activation ranges from 15% to 35% MVIC, which falls below the ... MVIC threshold required for muscular hypertrophy/maximum strength gains, functioning instead as a muscular endurance stimulus\""
+    },
+    {
+      "id": "dd-026",
+      "type": "flip",
+      "concept": "strength-and-inversion",
+      "drive_url": "https://docs.google.com/document/d/1gZ6H7ei-qTfpvMK7Zx0w0HQdZcL_SDd0tvM3HuwkFHQ/edit",
+      "cite": "Downward Dog Solved, Training adaptations",
+      "front": "8-12 weeks of yoga with repeated Down Dogs: effect on push-ups?",
+      "back": "Max push-up performance up 15-25%.",
+      "x": "Downward Dog Solved: \"Max push-up test performance increases by 15% to 25%\""
+    },
+    {
+      "id": "dd-027",
+      "type": "flip",
+      "concept": "strength-and-inversion",
+      "drive_url": "https://docs.google.com/document/d/1gZ6H7ei-qTfpvMK7Zx0w0HQdZcL_SDd0tvM3HuwkFHQ/edit",
+      "cite": "Downward Dog Solved, Training adaptations",
+      "front": "Why does Down Dog do little for bone density?",
+      "back": "Static load of about 0.5-0.6 BW per arm sits below the osteogenic threshold (>1.0-2.0 BW dynamic).",
+      "x": "Downward Dog Solved: \"Because Downward-Facing Dog imposes static loads of ~0.5–0.6 BW per upper extremity without dynamic high-impact shock, force magnitude falls below the classic osteogenic adaptation threshold (>1.0–2.0 BW dynamic load)\""
+    },
+    {
+      "id": "dd-028",
+      "type": "flip",
+      "concept": "strength-and-inversion",
+      "drive_url": "https://docs.google.com/document/d/1gZ6H7ei-qTfpvMK7Zx0w0HQdZcL_SDd0tvM3HuwkFHQ/edit",
+      "cite": "Downward Dog Solved, Posterior weight shift",
+      "front": "Shifting weight back toward the feet in Down Dog: effect on the upper-body stimulus?",
+      "back": "Anterior deltoid and triceps activity drops 20-40%, lowering the training stimulus.",
+      "x": "Downward Dog Solved: \"anterior deltoid and triceps brachii activation decreases by 20% to 40%. Consequently, executing Downward-Facing Dog with an exaggerated posterior load shift lowers the neuromuscular overload stimulus on the upper body\""
+    },
+    {
+      "id": "dd-029",
+      "type": "flip",
+      "concept": "strength-and-inversion",
+      "drive_url": "https://docs.google.com/document/d/1gZ6H7ei-qTfpvMK7Zx0w0HQdZcL_SDd0tvM3HuwkFHQ/edit",
+      "cite": "Downward Dog Solved, Head-below-heart; Jasien 2015, strong",
+      "front": "Down Dog and eye pressure (IOP)?",
+      "back": "Healthy eyes rose from about 16.6 to 28.8 mmHg at 2 minutes, the largest spike of four poses; back to baseline within 2 minutes seated.",
+      "x": "Downward Dog Solved: \"Downward-Facing Dog elicited the largest IOP spike among all four evaluated poses ... IOP returned to baseline seated values within 2 minutes of returning to an upright seated posture\""
+    },
+    {
+      "id": "dd-030",
+      "type": "flip",
+      "concept": "strength-and-inversion",
+      "drive_url": "https://docs.google.com/document/d/1gZ6H7ei-qTfpvMK7Zx0w0HQdZcL_SDd0tvM3HuwkFHQ/edit",
+      "cite": "Downward Dog Solved, Systemic hemodynamics",
+      "front": "Down Dog holds: blood pressure and heart rate?",
+      "back": "Mean arterial pressure up 5-10 mmHg; heart rate unchanged or down 2-5 bpm.",
+      "x": "Downward Dog Solved: \"Systemic Mean Arterial Pressure (MAP) undergoes a mild, transient elevation of +5 mmHg to +10 mmHg, while Heart Rate (HR) remains unchanged or exhibits a slight compensatory reduction of -2 to -5 bpm\""
+    },
+    {
+      "id": "dd-031",
+      "type": "flip",
+      "concept": "strength-and-inversion",
+      "drive_url": "https://docs.google.com/document/d/1gZ6H7ei-qTfpvMK7Zx0w0HQdZcL_SDd0tvM3HuwkFHQ/edit",
+      "cite": "Downward Dog Solved, Special populations",
+      "front": "Down Dog in pregnancy (2nd and 3rd trimester)?",
+      "back": "Short holds (<30 s) generally tolerated; a widened stance is mandatory; prolonged holds contraindicated.",
+      "x": "Downward Dog Solved: \"short holds (<30 seconds) in modified Downward-Facing Dog are generally tolerated by healthy pregnant women without adverse changes in fetal heart rate. However, a widened stance is mandatory to prevent abdominal compression, and prolonged holds are contraindicated\""
+    },
+    {
+      "id": "dd-032",
+      "type": "flip",
+      "concept": "strength-and-inversion",
+      "drive_url": "https://docs.google.com/document/d/1gZ6H7ei-qTfpvMK7Zx0w0HQdZcL_SDd0tvM3HuwkFHQ/edit",
+      "cite": "Downward Dog Solved, Special populations",
+      "front": "Down Dog and BPPV?",
+      "back": "It can trigger intense vertigo and nystagmus.",
+      "x": "Downward Dog Solved: \"In patients with Benign Paroxysmal Positional Vertigo (BPPV), Downward-Facing Dog can trigger acute canalithiasis displacement, causing intense vertigo and nystagmus\""
+    },
+    {
+      "id": "dd-033",
+      "type": "flip",
+      "concept": "strength-and-inversion",
+      "drive_url": "https://docs.google.com/document/d/1gZ6H7ei-qTfpvMK7Zx0w0HQdZcL_SDd0tvM3HuwkFHQ/edit",
+      "cite": "Downward Dog Solved, Special populations",
+      "front": "In which acute conditions is Down Dog contraindicated?",
+      "back": "Rotator cuff tendinopathy, subacromial bursitis, dorsal wrist impingement, active carpal tunnel syndrome.",
+      "x": "Downward Dog Solved: \"Downward-Facing Dog is contraindicated during acute phases of rotator cuff tendinopathy, subacromial bursitis, dorsal wrist impingement, and active carpal tunnel syndrome\""
+    }
+  ]
+}

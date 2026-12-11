@@ -1,0 +1,338 @@
+{
+  "id": "lunge",
+  "title": "Lunge (Solved)",
+  "version": 1,
+  "source_url": "https://docs.google.com/document/d/1CCZfPLNlmlTyg3-34iNPLx6se4gmNWQKaXjqjg2Alds/edit",
+  "concepts": [
+    {
+      "id": "lunge-shapes-and-planes",
+      "label": "Lunge shapes and planes"
+    },
+    {
+      "id": "lunge-variables",
+      "label": "Lunge variables"
+    },
+    {
+      "id": "lunge-emg-and-load",
+      "label": "Lunge EMG and load"
+    },
+    {
+      "id": "yoga-lunge-vs-split-squat",
+      "label": "Yoga lunge vs split squat"
+    },
+    {
+      "id": "isometric-dose",
+      "label": "Isometric dose"
+    },
+    {
+      "id": "pelvic-tilt-and-range",
+      "label": "Pelvic tilt and range"
+    },
+    {
+      "id": "lunge-modifications",
+      "label": "Lunge modifications"
+    }
+  ],
+  "cards": [
+    {
+      "id": "lu-001",
+      "type": "flip",
+      "concept": "lunge-shapes-and-planes",
+      "drive_url": "https://docs.google.com/document/d/1CCZfPLNlmlTyg3-34iNPLx6se4gmNWQKaXjqjg2Alds/edit",
+      "cite": "Lunge Solved, Frontal vs sagittal loading",
+      "front": "Crescent Lunge vs Warrior II: main plane of load?",
+      "back": "Crescent: sagittal. Warrior II: frontal (a multi-planar posture).",
+      "x": "Lunge Solved: \"while Crescent Lunge acts as a sagittal-plane posture dominated by anterior-posterior force vectors, Warrior II operates as a multi-planar posture that challenges frontal-plane hip abductor-adductor torque production and lateral knee stability\""
+    },
+    {
+      "id": "lu-002",
+      "type": "flip",
+      "concept": "lunge-shapes-and-planes",
+      "drive_url": "https://docs.google.com/document/d/1CCZfPLNlmlTyg3-34iNPLx6se4gmNWQKaXjqjg2Alds/edit",
+      "cite": "Lunge Solved, Frontal vs sagittal loading; Salem 2013, Liu 2021",
+      "front": "Warrior II: how big are the lead hip adductor and trailing knee adductor moments compared with walking?",
+      "back": "Lead hip adductor about four times gait peak; trailing knee adductor 267% higher than walking.",
+      "x": "Lunge Solved: \"the lead limb in Warrior II experiences a large hip adductor JMOF ... which is approximately four times greater than the peak hip adductor moment generated during self-selected gait ... a knee adductor JMOF ...—representing a 267% increase over walking values\""
+    },
+    {
+      "id": "lu-003",
+      "type": "flip",
+      "concept": "lunge-shapes-and-planes",
+      "drive_url": "https://docs.google.com/document/d/1CCZfPLNlmlTyg3-34iNPLx6se4gmNWQKaXjqjg2Alds/edit",
+      "cite": "Lunge Solved, Posture definitions",
+      "front": "Why does Warrior I stress the SI joint and lumbar spine?",
+      "back": "The turned-out back foot demands trailing hip extension, abduction and external rotation while the pelvis turns forward, creating torsion.",
+      "x": "Lunge Solved: \"This foot placement demands a combination of trailing hip extension ..., abduction ..., and external rotation ..., while the pelvis attempts to rotate anteriorly toward the front of the mat, generating multi-planar torsion across the sacroiliac joint and lumbar segments\""
+    },
+    {
+      "id": "lu-004",
+      "type": "flip",
+      "concept": "lunge-shapes-and-planes",
+      "drive_url": "https://docs.google.com/document/d/1CCZfPLNlmlTyg3-34iNPLx6se4gmNWQKaXjqjg2Alds/edit",
+      "cite": "Lunge Solved, Structural variations",
+      "front": "Back knee down vs lifted: what changes for the back-leg quadriceps?",
+      "back": "Lifted needs sustained isometric quads to resist knee bending from hip-flexor tension; knee down removes that demand.",
+      "x": "Lunge Solved: \"Grounding the back knee (Low Lunge) removes the requirement for active trailing knee extension ... Lifting the back knee into structural extension (Crescent Lunge, Warrior I, Warrior II) requires sustained isometric quadriceps contraction to resist knee flexion moments caused by the passive tension of the lengthened hip flexors\""
+    },
+    {
+      "id": "lu-005",
+      "type": "flip",
+      "concept": "lunge-shapes-and-planes",
+      "drive_url": "https://docs.google.com/document/d/1CCZfPLNlmlTyg3-34iNPLx6se4gmNWQKaXjqjg2Alds/edit",
+      "cite": "Lunge Solved, Muscle operating lengths",
+      "front": "Trailing rectus femoris in Crescent Lunge and Warrior I: what state is it in?",
+      "back": "Dual-lengthened (hip and knee extended): high passive tension plus an active lengthened contraction.",
+      "x": "Lunge Solved: \"the rectus femoris is placed in a unique dual-lengthened state (hip extended, knee extended), generating high passive elastic tension combined with an active lengthened contraction\""
+    },
+    {
+      "id": "lu-006",
+      "type": "flip",
+      "concept": "lunge-variables",
+      "drive_url": "https://docs.google.com/document/d/1CCZfPLNlmlTyg3-34iNPLx6se4gmNWQKaXjqjg2Alds/edit",
+      "cite": "Lunge Solved, Structural variations",
+      "front": "Front knee forward of the ankle vs vertical shin: effect on knee and hip?",
+      "back": "Knee forward raises knee extensor demand and patellofemoral compression; a vertical shin shifts load to the hip extensors.",
+      "x": "Lunge Solved: \"This amplifies the net knee extensor JMOF and elevates patellofemoral joint compressive force. Maintaining a vertical tibia (knee directly above the ankle) shifts the mechanical load posteriorly, decreasing the knee extensor moment while increasing the lead hip extensor JMOF\""
+    },
+    {
+      "id": "lu-007",
+      "type": "flip",
+      "concept": "lunge-variables",
+      "drive_url": "https://docs.google.com/document/d/1CCZfPLNlmlTyg3-34iNPLx6se4gmNWQKaXjqjg2Alds/edit",
+      "cite": "Lunge Solved, Structural variations; Farrokhi 2008, high",
+      "front": "Leaning the torso forward over the front thigh: effect?",
+      "back": "More glute max and hamstrings; less patellofemoral compression.",
+      "x": "Lunge Solved: \"This kinematic shift increases lead gluteus maximus and hamstrings recruitment while decreasing patellofemoral compressive force\""
+    },
+    {
+      "id": "lu-008",
+      "type": "flip",
+      "concept": "lunge-variables",
+      "drive_url": "https://docs.google.com/document/d/1CCZfPLNlmlTyg3-34iNPLx6se4gmNWQKaXjqjg2Alds/edit",
+      "cite": "Lunge Solved, Structural variations",
+      "front": "Arms overhead in a lunge: effect?",
+      "back": "Raises the center of mass, increasing recruitment of erector spinae, rectus abdominis and lead glutes.",
+      "x": "Lunge Solved: \"This higher center of mass increases active recruitment of the lumbar erector spinae, rectus abdominis, and lead gluteals to maintain spinal stability\""
+    },
+    {
+      "id": "lu-009",
+      "type": "flip",
+      "concept": "lunge-emg-and-load",
+      "drive_url": "https://docs.google.com/document/d/1CCZfPLNlmlTyg3-34iNPLx6se4gmNWQKaXjqjg2Alds/edit",
+      "cite": "Lunge Solved, EMG evidence; Salem 2013, high",
+      "front": "Which standing pose placed the highest demand on the trailing hip flexors (Salem 2013)?",
+      "back": "Crescent Lunge.",
+      "x": "Lunge Solved: \"Crescent Lunge placed the highest demand on trailing hip flexors across all evaluated standing poses\""
+    },
+    {
+      "id": "lu-010",
+      "type": "flip",
+      "concept": "lunge-emg-and-load",
+      "drive_url": "https://docs.google.com/document/d/1CCZfPLNlmlTyg3-34iNPLx6se4gmNWQKaXjqjg2Alds/edit",
+      "cite": "Lunge Solved, Synthesis table (a); Liu 2021, high",
+      "front": "Highest vastus medialis and vastus lateralis readings across standing poses (Liu 2021)?",
+      "back": "VM: Warrior I trailing leg, 50.4% MVC. VL: Warrior II leading leg, 47.7% MVC.",
+      "x": "Lunge Solved: \"Trailing VM: Short, 50.4% MVC ... Lead VL: Long, 47.7% MVC Peak\""
+    },
+    {
+      "id": "lu-011",
+      "type": "flip",
+      "concept": "lunge-emg-and-load",
+      "drive_url": "https://docs.google.com/document/d/1CCZfPLNlmlTyg3-34iNPLx6se4gmNWQKaXjqjg2Alds/edit",
+      "cite": "Lunge Solved, Lead vs trail weight distribution",
+      "front": "Lead vs trailing leg weight share: Crescent/Low Lunge, Warrior I, Warrior II?",
+      "back": "Crescent/Low 60-70% lead; Warrior I 55-65%; Warrior II 50-60%.",
+      "x": "Lunge Solved: \"Crescent and Low Lunges: The lead limb bears 60% to 70% of total body mass ... Warrior I: Weight distribution shifts slightly posteriorly to 55%–65% on the lead leg ... Warrior II: ... 50%–60% on the lead leg\""
+    },
+    {
+      "id": "lu-012",
+      "type": "flip",
+      "concept": "lunge-emg-and-load",
+      "drive_url": "https://docs.google.com/document/d/1CCZfPLNlmlTyg3-34iNPLx6se4gmNWQKaXjqjg2Alds/edit",
+      "cite": "Lunge Solved, Bodyweight holds vs split squats",
+      "front": "Bodyweight lunge holds: typical quad and glute effort?",
+      "back": "Quads about 20-45% MVIC, glutes 12-25%: good for endurance and balance, below the threshold for maximal strength or tendon stiffness.",
+      "x": "Lunge Solved: \"the absolute mechanical effort in healthy young adults corresponds to approximately 20% to 45% MVIC for the quadriceps and 12% to 25% MVIC for the gluteals ... While this effort level can improve muscular endurance, local metabolic buffering, and balance, it sits below the force intensity threshold\""
+    },
+    {
+      "id": "lu-013",
+      "type": "flip",
+      "concept": "yoga-lunge-vs-split-squat",
+      "drive_url": "https://docs.google.com/document/d/1CCZfPLNlmlTyg3-34iNPLx6se4gmNWQKaXjqjg2Alds/edit",
+      "cite": "Lunge Solved, Resistance variations",
+      "front": "Bulgarian split squat: share of weight on the front leg?",
+      "back": "85-90% of total system weight.",
+      "x": "Lunge Solved: \"Elevating the trailing foot 30 to 40 cm on a bench unloads the rear leg, forcing the lead leg to support 85% to 90% of total system weight\""
+    },
+    {
+      "id": "lu-014",
+      "type": "flip",
+      "concept": "yoga-lunge-vs-split-squat",
+      "drive_url": "https://docs.google.com/document/d/1CCZfPLNlmlTyg3-34iNPLx6se4gmNWQKaXjqjg2Alds/edit",
+      "cite": "Lunge Solved, Resistance variations",
+      "front": "Reverse lunge vs forward lunge?",
+      "back": "Reverse reduces anterior tibial shear and patellofemoral stress; lead leg about 70-75% BW, driven by hip extension.",
+      "x": "Lunge Solved: \"This deceleration vector reduces anterior tibial shear and peak patellofemoral stress compared to forward lunges. Lead leg load is 70%–75% BW, with primary force production driven by hip extension\""
+    },
+    {
+      "id": "lu-015",
+      "type": "flip",
+      "concept": "yoga-lunge-vs-split-squat",
+      "drive_url": "https://docs.google.com/document/d/1CCZfPLNlmlTyg3-34iNPLx6se4gmNWQKaXjqjg2Alds/edit",
+      "cite": "Lunge Solved, Longitudinal evidence; Speirs 2016 RCT, high",
+      "front": "Speirs 2016: unilateral (rear-foot-elevated split squat) vs bilateral back squat training?",
+      "back": "No significant between-group differences in strength; equivalent sprint and agility gains.",
+      "x": "Lunge Solved: \"Results showed no significant between-group differences ... Both modalities produced equivalent enhancements in 40-meter sprint speed and change-of-direction agility\""
+    },
+    {
+      "id": "lu-016",
+      "type": "flip",
+      "concept": "yoga-lunge-vs-split-squat",
+      "drive_url": "https://docs.google.com/document/d/1CCZfPLNlmlTyg3-34iNPLx6se4gmNWQKaXjqjg2Alds/edit",
+      "cite": "Lunge Solved, Strength variables; Alizadeh 2023, high",
+      "front": "How do you push a yoga lunge past the 60% MVIC threshold?",
+      "back": "Add external resistance (dumbbells, kettlebells, bands).",
+      "x": "Lunge Solved: \"Integrating external loads—such as holding dumbbells, kettlebells, or applying elastic resistance bands around the knees/hips—increases absolute joint moments. Adding external resistance elevates neuromuscular recruitment past the 60% MVIC threshold\""
+    },
+    {
+      "id": "lu-017",
+      "type": "flip",
+      "concept": "isometric-dose",
+      "drive_url": "https://docs.google.com/document/d/1CCZfPLNlmlTyg3-34iNPLx6se4gmNWQKaXjqjg2Alds/edit",
+      "cite": "Lunge Solved, Isometric science; Oranchuk 2019 systematic review, high",
+      "front": "Oranchuk 2019: isometrics at long vs short muscle length?",
+      "back": "Long length gives more hypertrophy, more strength transfer across the range, and better dynamic performance.",
+      "x": "Lunge Solved: \"isometric training at long muscle lengths (LML) ... produces superior muscle hypertrophy, greater joint-angle transfer of strength across the full range of motion, and greater enhancements in dynamic performance compared to isometric training at short muscle lengths (SML)\""
+    },
+    {
+      "id": "lu-018",
+      "type": "flip",
+      "concept": "isometric-dose",
+      "drive_url": "https://docs.google.com/document/d/1CCZfPLNlmlTyg3-34iNPLx6se4gmNWQKaXjqjg2Alds/edit",
+      "cite": "Lunge Solved, Dose table (c); Bohm 2015 meta-analysis, high",
+      "front": "Dose for tendon stiffness (Bohm 2015)?",
+      "back": "70-80%+ MVC, 3-5 s ramps (20-30 s under tension), 4-5 sets, 3 days a week, 8-14 weeks.",
+      "x": "Lunge Solved: \"Tendon Stiffness | ≥70%–80% MVC | 3–5s ramps (20–30s TUT) | 4–5 sets | 3 days per week | 8–14 weeks\""
+    },
+    {
+      "id": "lu-019",
+      "type": "flip",
+      "concept": "isometric-dose",
+      "drive_url": "https://docs.google.com/document/d/1CCZfPLNlmlTyg3-34iNPLx6se4gmNWQKaXjqjg2Alds/edit",
+      "cite": "Lunge Solved, Isometric science; Bohm 2015, high",
+      "front": "Do long, low-intensity isometric holds change tendon stiffness?",
+      "back": "No, regardless of hold duration.",
+      "x": "Lunge Solved: \"Low-intensity isometric holds ...—regardless of hold duration—fail to elicit significant changes in tendon stiffness or morphology\""
+    },
+    {
+      "id": "lu-020",
+      "type": "flip",
+      "concept": "isometric-dose",
+      "drive_url": "https://docs.google.com/document/d/1CCZfPLNlmlTyg3-34iNPLx6se4gmNWQKaXjqjg2Alds/edit",
+      "cite": "Lunge Solved, Intent-driven isometrics; Thomas 2018, moderate",
+      "front": "The \"scissoring\" action in a lunge: what is it and what does it do?",
+      "back": "Pull the front foot back and push the back foot forward without moving; raises recruitment up to 50-65% MVIC.",
+      "x": "Lunge Solved: \"the practitioner intentionally pulls the lead foot backward against the sticky mat while pushing the trailing foot forward, without allowing movement ... increasing sEMG muscle recruitment from baseline bodyweight levels ... up to 50%–65% MVIC\""
+    },
+    {
+      "id": "lu-021",
+      "type": "flip",
+      "concept": "isometric-dose",
+      "drive_url": "https://docs.google.com/document/d/1CCZfPLNlmlTyg3-34iNPLx6se4gmNWQKaXjqjg2Alds/edit",
+      "cite": "Lunge Solved, Intent-driven isometrics",
+      "front": "Warrior II \"pull the heels toward each other\": what does it engage?",
+      "back": "Lead adductor magnus and trailing gluteus medius.",
+      "x": "Lunge Solved: \"In Warrior II, actively pulling the heels toward one another engages the lead adductor magnus and trailing gluteus medius, increasing frontal-plane torque without external load\""
+    },
+    {
+      "id": "lu-022",
+      "type": "flip",
+      "concept": "pelvic-tilt-and-range",
+      "drive_url": "https://docs.google.com/document/d/1CCZfPLNlmlTyg3-34iNPLx6se4gmNWQKaXjqjg2Alds/edit",
+      "cite": "Lunge Solved, Pelvic kinematics",
+      "front": "Cueing a posterior pelvic tilt in a lunge: effects?",
+      "back": "Maximal stretch on the trailing hip flexors, a stabler SI joint, less L5-S1 shear, more glute max.",
+      "x": "Lunge Solved: \"placing the trailing hip flexors into a maximal passive-plus-active stretch. PPT stabilizes the sacroiliac joint, reduces anterior shear at the L5-S1 lumbar segment, and increases lead and trailing gluteus maximus sEMG activation\""
+    },
+    {
+      "id": "lu-023",
+      "type": "flip",
+      "concept": "pelvic-tilt-and-range",
+      "drive_url": "https://docs.google.com/document/d/1CCZfPLNlmlTyg3-34iNPLx6se4gmNWQKaXjqjg2Alds/edit",
+      "cite": "Lunge Solved, Pelvic kinematics; Park 2024 randomized crossover, high",
+      "front": "Park 2024: hip flexor stretch with vs without posterior pelvic tilt?",
+      "back": "With the tilt, hip flexor passive resistance fell significantly more.",
+      "x": "Lunge Solved: \"The posterior pelvic tilt stretching technique demonstrated a statistically significant reduction in hip flexor passive resistance force ... compared to the conventional stretch\""
+    },
+    {
+      "id": "lu-024",
+      "type": "flip",
+      "concept": "pelvic-tilt-and-range",
+      "drive_url": "https://docs.google.com/document/d/1CCZfPLNlmlTyg3-34iNPLx6se4gmNWQKaXjqjg2Alds/edit",
+      "cite": "Lunge Solved, Range vs strength; Afonso 2021 meta-analysis, high",
+      "front": "Strength training vs stretching for range of motion (Afonso 2021)?",
+      "back": "No significant difference: full-range strength training improves range as much as stretching.",
+      "x": "Lunge Solved: \"The pooled meta-analysis demonstrated no significant differences between strength training and stretching in improving ROM\""
+    },
+    {
+      "id": "lu-025",
+      "type": "flip",
+      "concept": "pelvic-tilt-and-range",
+      "drive_url": "https://docs.google.com/document/d/1CCZfPLNlmlTyg3-34iNPLx6se4gmNWQKaXjqjg2Alds/edit",
+      "cite": "Lunge Solved, Range vs strength; Mortaş 2024 RCT, high",
+      "front": "Mortaş 2024: resistance training vs static stretching over 6 weeks?",
+      "back": "Same flexibility gains; resistance training also gave better isometric deadlift strength at 50% and 95% range.",
+      "x": "Lunge Solved: \"Both groups demonstrated identical, large-magnitude improvements in Sit-and-Reach flexibility ... However, the resistance training group achieved superior improvements in maximum isometric deadlift strength at 50% and 95% ROM\""
+    },
+    {
+      "id": "lu-026",
+      "type": "flip",
+      "concept": "lunge-modifications",
+      "drive_url": "https://docs.google.com/document/d/1CCZfPLNlmlTyg3-34iNPLx6se4gmNWQKaXjqjg2Alds/edit",
+      "cite": "Lunge Solved, Modifications; Escamilla 2022",
+      "front": "Lunges and anterior knee pain: modification and counter-argument?",
+      "back": "Lunge onto a 10 cm platform or limit knee bend; but don't avoid knee bending entirely: progress with sub-symptomatic exposure.",
+      "x": "Lunge Solved: \"lunging onto a 10 cm elevated platform or limiting knee flexion ... significantly reduces patellofemoral joint force and stress ... Progressive, sub-symptomatic exposure to knee flexion builds patellofemoral load tolerance and joint resilience\""
+    },
+    {
+      "id": "lu-027",
+      "type": "flip",
+      "concept": "lunge-modifications",
+      "drive_url": "https://docs.google.com/document/d/1CCZfPLNlmlTyg3-34iNPLx6se4gmNWQKaXjqjg2Alds/edit",
+      "cite": "Lunge Solved, Modifications",
+      "front": "Lunges with hip impingement or hip OA: modification?",
+      "back": "Shorten the stance, limit front hip flexion, and prefer Crescent Lunge over deep Warrior II.",
+      "x": "Lunge Solved: \"Shorten stance length, limit lead hip flexion ..., and maintain a sagittal pelvic orientation (Crescent Lunge) rather than deep frontal-plane abduction (Warrior II)\""
+    },
+    {
+      "id": "lu-028",
+      "type": "flip",
+      "concept": "lunge-modifications",
+      "drive_url": "https://docs.google.com/document/d/1CCZfPLNlmlTyg3-34iNPLx6se4gmNWQKaXjqjg2Alds/edit",
+      "cite": "Lunge Solved, Modifications",
+      "front": "Lunges with low back or SI pain: modification?",
+      "back": "Cue a posterior pelvic tilt and let the back knee bend slightly.",
+      "x": "Lunge Solved: \"Instruct a posterior pelvic tilt to maintain a neutral lumbar spine. Allow the trailing knee to flex slightly, reducing passive tension on the iliopsoas and decreasing lumbar extension moments\""
+    },
+    {
+      "id": "lu-029",
+      "type": "flip",
+      "concept": "lunge-modifications",
+      "drive_url": "https://docs.google.com/document/d/1CCZfPLNlmlTyg3-34iNPLx6se4gmNWQKaXjqjg2Alds/edit",
+      "cite": "Lunge Solved, Modifications",
+      "front": "Lunges in pregnancy (2nd and 3rd trimester): modification?",
+      "back": "Widen the base, shorten the stance, use blocks or a chair for balance.",
+      "x": "Lunge Solved: \"Widen the lateral base of support, shorten stance length, and utilize external support (blocks or chair contact) to maintain balance and avoid end-range joint strain\""
+    },
+    {
+      "id": "lu-030",
+      "type": "flip",
+      "concept": "lunge-modifications",
+      "drive_url": "https://docs.google.com/document/d/1CCZfPLNlmlTyg3-34iNPLx6se4gmNWQKaXjqjg2Alds/edit",
+      "cite": "Lunge Solved, Modifications; Salem 2013",
+      "front": "Lunges for older adults: what did Salem 2013 show?",
+      "back": "Chair support lets older adults safely generate lower-limb support moments.",
+      "x": "Lunge Solved: \"modifying standing yoga postures using chair support allows older adults to safely generate lower-extremity support moments\""
+    }
+  ]
+}
