@@ -181,6 +181,109 @@
           "label": "Lizard Lunge side bend"
         }
       ]
+    },
+    {
+      "id": "lower-back",
+      "notion": "Lower Back",
+      "title": "Lower Back (Solved)",
+      "version": 1,
+      "source_url": "https://docs.google.com/document/d/1JxeblHGwSkdhPF6kbswXOGN3yQl_lpzO8cd5j7MfirY/edit",
+      "concepts": [
+        {
+          "id": "locust-and-prone-hip-extension",
+          "label": "Locust and prone hip extension"
+        },
+        {
+          "id": "bridge",
+          "label": "Bridge"
+        },
+        {
+          "id": "pelvic-leveling-gmed-and-ql",
+          "label": "Pelvic leveling (GMed and QL)"
+        },
+        {
+          "id": "hip-work-for-back-pain",
+          "label": "Hip work for back pain"
+        },
+        {
+          "id": "side-plank-and-ql",
+          "label": "Side plank and QL"
+        },
+        {
+          "id": "reading-emg-numbers",
+          "label": "Reading EMG numbers"
+        }
+      ]
+    },
+    {
+      "id": "piriformis",
+      "notion": "Piriformis Syndrome",
+      "title": "Piriformis Syndrome (Solved)",
+      "version": 1,
+      "source_url": "https://docs.google.com/document/d/1Pocj0Jigyzwo5auO31lx-0npKKUmGuWRFicRP5-yVl0/edit",
+      "concepts": [
+        {
+          "id": "sciatic-nerve-anatomy",
+          "label": "Sciatic nerve anatomy"
+        },
+        {
+          "id": "diagnosis-and-tests",
+          "label": "Diagnosis and tests"
+        },
+        {
+          "id": "treatment-evidence",
+          "label": "Treatment evidence"
+        },
+        {
+          "id": "gaps-in-the-research",
+          "label": "Gaps in the research"
+        }
+      ]
+    },
+    {
+      "id": "wrist",
+      "notion": "Wrist",
+      "title": "Wrist (Solved)",
+      "version": 1,
+      "source_url": "https://docs.google.com/document/d/1YANiSWwX-jQGYR72UcciKiVsrm66aiIVBrYn97H_nbg/edit",
+      "concepts": [
+        {
+          "id": "teaching-the-wrist",
+          "label": "Teaching the wrist"
+        },
+        {
+          "id": "carpal-tunnel",
+          "label": "Carpal tunnel"
+        },
+        {
+          "id": "scaphoid-fracture",
+          "label": "Scaphoid fracture"
+        },
+        {
+          "id": "scapholunate-instability",
+          "label": "Scapholunate instability"
+        },
+        {
+          "id": "de-quervain-s",
+          "label": "De Quervain's"
+        },
+        {
+          "id": "tfcc",
+          "label": "TFCC"
+        },
+        {
+          "id": "ganglion-cysts",
+          "label": "Ganglion cysts"
+        },
+        {
+          "id": "intersection-syndromes",
+          "label": "Intersection syndromes"
+        },
+        {
+          "id": "care-and-rehab",
+          "label": "Care and rehab"
+        }
+      ]
     }
   ],
   "speech": {

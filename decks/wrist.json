@@ -1,0 +1,436 @@
+{
+  "id": "wrist",
+  "title": "Wrist (Solved)",
+  "version": 1,
+  "source_url": "https://docs.google.com/document/d/1YANiSWwX-jQGYR72UcciKiVsrm66aiIVBrYn97H_nbg/edit",
+  "concepts": [
+    {
+      "id": "teaching-the-wrist",
+      "label": "Teaching the wrist"
+    },
+    {
+      "id": "carpal-tunnel",
+      "label": "Carpal tunnel"
+    },
+    {
+      "id": "scaphoid-fracture",
+      "label": "Scaphoid fracture"
+    },
+    {
+      "id": "scapholunate-instability",
+      "label": "Scapholunate instability"
+    },
+    {
+      "id": "de-quervain-s",
+      "label": "De Quervain's"
+    },
+    {
+      "id": "tfcc",
+      "label": "TFCC"
+    },
+    {
+      "id": "ganglion-cysts",
+      "label": "Ganglion cysts"
+    },
+    {
+      "id": "intersection-syndromes",
+      "label": "Intersection syndromes"
+    },
+    {
+      "id": "care-and-rehab",
+      "label": "Care and rehab"
+    }
+  ],
+  "cards": [
+    {
+      "id": "wr-001",
+      "type": "flip",
+      "concept": "teaching-the-wrist",
+      "drive_url": "https://docs.google.com/document/d/1YANiSWwX-jQGYR72UcciKiVsrm66aiIVBrYn97H_nbg/edit",
+      "cite": "Wrist Solved, What this means for teaching; Gelberman 1981",
+      "front": "Which wrist position makes carpal tunnel pressure climb in yoga?",
+      "back": "Loaded wrist extension. Plank, Downward Dog and arm balances combine extension and fingertip loading.",
+      "x": "Wrist Solved: \"Loaded wrist extension is where carpal tunnel pressure climbs ... Plank, Downward Dog, and arm balances combine both\""
+    },
+    {
+      "id": "wr-002",
+      "type": "flip",
+      "concept": "teaching-the-wrist",
+      "drive_url": "https://docs.google.com/document/d/1YANiSWwX-jQGYR72UcciKiVsrm66aiIVBrYn97H_nbg/edit",
+      "cite": "Wrist Solved, What this means for teaching",
+      "front": "Student gets numbness or tingling in thumb, index or middle finger in Plank or Down Dog. What can you offer?",
+      "back": "Fists, forearms, a wedge, or a more neutral wrist, plus a referral to a clinician for diagnosis.",
+      "x": "Wrist Solved: \"A student who gets numbness or tingling in the thumb, index, or middle finger in these poses can be offered fists, forearms, a wedge, or a more neutral wrist, plus a referral to a clinician for diagnosis\""
+    },
+    {
+      "id": "wr-003",
+      "type": "flip",
+      "concept": "teaching-the-wrist",
+      "drive_url": "https://docs.google.com/document/d/1YANiSWwX-jQGYR72UcciKiVsrm66aiIVBrYn97H_nbg/edit",
+      "cite": "Wrist Solved, What this means for teaching; StatPearls scaphoid",
+      "front": "Thumb-side wrist pain after a fall onto the hand: why does it need a medical check even if it feels like a sprain?",
+      "back": "Up to 25% of scaphoid fractures do not show on the first X-ray, and missed fractures risk nonunion.",
+      "x": "Wrist Solved: \"Thumb-side wrist pain after a fall onto the hand needs a medical check even when it feels like a sprain: up to 25% of scaphoid fractures do not show on the first X-ray, and missed fractures risk nonunion\""
+    },
+    {
+      "id": "wr-004",
+      "type": "flip",
+      "concept": "teaching-the-wrist",
+      "drive_url": "https://docs.google.com/document/d/1YANiSWwX-jQGYR72UcciKiVsrm66aiIVBrYn97H_nbg/edit",
+      "cite": "Wrist Solved, What this means for teaching; Cochrane",
+      "front": "Do wrist flows or nerve-glide sequences treat carpal tunnel syndrome?",
+      "back": "That claim goes past the evidence: exercise and mobilisation evidence is very low quality; night splints only low certainty.",
+      "x": "Wrist Solved: \"Claims that wrist flows or nerve-glide sequences treat carpal tunnel syndrome go past the evidence: a Cochrane review rates the evidence for exercise and mobilisation as very low quality, and night splints have only low-certainty support\""
+    },
+    {
+      "id": "wr-005",
+      "type": "flip",
+      "concept": "teaching-the-wrist",
+      "drive_url": "https://docs.google.com/document/d/1YANiSWwX-jQGYR72UcciKiVsrm66aiIVBrYn97H_nbg/edit",
+      "cite": "Wrist Solved, What this means for teaching; Wipperman 2016",
+      "front": "Yoga vs wrist splint for carpal tunnel: what did the one trial find?",
+      "back": "In 42 people, yoga reduced CTS pain at eight weeks more than a splint. A single small study.",
+      "x": "Wrist Solved: \"One trial of 42 people found a yoga program reduced CTS pain at eight weeks more than wearing a wrist splint; it is a single small study\""
+    },
+    {
+      "id": "wr-006",
+      "type": "flip",
+      "concept": "carpal-tunnel",
+      "drive_url": "https://docs.google.com/document/d/1YANiSWwX-jQGYR72UcciKiVsrm66aiIVBrYn97H_nbg/edit",
+      "cite": "Wrist Solved, Carpal Tunnel Syndrome; Gelberman 1981",
+      "front": "Carpal tunnel pressure in healthy wrists: neutral vs full flexion or extension?",
+      "back": "About 2.5 mmHg neutral, rising to about 30 mmHg in full flexion or extension.",
+      "x": "Wrist Solved: \"In healthy controls, carpal canal pressure measured 2.5 mmHg with the wrist neutral and rose to about 30 mmHg in full flexion or extension\""
+    },
+    {
+      "id": "wr-007",
+      "type": "flip",
+      "concept": "carpal-tunnel",
+      "drive_url": "https://docs.google.com/document/d/1YANiSWwX-jQGYR72UcciKiVsrm66aiIVBrYn97H_nbg/edit",
+      "cite": "Wrist Solved, Carpal Tunnel Syndrome; Gelberman 1981",
+      "front": "Carpal tunnel pressure in people with CTS: neutral vs 90° extension?",
+      "back": "About 32 mmHg neutral, reaching 110 mmHg at 90° extension (94 at 90° flexion).",
+      "x": "Wrist Solved: \"in people with CTS it averaged 32 mmHg in neutral and reached 94 mmHg at 90° flexion and 110 mmHg at 90° extension\""
+    },
+    {
+      "id": "wr-008",
+      "type": "flip",
+      "concept": "carpal-tunnel",
+      "drive_url": "https://docs.google.com/document/d/1YANiSWwX-jQGYR72UcciKiVsrm66aiIVBrYn97H_nbg/edit",
+      "cite": "Wrist Solved, Carpal Tunnel Syndrome",
+      "front": "Where are CTS symptoms felt?",
+      "back": "Thumb, index and middle fingers, and the radial half of the ring finger. Thenar weakness in advanced cases.",
+      "x": "Wrist Solved: \"paresthesias, burning pain, and numbness along the sensory distribution of the median nerve (thumb, index, and middle fingers, and the radial half of the ring finger). In advanced cases the thenar muscles weaken\""
+    },
+    {
+      "id": "wr-009",
+      "type": "flip",
+      "concept": "carpal-tunnel",
+      "drive_url": "https://docs.google.com/document/d/1YANiSWwX-jQGYR72UcciKiVsrm66aiIVBrYn97H_nbg/edit",
+      "cite": "Wrist Solved, Targeted Immobilization; NIOSH study",
+      "front": "Which wrist position gives the lowest carpal tunnel pressure?",
+      "back": "Near neutral (about 2° extension and 2° ulnar deviation), not the 20-30° extension of many off-the-shelf splints.",
+      "x": "Wrist Solved: \"Carpal tunnel pressure is lowest near neutral (about 2° extension and 2° ulnar deviation in one study, compared with the 20° to 30° extension of many off-the-shelf splints)\""
+    },
+    {
+      "id": "wr-010",
+      "type": "flip",
+      "concept": "carpal-tunnel",
+      "drive_url": "https://docs.google.com/document/d/1YANiSWwX-jQGYR72UcciKiVsrm66aiIVBrYn97H_nbg/edit",
+      "cite": "Wrist Solved, Ergonomic Workstation Modification; NIOSH study",
+      "front": "What did fingertip loading do to carpal tunnel pressure?",
+      "back": "Raised it in every wrist posture tested.",
+      "x": "Wrist Solved: \"fingertip loading raised carpal tunnel pressure in every wrist posture tested in one study\""
+    },
+    {
+      "id": "wr-011",
+      "type": "flip",
+      "concept": "carpal-tunnel",
+      "drive_url": "https://docs.google.com/document/d/1YANiSWwX-jQGYR72UcciKiVsrm66aiIVBrYn97H_nbg/edit",
+      "cite": "Wrist Solved, Pharmacological Management; Wipperman 2016",
+      "front": "Are NSAIDs effective for carpal tunnel syndrome?",
+      "back": "No.",
+      "x": "Wrist Solved: \"For CTS, NSAIDs are not an effective treatment\""
+    },
+    {
+      "id": "wr-012",
+      "type": "flip",
+      "concept": "carpal-tunnel",
+      "drive_url": "https://docs.google.com/document/d/1YANiSWwX-jQGYR72UcciKiVsrm66aiIVBrYn97H_nbg/edit",
+      "cite": "Wrist Solved, Targeted Injections; Palmbergen 2025",
+      "front": "DISTRICTS trial (934 adults): surgery-first vs injection-first for CTS, recovered at 18 months?",
+      "back": "61% with surgery first vs 45% with injection first.",
+      "x": "Wrist Solved: \"In the DISTRICTS trial (934 adults), 61% of those who started with surgery had recovered at 18 months, compared with 45% of those who started with an injection\""
+    },
+    {
+      "id": "wr-013",
+      "type": "flip",
+      "concept": "carpal-tunnel",
+      "drive_url": "https://docs.google.com/document/d/1YANiSWwX-jQGYR72UcciKiVsrm66aiIVBrYn97H_nbg/edit",
+      "cite": "Wrist Solved, Nerve-Gliding Exercises; Coppieters & Butler 2008",
+      "front": "Nerve gliding: sliders vs tensioners?",
+      "back": "Sliders gave larger nerve excursion (~12.6 mm) under lower strain than tensioners (~6.1 mm, higher strain). Measured in cadavers.",
+      "x": "Wrist Solved: \"sliding techniques ... induce larger nerve excursions (~12.6 mm at the wrist) under lower intraneural strain compared to tensioning techniques (~6.1 mm excursion under elevated strain; strain at the wrist 0.8% versus 6.8%, measured in cadavers)\""
+    },
+    {
+      "id": "wr-014",
+      "type": "flip",
+      "concept": "scaphoid-fracture",
+      "drive_url": "https://docs.google.com/document/d/1YANiSWwX-jQGYR72UcciKiVsrm66aiIVBrYn97H_nbg/edit",
+      "cite": "Wrist Solved, Scaphoid Fractures; StatPearls",
+      "front": "How common are scaphoid fractures among carpal fractures?",
+      "back": "60% to 70%: the most frequently injured carpal bone.",
+      "x": "Wrist Solved: \"Accounting for 60% to 70% of all carpal bone fractures, the scaphoid is the most frequently injured carpal bone\""
+    },
+    {
+      "id": "wr-015",
+      "type": "flip",
+      "concept": "scaphoid-fracture",
+      "drive_url": "https://docs.google.com/document/d/1YANiSWwX-jQGYR72UcciKiVsrm66aiIVBrYn97H_nbg/edit",
+      "cite": "Wrist Solved, Scaphoid Fractures; StatPearls",
+      "front": "Main mechanism of a scaphoid fracture?",
+      "back": "Axial compression on a hyperextended, radially deviated wrist, driving the waist against the dorsal rim of the radius.",
+      "x": "Wrist Solved: \"axial compression forced upon a hyperextended and radially deviated wrist, driving the scaphoid waist against the sharp dorsal rim of the radius\""
+    },
+    {
+      "id": "wr-016",
+      "type": "flip",
+      "concept": "scaphoid-fracture",
+      "drive_url": "https://docs.google.com/document/d/1YANiSWwX-jQGYR72UcciKiVsrm66aiIVBrYn97H_nbg/edit",
+      "cite": "Wrist Solved, Scaphoid Fractures; StatPearls",
+      "front": "Scaphoid tenderness landmarks: waist, distal pole, proximal pole?",
+      "back": "Waist: anatomical snuffbox. Distal pole: volar scaphoid tubercle. Proximal pole: just distal to Lister's tubercle.",
+      "x": "Wrist Solved: \"the anatomical snuffbox for waist fractures, the volar scaphoid tubercle for distal pole fractures, or immediately distal to Lister's tubercle for proximal pole fractures\""
+    },
+    {
+      "id": "wr-017",
+      "type": "flip",
+      "concept": "scaphoid-fracture",
+      "drive_url": "https://docs.google.com/document/d/1YANiSWwX-jQGYR72UcciKiVsrm66aiIVBrYn97H_nbg/edit",
+      "cite": "Wrist Solved, Scaphoid Fractures; StatPearls",
+      "front": "Why is the proximal scaphoid at risk of avascular necrosis?",
+      "back": "Blood flows retrograde from the dorsal radial artery branch entering near the waist; a waist or proximal fracture cuts off the proximal fragment.",
+      "x": "Wrist Solved: \"Blood supply to the scaphoid relies on a retrograde intraosseous flow originating predominantly from the dorsal carpal branch of the radial artery ... Transverse fractures across the scaphoid waist or proximal pole sever this retrograde supply, isolating the proximal fragment\""
+    },
+    {
+      "id": "wr-018",
+      "type": "flip",
+      "concept": "scaphoid-fracture",
+      "drive_url": "https://docs.google.com/document/d/1YANiSWwX-jQGYR72UcciKiVsrm66aiIVBrYn97H_nbg/edit",
+      "cite": "Wrist Solved, Targeted Immobilization; StatPearls",
+      "front": "Scaphoid healing times: distal, waist, proximal?",
+      "back": "6-8 weeks distal, 8-12 weeks waist, 12-24 weeks proximal.",
+      "x": "Wrist Solved: \"union is expected in 6 to 8 weeks distally, 8 to 12 weeks at the waist, and 12 to 24 weeks proximally\""
+    },
+    {
+      "id": "wr-019",
+      "type": "flip",
+      "concept": "scaphoid-fracture",
+      "drive_url": "https://docs.google.com/document/d/1YANiSWwX-jQGYR72UcciKiVsrm66aiIVBrYn97H_nbg/edit",
+      "cite": "Wrist Solved, Targeted Immobilization; Dias 2020 SWIFFT",
+      "front": "SWIFFT trial (439 adults), waist fractures displaced 2 mm or less: early surgery vs cast?",
+      "back": "No difference in pain and function at 52 weeks; surgery had more potentially serious complications (14% vs 1%).",
+      "x": "Wrist Solved: \"found no difference in wrist pain and function at 52 weeks between early surgery and casting with fixation only for confirmed nonunion, and surgery carried more potentially serious complications (14% vs 1%)\""
+    },
+    {
+      "id": "wr-020",
+      "type": "flip",
+      "concept": "scapholunate-instability",
+      "drive_url": "https://docs.google.com/document/d/1YANiSWwX-jQGYR72UcciKiVsrm66aiIVBrYn97H_nbg/edit",
+      "cite": "Wrist Solved, Wrist Sprains; Orthobullets",
+      "front": "Which ligament is the main intrinsic stabilizer between scaphoid and lunate, and which band is strongest?",
+      "back": "The scapholunate interosseous ligament (SLIL); its thick dorsal band.",
+      "x": "Wrist Solved: \"the Scapholunate Interosseous Ligament (SLIL) complex, which serves as the primary intrinsic stabilizer between the scaphoid and lunate ... the thick dorsal band providing the main constraint\""
+    },
+    {
+      "id": "wr-021",
+      "type": "flip",
+      "concept": "scapholunate-instability",
+      "drive_url": "https://docs.google.com/document/d/1YANiSWwX-jQGYR72UcciKiVsrm66aiIVBrYn97H_nbg/edit",
+      "cite": "Wrist Solved, Wrist Sprains; Orthobullets",
+      "front": "Mechanism of SLIL disruption?",
+      "back": "Wrist hyperextension, ulnar deviation and carpal supination.",
+      "x": "Wrist Solved: \"SLIL disruption typically results from wrist hyperextension, ulnar deviation, and carpal supination\""
+    },
+    {
+      "id": "wr-022",
+      "type": "flip",
+      "concept": "scapholunate-instability",
+      "drive_url": "https://docs.google.com/document/d/1YANiSWwX-jQGYR72UcciKiVsrm66aiIVBrYn97H_nbg/edit",
+      "cite": "Wrist Solved, Wrist Sprains; Orthobullets",
+      "front": "Scapholunate dissociation: what do the scaphoid and lunate do?",
+      "back": "The scaphoid tilts into palmar flexion; the lunate, still tied to the triquetrum, tilts into extension (DISI).",
+      "x": "Wrist Solved: \"the scaphoid defaults to its natural inclination toward palmar flexion, while the lunate, still attached to the triquetrum, tilts into extension. This divergent posturing manifests radiologically as a Dorsal Intercalated Segment Instability (DISI) pattern\""
+    },
+    {
+      "id": "wr-023",
+      "type": "flip",
+      "concept": "scapholunate-instability",
+      "drive_url": "https://docs.google.com/document/d/1YANiSWwX-jQGYR72UcciKiVsrm66aiIVBrYn97H_nbg/edit",
+      "cite": "Wrist Solved, Summary table; StatPearls wrist instability",
+      "front": "Symptoms of scapholunate instability that a yoga teacher might hear?",
+      "back": "Painful clunking, weak grip, a sense of giving way, pain in the push-up position.",
+      "x": "Wrist Solved: \"Painful clunking, weak grip, a sense of giving way, pain in the push-up position\""
+    },
+    {
+      "id": "wr-024",
+      "type": "flip",
+      "concept": "scapholunate-instability",
+      "drive_url": "https://docs.google.com/document/d/1YANiSWwX-jQGYR72UcciKiVsrm66aiIVBrYn97H_nbg/edit",
+      "cite": "Wrist Solved, Distal Radius Fractures",
+      "front": "What can untreated scapholunate injury progress to?",
+      "back": "Scapholunate advanced collapse (SLAC).",
+      "x": "Wrist Solved: \"Untreated SL injuries can progress to scapholunate advanced collapse (SLAC)\""
+    },
+    {
+      "id": "wr-025",
+      "type": "flip",
+      "concept": "de-quervain-s",
+      "drive_url": "https://docs.google.com/document/d/1YANiSWwX-jQGYR72UcciKiVsrm66aiIVBrYn97H_nbg/edit",
+      "cite": "Wrist Solved, De Quervain's; StatPearls",
+      "front": "De Quervain's tenosynovitis: which compartment and tendons?",
+      "back": "The first dorsal compartment: abductor pollicis longus (APL) and extensor pollicis brevis (EPB).",
+      "x": "Wrist Solved: \"a stenosing tenosynovitis affecting the first dorsal extensor compartment ... the tendons of the Abductor Pollicis Longus (APL) and Extensor Pollicis Brevis (EPB)\""
+    },
+    {
+      "id": "wr-026",
+      "type": "flip",
+      "concept": "de-quervain-s",
+      "drive_url": "https://docs.google.com/document/d/1YANiSWwX-jQGYR72UcciKiVsrm66aiIVBrYn97H_nbg/edit",
+      "cite": "Wrist Solved, What this means for teaching; StatPearls",
+      "front": "Who classically gets De Quervain's, and why does it matter for teaching?",
+      "back": "New mothers lifting infants with the thumbs radially abducted; relevant to postnatal classes.",
+      "x": "Wrist Solved: \"De Quervain tenosynovitis classically affects new mothers who repeatedly lift infants with the thumbs radially abducted and the wrists moving from ulnar to radial deviation, which makes it relevant to postnatal classes\""
+    },
+    {
+      "id": "wr-027",
+      "type": "flip",
+      "concept": "de-quervain-s",
+      "drive_url": "https://docs.google.com/document/d/1YANiSWwX-jQGYR72UcciKiVsrm66aiIVBrYn97H_nbg/edit",
+      "cite": "Wrist Solved, De Quervain's; Wu 2018",
+      "front": "Finkelstein vs Eichhoff: which gave false positives in healthy volunteers?",
+      "back": "Eichhoff (8 false positives in 72 wrists); Finkelstein none. Both tests belong to clinicians.",
+      "x": "Wrist Solved: \"the Eichhoff test gave 8 false positives and the Finkelstein test none (specificity 89% vs 100%)\""
+    },
+    {
+      "id": "wr-028",
+      "type": "flip",
+      "concept": "de-quervain-s",
+      "drive_url": "https://docs.google.com/document/d/1YANiSWwX-jQGYR72UcciKiVsrm66aiIVBrYn97H_nbg/edit",
+      "cite": "Wrist Solved, Targeted Immobilization; StatPearls",
+      "front": "Splint for De Quervain's?",
+      "back": "A semi-rigid thumb-spica splint covering the wrist and first MCP joint.",
+      "x": "Wrist Solved: \"Requires a semi-rigid thumb-spica splint that immobilizes the radiocarpal joint alongside the first metacarpophalangeal (MCP) joint\""
+    },
+    {
+      "id": "wr-029",
+      "type": "flip",
+      "concept": "tfcc",
+      "drive_url": "https://docs.google.com/document/d/1YANiSWwX-jQGYR72UcciKiVsrm66aiIVBrYn97H_nbg/edit",
+      "cite": "Wrist Solved, TFCC; Medscape (Palmer and Werner)",
+      "front": "How much axial load does the TFCC carry vs the radius?",
+      "back": "About 20% through the TFCC; about 80% through the radius.",
+      "x": "Wrist Solved: \"bearing approximately 20% of axial load across the wrist, with about 80% passing through the radius\""
+    },
+    {
+      "id": "wr-030",
+      "type": "flip",
+      "concept": "tfcc",
+      "drive_url": "https://docs.google.com/document/d/1YANiSWwX-jQGYR72UcciKiVsrm66aiIVBrYn97H_nbg/edit",
+      "cite": "Wrist Solved, TFCC; StatPearls",
+      "front": "Why can a central TFCC tear not heal by direct repair, but a peripheral one can?",
+      "back": "The central disc is avascular; only the ulnar periphery has blood vessels.",
+      "x": "Wrist Solved: \"The central articular disc is avascular; only its ulnar periphery carries blood vessels\""
+    },
+    {
+      "id": "wr-031",
+      "type": "flip",
+      "concept": "tfcc",
+      "drive_url": "https://docs.google.com/document/d/1YANiSWwX-jQGYR72UcciKiVsrm66aiIVBrYn97H_nbg/edit",
+      "cite": "Wrist Solved, TFCC; StatPearls",
+      "front": "Typical mechanism of a traumatic TFCC tear?",
+      "back": "A compressive load with the wrist in ulnar deviation, as when swinging a racket or bat.",
+      "x": "Wrist Solved: \"Typically a load compressed onto the TFCC with the wrist in ulnar deviation, as when swinging a racket or bat\""
+    },
+    {
+      "id": "wr-032",
+      "type": "flip",
+      "concept": "tfcc",
+      "drive_url": "https://docs.google.com/document/d/1YANiSWwX-jQGYR72UcciKiVsrm66aiIVBrYn97H_nbg/edit",
+      "cite": "Wrist Solved, Summary table; StatPearls",
+      "front": "TFCC tear symptoms?",
+      "back": "Ulnar-sided pain that worsens with activity, clicking, weak grip, instability.",
+      "x": "Wrist Solved: \"Ulnar-sided pain that worsens with activity, clicking, weak grip, instability\""
+    },
+    {
+      "id": "wr-033",
+      "type": "flip",
+      "concept": "ganglion-cysts",
+      "drive_url": "https://docs.google.com/document/d/1YANiSWwX-jQGYR72UcciKiVsrm66aiIVBrYn97H_nbg/edit",
+      "cite": "Wrist Solved, Ganglion Cysts; StatPearls",
+      "front": "Where do wrist ganglia usually arise?",
+      "back": "About 70% dorsal (scapholunate area); about 20% volar.",
+      "x": "Wrist Solved: \"Dorsal Wrist Ganglia: Represent approximately 70% of all wrist ganglia ... Volar Wrist Ganglia: Represent approximately 20% of cases\""
+    },
+    {
+      "id": "wr-034",
+      "type": "flip",
+      "concept": "ganglion-cysts",
+      "drive_url": "https://docs.google.com/document/d/1YANiSWwX-jQGYR72UcciKiVsrm66aiIVBrYn97H_nbg/edit",
+      "cite": "Wrist Solved, Cyst Aspiration; Head 2015 meta-analysis",
+      "front": "Ganglion recurrence: aspiration vs open excision vs arthroscopic excision?",
+      "back": "59% vs 21% vs 6%.",
+      "x": "Wrist Solved: \"recurrence was 59% after aspiration, 21% after open excision, and 6% after arthroscopic excision\""
+    },
+    {
+      "id": "wr-035",
+      "type": "flip",
+      "concept": "intersection-syndromes",
+      "drive_url": "https://docs.google.com/document/d/1YANiSWwX-jQGYR72UcciKiVsrm66aiIVBrYn97H_nbg/edit",
+      "cite": "Wrist Solved, Intersection Syndromes; StatPearls",
+      "front": "Proximal intersection syndrome: where, and which tendons cross?",
+      "back": "About 4-6 cm above Lister's tubercle, where APL and EPB bellies cross over ECRL and ECRB.",
+      "x": "Wrist Solved: \"Occurs about 4 to 6 cm ... proximal to Lister's tubercle, where the first dorsal compartment muscle bellies (APL and EPB) cross over the second dorsal compartment tendons (ECRL and ECRB)\""
+    },
+    {
+      "id": "wr-036",
+      "type": "flip",
+      "concept": "intersection-syndromes",
+      "drive_url": "https://docs.google.com/document/d/1YANiSWwX-jQGYR72UcciKiVsrm66aiIVBrYn97H_nbg/edit",
+      "cite": "Wrist Solved, Intersection Syndromes; Radiopaedia",
+      "front": "Why is early surgical release advocated for distal intersection syndrome?",
+      "back": "Because of the risk of extensor pollicis longus (EPL) rupture.",
+      "x": "Wrist Solved: \"chronic DIS can lead to extensor tendon degeneration or spontaneous rupture of the EPL, and early surgical release is advocated for that reason\""
+    },
+    {
+      "id": "wr-037",
+      "type": "flip",
+      "concept": "care-and-rehab",
+      "drive_url": "https://docs.google.com/document/d/1YANiSWwX-jQGYR72UcciKiVsrm66aiIVBrYn97H_nbg/edit",
+      "cite": "Wrist Solved, Acute Soft-Tissue Care; Dubois & Esculier 2020",
+      "front": "What replaced RICE for soft-tissue injury, and what does it say about ice and anti-inflammatories?",
+      "back": "PEACE & LOVE: avoid anti-inflammatory drugs; no high-quality evidence that ice helps soft-tissue healing.",
+      "x": "Wrist Solved: \"PEACE & LOVE (Dubois and Esculier, 2020) keeps protection, elevation, and compression for the first days, advises avoiding anti-inflammatory drugs, notes there is no high-quality evidence that ice helps soft-tissue healing\""
+    },
+    {
+      "id": "wr-038",
+      "type": "flip",
+      "concept": "care-and-rehab",
+      "drive_url": "https://docs.google.com/document/d/1YANiSWwX-jQGYR72UcciKiVsrm66aiIVBrYn97H_nbg/edit",
+      "cite": "Wrist Solved, Tendon-Gliding Exercises; Loh 2018",
+      "front": "Tendon gliding: which fist position gives the greatest differential glide between FDS and FDP?",
+      "back": "The hook fist (about 11 mm).",
+      "x": "Wrist Solved: \"Hook Fist: PIP and DIP joints flexed while MCP joints remain extended, giving the greatest differential glide between the FDS and FDP tendons (about 11 mm)\""
+    },
+    {
+      "id": "wr-039",
+      "type": "flip",
+      "concept": "care-and-rehab",
+      "drive_url": "https://docs.google.com/document/d/1YANiSWwX-jQGYR72UcciKiVsrm66aiIVBrYn97H_nbg/edit",
+      "cite": "Wrist Solved, Ergonomic Workstation Modification; 2006 meta-analysis",
+      "front": "Split fixed-angle keyboards: which posture improved most?",
+      "back": "Ulnar deviation (large reduction). These are posture outcomes, not symptoms.",
+      "x": "Wrist Solved: \"split fixed-angle keyboards produced a large reduction in ulnar deviation (r = 0.79) ... Those are posture outcomes\""
+    }
+  ]
+}
