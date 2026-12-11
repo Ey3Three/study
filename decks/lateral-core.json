@@ -1,0 +1,416 @@
+{
+  "id": "lateral-core",
+  "title": "Lateral Core (Solved)",
+  "version": 1,
+  "source_url": "https://docs.google.com/document/d/1x7yVeLT2oMbiqmMPGGBKSGhwzCnSX2ipS7d9WpQ0_Og/edit",
+  "concepts": [
+    {
+      "id": "side-bend-spinal-motion",
+      "label": "Side bend spinal motion"
+    },
+    {
+      "id": "side-bend-tissue-loading",
+      "label": "Side bend tissue loading"
+    },
+    {
+      "id": "lateral-core-emg",
+      "label": "Lateral core EMG"
+    },
+    {
+      "id": "hips-in-side-bends",
+      "label": "Hips in side bends"
+    },
+    {
+      "id": "ribs-and-breathing",
+      "label": "Ribs and breathing"
+    },
+    {
+      "id": "side-bridge-endurance",
+      "label": "Side bridge endurance"
+    },
+    {
+      "id": "side-bend-pain-and-pathology",
+      "label": "Side bend pain and pathology"
+    },
+    {
+      "id": "side-bend-cues-tested",
+      "label": "Side bend cues tested"
+    },
+    {
+      "id": "variation-between-bodies",
+      "label": "Variation between bodies"
+    }
+  ],
+  "cards": [
+    {
+      "id": "lc-001",
+      "type": "flip",
+      "concept": "side-bend-spinal-motion",
+      "drive_url": "https://docs.google.com/document/d/1x7yVeLT2oMbiqmMPGGBKSGhwzCnSX2ipS7d9WpQ0_Og/edit",
+      "cite": "Lateral Core Solved, Spinal motion; Tojima 2016, Moderate",
+      "front": "Standing side bend: how is the bend split between lumbar spine and hips?",
+      "back": "2.4° of lumbar bending per 1° of hip inclination, roughly 71% lumbar and 29% hip (the doc's own calculation).",
+      "x": "Lateral Core Solved: \"the fitted curve gave 2.4° of lumbar lateral bending for every 1° of hip inclination over the femurs, which works out to roughly 71% lumbar and 29% hip\""
+    },
+    {
+      "id": "lc-002",
+      "type": "flip",
+      "concept": "side-bend-spinal-motion",
+      "drive_url": "https://docs.google.com/document/d/1x7yVeLT2oMbiqmMPGGBKSGhwzCnSX2ipS7d9WpQ0_Og/edit",
+      "cite": "Lateral Core Solved, Spinal motion; thoracic cadaver ROM review, Strong",
+      "front": "How much lateral bending happens per thoracic level (cadaver data)?",
+      "back": "2.1° to 4.4° per level, pooled.",
+      "x": "Lateral Core Solved: \"A systematic review of cadaveric thoracic studies (CADAVER; 33 articles, 23 applying pure moments of 1.5 to 8 Nm) estimated pooled segmental lateral bending of 2.1° to 4.4° per level\""
+    },
+    {
+      "id": "lc-003",
+      "type": "flip",
+      "concept": "side-bend-spinal-motion",
+      "drive_url": "https://docs.google.com/document/d/1x7yVeLT2oMbiqmMPGGBKSGhwzCnSX2ipS7d9WpQ0_Og/edit",
+      "cite": "Lateral Core Solved, Spinal motion; Nakanishi 2024, Moderate",
+      "front": "Which lumbar level bends sideways most and which least (supine radiographs)?",
+      "back": "Largest at L3-L4, smallest at L5-S1 (0.7°).",
+      "x": "Lateral Core Solved: \"supine radiographs of 82 adults aged 16 to 89 without LBP found segmental lateral bending largest at L3-L4 and smallest at L5-S1 (0.7°)\""
+    },
+    {
+      "id": "lc-004",
+      "type": "flip",
+      "concept": "side-bend-spinal-motion",
+      "drive_url": "https://docs.google.com/document/d/1x7yVeLT2oMbiqmMPGGBKSGhwzCnSX2ipS7d9WpQ0_Og/edit",
+      "cite": "Lateral Core Solved, Spinal motion; Sizer 2007, Legaspi 2007, Strong/Moderate",
+      "front": "Do Fryette's laws describe side bend and rotation coupling?",
+      "back": "No single rule does; coupling varies by region, segment, posture and which motion starts first.",
+      "x": "Lateral Core Solved: \"Coupling between lateral flexion and axial rotation varies by region, segment, posture, and which motion starts first, so no single rule such as Fryette's laws describes it across studies\""
+    },
+    {
+      "id": "lc-005",
+      "type": "flip",
+      "concept": "side-bend-spinal-motion",
+      "drive_url": "https://docs.google.com/document/d/1x7yVeLT2oMbiqmMPGGBKSGhwzCnSX2ipS7d9WpQ0_Og/edit",
+      "cite": "Lateral Core Solved, Spinal motion; Willems 1996, Liebsch and Wilke 2025, Moderate",
+      "front": "Which way does the thoracic spine tend to couple side bending with rotation?",
+      "back": "Toward ipsilateral (same-side) rotation, per newer in vivo and in vitro data.",
+      "x": "Lateral Core Solved: \"within the thoracic spine, in vivo and in vitro data lean toward ipsilateral coupling\""
+    },
+    {
+      "id": "lc-006",
+      "type": "flip",
+      "concept": "side-bend-spinal-motion",
+      "drive_url": "https://docs.google.com/document/d/1x7yVeLT2oMbiqmMPGGBKSGhwzCnSX2ipS7d9WpQ0_Og/edit",
+      "cite": "Lateral Core Solved, Spinal motion; Brasiliense 2011, Moderate",
+      "front": "What does the rib cage contribute to thoracic stability (cadaver)?",
+      "back": "Intact ribs gave 78% of thoracic stability, the posterior rib cage most in lateral bending.",
+      "x": "Lateral Core Solved: \"intact ribs accounted for 78% of thoracic stability, with the posterior rib cage contributing most during lateral bending\""
+    },
+    {
+      "id": "lc-007",
+      "type": "flip",
+      "concept": "side-bend-spinal-motion",
+      "drive_url": "https://docs.google.com/document/d/1x7yVeLT2oMbiqmMPGGBKSGhwzCnSX2ipS7d9WpQ0_Og/edit",
+      "cite": "Lateral Core Solved, Spinal motion; Ebert 2014, Moderate",
+      "front": "How does sagittal posture change lumbar side-bending range?",
+      "back": "Range drops in end-range extension compared with neutral and end-range flexion, sitting and standing.",
+      "x": "Lateral Core Solved: \"upper and lower lumbar side-bending range reduced in end-range extension compared with neutral and end-range flexion, in both sitting and standing\""
+    },
+    {
+      "id": "lc-008",
+      "type": "flip",
+      "concept": "side-bend-tissue-loading",
+      "drive_url": "https://docs.google.com/document/d/1x7yVeLT2oMbiqmMPGGBKSGhwzCnSX2ipS7d9WpQ0_Og/edit",
+      "cite": "Lateral Core Solved, Tissue loading; Schmidt 2007, Moderate (model)",
+      "front": "Disc pressure: lateral bending vs flexion?",
+      "back": "Pure lateral bending gives lower intradiscal pressure than sagittal flexion (finite element model).",
+      "x": "Lateral Core Solved: \"a finite element model found pure lateral bending generates lower intradiscal pressure (IDP) than sagittal flexion\""
+    },
+    {
+      "id": "lc-009",
+      "type": "flip",
+      "concept": "side-bend-tissue-loading",
+      "drive_url": "https://docs.google.com/document/d/1x7yVeLT2oMbiqmMPGGBKSGhwzCnSX2ipS7d9WpQ0_Og/edit",
+      "cite": "Lateral Core Solved, Tissue loading; Fazey 2010 (in vivo MRI), Moderate",
+      "front": "Which way does the nucleus pulposus move in a healthy side bend?",
+      "back": "Away from the bend, in 95 of 105 healthy lumbar discs (90.5%).",
+      "x": "Lateral Core Solved: \"the NP moved away from the direction of bending in 95 of 105 lumbar discs\""
+    },
+    {
+      "id": "lc-010",
+      "type": "flip",
+      "concept": "side-bend-tissue-loading",
+      "drive_url": "https://docs.google.com/document/d/1x7yVeLT2oMbiqmMPGGBKSGhwzCnSX2ipS7d9WpQ0_Og/edit",
+      "cite": "Lateral Core Solved, Tissue loading; Fujiwara 2001 (cadaver), Moderate",
+      "front": "What does a side bend do to the intervertebral foramen?",
+      "back": "Narrows it on the bending side and widens it on the opposite side (cadaver; in vivo confirmation called for).",
+      "x": "Lateral Core Solved: \"Lateral bending narrows the foramen on the bending side and widens it on the opposite side\""
+    },
+    {
+      "id": "lc-011",
+      "type": "flip",
+      "concept": "side-bend-tissue-loading",
+      "drive_url": "https://docs.google.com/document/d/1x7yVeLT2oMbiqmMPGGBKSGhwzCnSX2ipS7d9WpQ0_Og/edit",
+      "cite": "Lateral Core Solved, Tissue loading; Yamamoto 1990, Leong 1987, Strong",
+      "front": "Which motion does the iliolumbar ligament restrict most?",
+      "back": "Lateral bending: cutting both ligaments raised it by 1.2° (29%), the largest relative increase.",
+      "x": "Lateral Core Solved: \"After both iliolumbar ligaments were cut in cadaveric lumbosacral specimens (CADAVER), lateral bending increased by 1.2° (29%), the largest relative increase of any motion\""
+    },
+    {
+      "id": "lc-012",
+      "type": "flip",
+      "concept": "side-bend-tissue-loading",
+      "drive_url": "https://docs.google.com/document/d/1x7yVeLT2oMbiqmMPGGBKSGhwzCnSX2ipS7d9WpQ0_Og/edit",
+      "cite": "Lateral Core Solved, Tissue loading (gap)",
+      "front": "What is not yet measured about facets in side bending?",
+      "back": "Concave-side facet contact pressure and convex-side facet capsule strain.",
+      "x": "Lateral Core Solved: \"Direct measurements of concave-side facet contact pressure or convex-side facet capsule strain during lateral bending were not identified in this report.\""
+    },
+    {
+      "id": "lc-013",
+      "type": "flip",
+      "concept": "lateral-core-emg",
+      "drive_url": "https://docs.google.com/document/d/1x7yVeLT2oMbiqmMPGGBKSGhwzCnSX2ipS7d9WpQ0_Og/edit",
+      "cite": "Lateral Core Solved, Introduction; Ekstrom, Boren, Moderate",
+      "front": "Side plank EMG: external oblique and down-side gluteus medius?",
+      "back": "External oblique 69% MVIC; down-side gluteus medius 74% MVIC (89–103% when the top leg abducts).",
+      "x": "Lateral Core Solved: \"Side plank holds produce high surface EMG activity in the external oblique (69% of maximum voluntary isometric contraction ... and the down-side gluteus medius (74% MVIC; 89% to 103% MVIC when the top leg abducts)\""
+    },
+    {
+      "id": "lc-014",
+      "type": "flip",
+      "concept": "lateral-core-emg",
+      "drive_url": "https://docs.google.com/document/d/1x7yVeLT2oMbiqmMPGGBKSGhwzCnSX2ipS7d9WpQ0_Og/edit",
+      "cite": "Lateral Core Solved, Muscle activity; McGill, Juker and Kropf (4 adults)",
+      "front": "QL activity in side support (fine-wire EMG)?",
+      "back": "About 54% of maximum on one elbow and the feet, more than the other muscles measured.",
+      "x": "Lateral Core Solved: \"the QL reached about 54% of maximum in side support on one elbow and the feet, more than the other muscles measured in that posture\""
+    },
+    {
+      "id": "lc-015",
+      "type": "flip",
+      "concept": "lateral-core-emg",
+      "drive_url": "https://docs.google.com/document/d/1x7yVeLT2oMbiqmMPGGBKSGhwzCnSX2ipS7d9WpQ0_Og/edit",
+      "cite": "Lateral Core Solved, Muscle activity; Oshikawa (13 men, fine-wire)",
+      "front": "Which side bridge variation most activated both QL layers?",
+      "back": "Side bridge with hip abduction: 47.3% MVIC anterior, 43.0% posterior.",
+      "x": "Lateral Core Solved: \"both QL layers were most active in a side bridge with hip abduction: 47.3% MVIC anterior and 43.0% MVIC posterior\""
+    },
+    {
+      "id": "lc-016",
+      "type": "flip",
+      "concept": "lateral-core-emg",
+      "drive_url": "https://docs.google.com/document/d/1x7yVeLT2oMbiqmMPGGBKSGhwzCnSX2ipS7d9WpQ0_Og/edit",
+      "cite": "Lateral Core Solved, Muscle activity; McGill, Marshall and Andersen (6 people)",
+      "front": "Carrying 30 kg in one hand vs split between hands: spine compression?",
+      "back": "Over 2,800 N in one hand vs 1,570 N split (44% less).",
+      "x": "Lateral Core Solved: \"30 kg in one hand produced low back compression above 2,800 N, compared with 1,570 N when the load was split between both hands (44% less)\""
+    },
+    {
+      "id": "lc-017",
+      "type": "flip",
+      "concept": "lateral-core-emg",
+      "drive_url": "https://docs.google.com/document/d/1x7yVeLT2oMbiqmMPGGBKSGhwzCnSX2ipS7d9WpQ0_Og/edit",
+      "cite": "Lateral Core Solved, Muscle activity; Zetterberg, Andersson and Schultz (10 people)",
+      "front": "When were the obliques most active in Zetterberg's study?",
+      "back": "In lateral bending, and more than the optimization model predicted.",
+      "x": "Lateral Core Solved: \"the oblique abdominals reached their highest activity in lateral bending and were generally more active than an optimization model predicted\""
+    },
+    {
+      "id": "lc-018",
+      "type": "flip",
+      "concept": "lateral-core-emg",
+      "drive_url": "https://docs.google.com/document/d/1x7yVeLT2oMbiqmMPGGBKSGhwzCnSX2ipS7d9WpQ0_Og/edit",
+      "cite": "Lateral Core Solved, Muscle activity (gap)",
+      "front": "Is there a lateral flexion-relaxation response at end-range side bend?",
+      "back": "Not measured in the studies in the doc.",
+      "x": "Lateral Core Solved: \"A side-to-side switch in muscle activity as the trunk passes vertical during standing side bends, and a lateral flexion-relaxation response at end range, were not measured in the studies in this report.\""
+    },
+    {
+      "id": "lc-019",
+      "type": "flip",
+      "concept": "hips-in-side-bends",
+      "drive_url": "https://docs.google.com/document/d/1x7yVeLT2oMbiqmMPGGBKSGhwzCnSX2ipS7d9WpQ0_Og/edit",
+      "cite": "Lateral Core Solved, Hips and pelvis; Lehecka (31 adults)",
+      "front": "Half Moon Pose gluteal EMG?",
+      "back": "Highest gluteal activity of five poses: glute max 63.3% (lifted) and 61.7% (stance); glute med 41.9% on the lifted leg.",
+      "x": "Lateral Core Solved: \"Half Moon produced the highest gluteal activity: gluteus maximus 63.3% MVIC on the lifted leg and 61.7% on the stance leg\""
+    },
+    {
+      "id": "lc-020",
+      "type": "flip",
+      "concept": "hips-in-side-bends",
+      "drive_url": "https://docs.google.com/document/d/1x7yVeLT2oMbiqmMPGGBKSGhwzCnSX2ipS7d9WpQ0_Og/edit",
+      "cite": "Lateral Core Solved, Introduction (gap)",
+      "front": "Which yoga side bends lack EMG or motion data?",
+      "back": "Gate Pose, Triangle, Extended Side Angle, Reverse Warrior, and standing or seated side bends.",
+      "x": "Lateral Core Solved: \"EMG or kinematic trials of Gate Pose (Parighasana), Triangle, Extended Side Angle, Reverse Warrior, and standing or seated side bends were not identified in this report\""
+    },
+    {
+      "id": "lc-021",
+      "type": "flip",
+      "concept": "hips-in-side-bends",
+      "drive_url": "https://docs.google.com/document/d/1x7yVeLT2oMbiqmMPGGBKSGhwzCnSX2ipS7d9WpQ0_Og/edit",
+      "cite": "Lateral Core Solved, Hips and pelvis; pelvic-drop study (17 adults)",
+      "front": "Pelvic drops: how did hip rotation change gluteus medius activity?",
+      "back": "Higher in medial rotation and neutral than in lateral rotation.",
+      "x": "Lateral Core Solved: \"gluteus medius activity was higher in medial rotation (p = 0.03) and neutral (p = 0.01) than in lateral rotation\""
+    },
+    {
+      "id": "lc-022",
+      "type": "flip",
+      "concept": "hips-in-side-bends",
+      "drive_url": "https://docs.google.com/document/d/1x7yVeLT2oMbiqmMPGGBKSGhwzCnSX2ipS7d9WpQ0_Og/edit",
+      "cite": "Lateral Core Solved, Hips and pelvis (inference from pelvic-drop data)",
+      "front": "What might external rotation of the front hip (Triangle, Half Moon) do to glute med?",
+      "back": "Untested directly; pelvic-drop data suggest it may lower gluteus medius activity.",
+      "x": "Lateral Core Solved: \"External rotation of the front hip, as in Triangle, Extended Side Angle, or Half Moon, has not been tested directly; these pelvic-drop data suggest it may lower gluteus medius activity relative to neutral or medial rotation\""
+    },
+    {
+      "id": "lc-023",
+      "type": "flip",
+      "concept": "ribs-and-breathing",
+      "drive_url": "https://docs.google.com/document/d/1x7yVeLT2oMbiqmMPGGBKSGhwzCnSX2ipS7d9WpQ0_Og/edit",
+      "cite": "Lateral Core Solved, Rib cage and breathing; NCT06044896, Tsuji",
+      "front": "What do breathing studies show about side-lying?",
+      "back": "Ventilation shifts toward the lower (dependent) lung in healthy adults.",
+      "x": "Lateral Core Solved: \"In healthy, spontaneously breathing adults, electrical impedance tomography (EIT) shows ventilation shifting toward the lower (dependent) lung.\""
+    },
+    {
+      "id": "lc-024",
+      "type": "flip",
+      "concept": "ribs-and-breathing",
+      "drive_url": "https://docs.google.com/document/d/1x7yVeLT2oMbiqmMPGGBKSGhwzCnSX2ipS7d9WpQ0_Og/edit",
+      "cite": "Lateral Core Solved, Rib cage and breathing (gap)",
+      "front": "Has active standing or seated side bending been studied for breathing?",
+      "back": "No. All studies examined lying on the side; effects of active side bending remain unmeasured.",
+      "x": "Lateral Core Solved: \"All human breathing studies in this report examined lying on the side (side-lying or 30° to 60° lateral tilt), and none examined active standing, seated, or side-plank lateral flexion\""
+    },
+    {
+      "id": "lc-025",
+      "type": "flip",
+      "concept": "ribs-and-breathing",
+      "drive_url": "https://docs.google.com/document/d/1x7yVeLT2oMbiqmMPGGBKSGhwzCnSX2ipS7d9WpQ0_Og/edit",
+      "cite": "Lateral Core Solved, Organs (gap)",
+      "front": "Do side bends massage the abdominal organs?",
+      "back": "No measured support in the sources reviewed.",
+      "x": "Lateral Core Solved: \"Claims that side bending massages, compresses, or changes abdominal organ function have no measured support in the sources reviewed here.\""
+    },
+    {
+      "id": "lc-026",
+      "type": "flip",
+      "concept": "side-bridge-endurance",
+      "drive_url": "https://docs.google.com/document/d/1x7yVeLT2oMbiqmMPGGBKSGhwzCnSX2ipS7d9WpQ0_Og/edit",
+      "cite": "Lateral Core Solved, Strength and endurance; McGill, Childs and Liebenson",
+      "front": "How is McGill's side-bridge test done?",
+      "back": "Body held horizontal on one forearm and the feet until the hips drop.",
+      "x": "Lateral Core Solved: \"Isometric lateral-trunk endurance is most often measured with McGill's side-bridge test (body held horizontal on one forearm and the feet until the hips drop).\""
+    },
+    {
+      "id": "lc-027",
+      "type": "flip",
+      "concept": "side-bridge-endurance",
+      "drive_url": "https://docs.google.com/document/d/1x7yVeLT2oMbiqmMPGGBKSGhwzCnSX2ipS7d9WpQ0_Og/edit",
+      "cite": "Lateral Core Solved, Strength and endurance; McGill",
+      "front": "What right-to-left side-bridge ratio suggests unbalanced endurance?",
+      "back": "More than 0.05 away from 1.0 (McGill's proposal).",
+      "x": "Lateral Core Solved: \"McGill's proposal that a right-to-left ratio more than 0.05 away from 1.0 suggests unbalanced endurance\""
+    },
+    {
+      "id": "lc-028",
+      "type": "flip",
+      "concept": "side-bridge-endurance",
+      "drive_url": "https://docs.google.com/document/d/1x7yVeLT2oMbiqmMPGGBKSGhwzCnSX2ipS7d9WpQ0_Og/edit",
+      "cite": "Lateral Core Solved, Strength and endurance; Juan-Recio (24 women)",
+      "front": "How reliable is side-bridge hold time within a person?",
+      "back": "Relative reliability good (ICC 0.81), absolute low (typical error 10.95 s, CV 30.75%).",
+      "x": "Lateral Core Solved: \"relative reliability was good (ICC 0.81) and absolute reliability low (typical error 10.95 s, coefficient of variation 30.75%)\""
+    },
+    {
+      "id": "lc-029",
+      "type": "flip",
+      "concept": "side-bridge-endurance",
+      "drive_url": "https://docs.google.com/document/d/1x7yVeLT2oMbiqmMPGGBKSGhwzCnSX2ipS7d9WpQ0_Og/edit",
+      "cite": "Lateral Core Solved, Strength and endurance; 2023 network meta-analysis (12 trials, 538 people)",
+      "front": "Yoga for scoliosis Cobb angle: what did the 2023 network meta-analysis find?",
+      "back": "Yoga reduced Cobb angle by an average 4.60° vs conventional therapy and ranked first.",
+      "x": "Lateral Core Solved: \"yoga reduced Cobb angle by an average of 4.60°\""
+    },
+    {
+      "id": "lc-030",
+      "type": "flip",
+      "concept": "side-bend-pain-and-pathology",
+      "drive_url": "https://docs.google.com/document/d/1x7yVeLT2oMbiqmMPGGBKSGhwzCnSX2ipS7d9WpQ0_Og/edit",
+      "cite": "Lateral Core Solved, Pain and pathology; Laird 2014 meta-analysis (43 studies)",
+      "front": "How does lumbar movement differ in people with low back pain?",
+      "back": "Reduced range and proprioception, slower movement; unknown whether it precedes pain.",
+      "x": "Lateral Core Solved: \"people with LBP had, on average, reduced lumbar range of motion and proprioception and moved more slowly ... whether these deficits exist before pain starts is unknown\""
+    },
+    {
+      "id": "lc-031",
+      "type": "flip",
+      "concept": "side-bend-pain-and-pathology",
+      "drive_url": "https://docs.google.com/document/d/1x7yVeLT2oMbiqmMPGGBKSGhwzCnSX2ipS7d9WpQ0_Og/edit",
+      "cite": "Lateral Core Solved, Pain and pathology; Fazey, Fujiwara (no clinical trials)",
+      "front": "Bending toward vs away from a painful nerve root: what do the data support?",
+      "back": "Bending away opens its foramen, toward narrows it (from MRI and cadaver data); clinical trials not identified.",
+      "x": "Lateral Core Solved: \"support the clinical idea that bending away from a painful nerve root opens its foramen and bending toward it narrows it\""
+    },
+    {
+      "id": "lc-032",
+      "type": "flip",
+      "concept": "side-bend-pain-and-pathology",
+      "drive_url": "https://docs.google.com/document/d/1x7yVeLT2oMbiqmMPGGBKSGhwzCnSX2ipS7d9WpQ0_Og/edit",
+      "cite": "Lateral Core Solved, Pain and pathology; Laslett 2009, case reports",
+      "front": "What is a lumbar lateral shift, and which direction is most common?",
+      "back": "A visible sideways trunk shift relative to the pelvis; a shift away from the painful side is most common.",
+      "x": "Lateral Core Solved: \"LLS is a visible sideways displacement of the trunk relative to the pelvis ... a contralateral shift is the most common presentation\""
+    },
+    {
+      "id": "lc-033",
+      "type": "flip",
+      "concept": "side-bend-cues-tested",
+      "drive_url": "https://docs.google.com/document/d/1x7yVeLT2oMbiqmMPGGBKSGhwzCnSX2ipS7d9WpQ0_Og/edit",
+      "cite": "Lateral Core Solved, Cues tested (gap)",
+      "front": "Have cues like \"lengthen before bending\" or \"keep the pelvis level\" been tested?",
+      "back": "No randomized, crossover or kinematic-EMG studies were found.",
+      "x": "Lateral Core Solved: \"Randomized, crossover, or kinematic-EMG studies testing how verbal or tactile cues change lateral flexion were not identified in this report.\""
+    },
+    {
+      "id": "lc-034",
+      "type": "flip",
+      "concept": "side-bend-cues-tested",
+      "drive_url": "https://docs.google.com/document/d/1x7yVeLT2oMbiqmMPGGBKSGhwzCnSX2ipS7d9WpQ0_Og/edit",
+      "cite": "Lateral Core Solved, Cues tested; Tojima 2016 (indirect)",
+      "front": "What does cueing a fixed, level pelvis in a side bend do (indirect evidence)?",
+      "back": "Removes the hip share, so either shifts demand to the spine or reduces total range.",
+      "x": "Lateral Core Solved: \"cueing a fixed, level pelvis removes the hip share and either shifts demand to the spine or reduces total range\""
+    },
+    {
+      "id": "lc-035",
+      "type": "flip",
+      "concept": "side-bend-cues-tested",
+      "drive_url": "https://docs.google.com/document/d/1x7yVeLT2oMbiqmMPGGBKSGhwzCnSX2ipS7d9WpQ0_Og/edit",
+      "cite": "Lateral Core Solved, Cues tested; Ebert 2014, Shin 2013 (indirect)",
+      "front": "Why might \"stay in one plane\" preserve side-bending range?",
+      "back": "Lumbar side-bending range is lower in end-range extension, so preventing backward extension may preserve range.",
+      "x": "Lateral Core Solved: \"so a cue that prevents backward extension may preserve side-bending range\""
+    },
+    {
+      "id": "lc-036",
+      "type": "flip",
+      "concept": "variation-between-bodies",
+      "drive_url": "https://docs.google.com/document/d/1x7yVeLT2oMbiqmMPGGBKSGhwzCnSX2ipS7d9WpQ0_Og/edit",
+      "cite": "Lateral Core Solved, Variation between bodies (gap)",
+      "front": "Which body factors remain unstudied for side-bending mechanics?",
+      "back": "Joint hypermobility, leg length difference, and pregnancy.",
+      "x": "Lateral Core Solved: \"Joint hypermobility, leg length difference, and pregnancy remain unstudied for lateral flexion mechanics in the sources reviewed here.\""
+    },
+    {
+      "id": "lc-037",
+      "type": "flip",
+      "concept": "variation-between-bodies",
+      "drive_url": "https://docs.google.com/document/d/1x7yVeLT2oMbiqmMPGGBKSGhwzCnSX2ipS7d9WpQ0_Og/edit",
+      "cite": "Lateral Core Solved, Variation between bodies; McGill, Childs and Liebenson (75 adults)",
+      "front": "Side bridge vs extensor endurance: men vs women?",
+      "back": "Men held the side bridge for 65% of their extensor time; women 39%.",
+      "x": "Lateral Core Solved: \"Men held the side bridge for a larger share of their extensor time than women (65% vs. 39%)\""
+    }
+  ]
+}

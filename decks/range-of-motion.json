@@ -1,0 +1,426 @@
+{
+  "id": "range-of-motion",
+  "title": "Range of Motion and End Range Strength (Solved)",
+  "version": 1,
+  "source_url": "https://docs.google.com/document/d/1ursrHCzqyPVD4eNN1KVha1_npw8CnfpXugics7PBxZY/edit",
+  "concepts": [
+    {
+      "id": "stretch-tolerance-and-stiffness",
+      "label": "Stretch tolerance and stiffness"
+    },
+    {
+      "id": "passive-vs-active-range",
+      "label": "Passive vs active range"
+    },
+    {
+      "id": "the-mobility-gap",
+      "label": "The mobility gap"
+    },
+    {
+      "id": "pails-and-rails",
+      "label": "PAILs and RAILs"
+    },
+    {
+      "id": "cars",
+      "label": "CARs"
+    },
+    {
+      "id": "sarcomeres-and-remodeling",
+      "label": "Sarcomeres and remodeling"
+    },
+    {
+      "id": "strength-vs-stretching",
+      "label": "Strength vs stretching"
+    },
+    {
+      "id": "nervous-system-and-safety",
+      "label": "Nervous system and safety"
+    },
+    {
+      "id": "mobility-programming",
+      "label": "Mobility programming"
+    }
+  ],
+  "cards": [
+    {
+      "id": "rm-001",
+      "type": "flip",
+      "concept": "stretch-tolerance-and-stiffness",
+      "drive_url": "https://docs.google.com/document/d/1ursrHCzqyPVD4eNN1KVha1_npw8CnfpXugics7PBxZY/edit",
+      "cite": "Range of Motion Solved, Section 1; 2025 meta-analysis (65 studies, 1,542 adults), low/very low certainty",
+      "front": "What is the largest driver of long-term ROM gains from stretching?",
+      "back": "Increased stretch tolerance; a smaller drop in tissue stiffness also contributes.",
+      "x": "Range of Motion Solved: \"the largest driver of long-term range of motion (ROM) gains from stretching is increased stretch tolerance: people can tolerate more passive tension at end range. A smaller drop in tissue stiffness also contributes.\""
+    },
+    {
+      "id": "rm-002",
+      "type": "flip",
+      "concept": "stretch-tolerance-and-stiffness",
+      "drive_url": "https://docs.google.com/document/d/1ursrHCzqyPVD4eNN1KVha1_npw8CnfpXugics7PBxZY/edit",
+      "cite": "Range of Motion Solved, Section 1; Ingram 2025 meta-analysis, low/very low certainty",
+      "front": "Chronic static stretching: effect sizes for stretch tolerance and stiffness?",
+      "back": "Moderate rise in stretch tolerance (g = 0.74); small fall in stiffness (g = 0.37).",
+      "x": "Range of Motion Solved: \"chronic static stretching produced a moderate increase in stretch tolerance (g = 0.74) and a small decrease in stiffness (g = 0.37)\""
+    },
+    {
+      "id": "rm-003",
+      "type": "flip",
+      "concept": "stretch-tolerance-and-stiffness",
+      "drive_url": "https://docs.google.com/document/d/1ursrHCzqyPVD4eNN1KVha1_npw8CnfpXugics7PBxZY/edit",
+      "cite": "Range of Motion Solved, Section 1; Ingram 2025",
+      "front": "Is stretch tolerance proven to be neural?",
+      "back": "No; it is assumed to have a neural basis but not directly tested.",
+      "x": "Range of Motion Solved: \"stretch tolerance is assumed to have a neural basis but this has not been directly tested\""
+    },
+    {
+      "id": "rm-004",
+      "type": "flip",
+      "concept": "stretch-tolerance-and-stiffness",
+      "drive_url": "https://docs.google.com/document/d/1ursrHCzqyPVD4eNN1KVha1_npw8CnfpXugics7PBxZY/edit",
+      "cite": "Range of Motion Solved, Section 2; Ingram 2025",
+      "front": "Does weeks of static stretching lengthen muscle fascicles?",
+      "back": "No: up to 24 weeks did not change fascicle length (g = 0.07), though programs may have been too short.",
+      "x": "Range of Motion Solved: \"Up to 24 weeks of stretching did not change muscle fascicle length (g = 0.07), though the authors note the programs may have been too short\""
+    },
+    {
+      "id": "rm-005",
+      "type": "flip",
+      "concept": "stretch-tolerance-and-stiffness",
+      "drive_url": "https://docs.google.com/document/d/1ursrHCzqyPVD4eNN1KVha1_npw8CnfpXugics7PBxZY/edit",
+      "cite": "Range of Motion Solved, Section 2",
+      "front": "How is muscle-tendon unit stiffness calculated?",
+      "back": "From the slope of the linear part of the passive torque-angle curve.",
+      "x": "Range of Motion Solved: \"Muscle-tendon unit stiffness (MTS) is calculated from the slope of the linear part of that curve during passive movement\""
+    },
+    {
+      "id": "rm-006",
+      "type": "flip",
+      "concept": "passive-vs-active-range",
+      "drive_url": "https://docs.google.com/document/d/1ursrHCzqyPVD4eNN1KVha1_npw8CnfpXugics7PBxZY/edit",
+      "cite": "Range of Motion Solved, Section 1; FRC materials",
+      "front": "In FRC, flexibility vs mobility?",
+      "back": "Flexibility: passive movement available at a joint (PROM). Mobility: flexibility plus control, the active usable range (AROM).",
+      "x": "Range of Motion Solved: \"flexibility is the amount of passive movement available at a joint (passive range of motion, PROM). Mobility is flexibility plus control: the active, usable range of motion (AROM) a person can reach and control with their own muscles\""
+    },
+    {
+      "id": "rm-007",
+      "type": "flip",
+      "concept": "passive-vs-active-range",
+      "drive_url": "https://docs.google.com/document/d/1ursrHCzqyPVD4eNN1KVha1_npw8CnfpXugics7PBxZY/edit",
+      "cite": "Range of Motion Solved, Section 3",
+      "front": "What can't passive ROM prevent, and why?",
+      "back": "Muscle atrophy, because there is no voluntary contraction.",
+      "x": "Range of Motion Solved: \"PROM cannot prevent muscle atrophy, because there is no voluntary contraction\""
+    },
+    {
+      "id": "rm-008",
+      "type": "flip",
+      "concept": "passive-vs-active-range",
+      "drive_url": "https://docs.google.com/document/d/1ursrHCzqyPVD4eNN1KVha1_npw8CnfpXugics7PBxZY/edit",
+      "cite": "Range of Motion Solved, Section 4",
+      "front": "What does active ROM reflect beyond tissue length?",
+      "back": "Strength, coordination and motor control.",
+      "x": "Range of Motion Solved: \"AROM is the range a person reaches with their own muscles, with no outside help, so it reflects strength, coordination, and motor control as well as tissue length\""
+    },
+    {
+      "id": "rm-009",
+      "type": "flip",
+      "concept": "passive-vs-active-range",
+      "drive_url": "https://docs.google.com/document/d/1ursrHCzqyPVD4eNN1KVha1_npw8CnfpXugics7PBxZY/edit",
+      "cite": "Range of Motion Solved, Section 4",
+      "front": "Golgi tendon organs: emergency cutoff?",
+      "back": "No; they respond to low forces and probably help regulate force during ordinary movement.",
+      "x": "Range of Motion Solved: \"That inhibition was long seen as an emergency cutoff, but GTOs respond to low forces and probably help regulate force during ordinary movement\""
+    },
+    {
+      "id": "rm-010",
+      "type": "flip",
+      "concept": "the-mobility-gap",
+      "drive_url": "https://docs.google.com/document/d/1ursrHCzqyPVD4eNN1KVha1_npw8CnfpXugics7PBxZY/edit",
+      "cite": "Range of Motion Solved, Section 5; FRC materials",
+      "front": "What is the mobility gap?",
+      "back": "In FRC, the difference between the passive range a joint has and the active range a person can control.",
+      "x": "Range of Motion Solved: \"the mobility gap, also called the motor control gap, is the difference between the passive range a joint has and the active range a person can control\""
+    },
+    {
+      "id": "rm-011",
+      "type": "flip",
+      "concept": "the-mobility-gap",
+      "drive_url": "https://docs.google.com/document/d/1ursrHCzqyPVD4eNN1KVha1_npw8CnfpXugics7PBxZY/edit",
+      "cite": "Range of Motion Solved, Section 3 (no study found)",
+      "front": "Does the mobility gap predict injury?",
+      "back": "No research behind it: no study measured the gap and followed people for injuries.",
+      "x": "Range of Motion Solved: \"The popular claim that a large passive range without active control, the mobility gap, is a significant predictor of injury has no research behind it.\""
+    },
+    {
+      "id": "rm-012",
+      "type": "flip",
+      "concept": "the-mobility-gap",
+      "drive_url": "https://docs.google.com/document/d/1ursrHCzqyPVD4eNN1KVha1_npw8CnfpXugics7PBxZY/edit",
+      "cite": "Range of Motion Solved, Section 5; 2020 review",
+      "front": "Strongest risk factors for hamstring strain (78 studies, 8,319 injuries)?",
+      "back": "Older age and a previous hamstring strain (2.7×, or 4.8× if recent), plus prior ACL injury or calf strain.",
+      "x": "Range of Motion Solved: \"the strongest risk factors were older age and a previous hamstring strain (2.7 times the risk, or 4.8 times if recent), along with a previous ACL injury or calf strain\""
+    },
+    {
+      "id": "rm-013",
+      "type": "flip",
+      "concept": "the-mobility-gap",
+      "drive_url": "https://docs.google.com/document/d/1ursrHCzqyPVD4eNN1KVha1_npw8CnfpXugics7PBxZY/edit",
+      "cite": "Range of Motion Solved, Section 5; randomized trials",
+      "front": "How much did eccentric training cut hamstring injuries?",
+      "back": "57 to 70 percent across randomized trials.",
+      "x": "Range of Motion Solved: \"eccentric training cut hamstring injuries by 57 to 70 percent across randomized trials\""
+    },
+    {
+      "id": "rm-014",
+      "type": "flip",
+      "concept": "the-mobility-gap",
+      "drive_url": "https://docs.google.com/document/d/1ursrHCzqyPVD4eNN1KVha1_npw8CnfpXugics7PBxZY/edit",
+      "cite": "Range of Motion Solved, Section 5 (no research found)",
+      "front": "The \"brake sits 10 to 15 degrees short of tissue harm\" idea: where from?",
+      "back": "A 2016 blog about an FRC seminar; no study cited. Treat it as a teaching image, not a measurement.",
+      "x": "Range of Motion Solved: \"The idea that this protective brake sits 10 to 15 degrees short of real tissue harm comes from a 2016 blog recounting an FRC seminar. The blog cites no study ... treat it as a teaching image, not a measurement\""
+    },
+    {
+      "id": "rm-015",
+      "type": "flip",
+      "concept": "pails-and-rails",
+      "drive_url": "https://docs.google.com/document/d/1ursrHCzqyPVD4eNN1KVha1_npw8CnfpXugics7PBxZY/edit",
+      "cite": "Range of Motion Solved, Section 7; coach sources",
+      "front": "What is PAILs?",
+      "back": "An isometric contraction of the stretched tissue: pushing against the direction of the stretch without moving.",
+      "x": "Range of Motion Solved: \"PAILs (progressive angular isometric loading) is an isometric contraction of the stretched tissue: pushing against the direction of the stretch without moving\""
+    },
+    {
+      "id": "rm-016",
+      "type": "flip",
+      "concept": "pails-and-rails",
+      "drive_url": "https://docs.google.com/document/d/1ursrHCzqyPVD4eNN1KVha1_npw8CnfpXugics7PBxZY/edit",
+      "cite": "Range of Motion Solved, Section 7; coach sources",
+      "front": "What is RAILs?",
+      "back": "Switching effort to the other side of the joint, the muscles that pull you deeper into the stretch.",
+      "x": "Range of Motion Solved: \"Immediately after PAILs, effort switches to the other side of the joint, the muscles that would pull you deeper into the stretch. This is RAILs, regressive angular isometric loading\""
+    },
+    {
+      "id": "rm-017",
+      "type": "flip",
+      "concept": "pails-and-rails",
+      "drive_url": "https://docs.google.com/document/d/1ursrHCzqyPVD4eNN1KVha1_npw8CnfpXugics7PBxZY/edit",
+      "cite": "Range of Motion Solved, Section 7; PNF reviews, EMG study",
+      "front": "Does reciprocal inhibition explain RAILs or contract-relax gains?",
+      "back": "PNF research does not support it; evidence points instead to greater stretch tolerance.",
+      "x": "Range of Motion Solved: \"A review concluded the evidence does not back reciprocal or autogenic inhibition as the reason contract-relax methods increase range, and pointed instead to greater stretch tolerance\""
+    },
+    {
+      "id": "rm-018",
+      "type": "flip",
+      "concept": "pails-and-rails",
+      "drive_url": "https://docs.google.com/document/d/1ursrHCzqyPVD4eNN1KVha1_npw8CnfpXugics7PBxZY/edit",
+      "cite": "Range of Motion Solved, Section 7, Step 1; stretching reviews",
+      "front": "Is there a clean two-minute threshold for the passive stretch phase?",
+      "back": "No. 10–30 s holds are usually enough; stiffness drops after 2–8 min but returns within 10–20 min.",
+      "x": "Range of Motion Solved: \"Research does not show a clean two-minute threshold. ... 10 to 30 second holds are usually enough ... Muscle and tendon stiffness does drop after 2, 4 or 8 minutes of passive stretching, but it returns to baseline within 10 to 20 minutes\""
+    },
+    {
+      "id": "rm-019",
+      "type": "flip",
+      "concept": "pails-and-rails",
+      "drive_url": "https://docs.google.com/document/d/1ursrHCzqyPVD4eNN1KVha1_npw8CnfpXugics7PBxZY/edit",
+      "cite": "Range of Motion Solved, Section 7, Step 2",
+      "front": "Is \"Sherrington's Law of Irradiation\" amplifying strength a real claim?",
+      "back": "No; calling it a law that amplifies strength is a coaching gloss, not Sherrington's claim.",
+      "x": "Range of Motion Solved: \"Calling it a law that amplifies strength is a coaching gloss rather than Sherrington's own claim.\""
+    },
+    {
+      "id": "rm-020",
+      "type": "flip",
+      "concept": "pails-and-rails",
+      "drive_url": "https://docs.google.com/document/d/1ursrHCzqyPVD4eNN1KVha1_npw8CnfpXugics7PBxZY/edit",
+      "cite": "Range of Motion Solved, Section 11",
+      "front": "PAILs vs PNF contract-relax: main differences?",
+      "back": "Longer passive hold, longer and harder contractions, and the goal of building end-range strength, not only range.",
+      "x": "Range of Motion Solved: \"They differ mainly in the longer passive hold, the longer and harder contractions, and the stated goal of building end-range strength rather than only gaining range.\""
+    },
+    {
+      "id": "rm-021",
+      "type": "flip",
+      "concept": "cars",
+      "drive_url": "https://docs.google.com/document/d/1ursrHCzqyPVD4eNN1KVha1_npw8CnfpXugics7PBxZY/edit",
+      "cite": "Range of Motion Solved, Section 8; FRC sources",
+      "front": "What are CARs?",
+      "back": "Slow, deliberate rotations of one joint at the outer limits of its active range while the rest of the body stays still.",
+      "x": "Range of Motion Solved: \"CARs (controlled articular rotations) are slow, deliberate rotations of one joint at the outer limits of its active range while the rest of the body stays still\""
+    },
+    {
+      "id": "rm-022",
+      "type": "flip",
+      "concept": "cars",
+      "drive_url": "https://docs.google.com/document/d/1ursrHCzqyPVD4eNN1KVha1_npw8CnfpXugics7PBxZY/edit",
+      "cite": "Range of Motion Solved, Section 8",
+      "front": "Has any trial shown CARs improve motor control or joint health?",
+      "back": "No controlled trial has tested it.",
+      "x": "Range of Motion Solved: \"no controlled trial has tested whether CARs improve motor control or joint health\""
+    },
+    {
+      "id": "rm-023",
+      "type": "flip",
+      "concept": "cars",
+      "drive_url": "https://docs.google.com/document/d/1ursrHCzqyPVD4eNN1KVha1_npw8CnfpXugics7PBxZY/edit",
+      "cite": "Range of Motion Solved, Section 16; FRS instructors",
+      "front": "How much whole-body tension do FRS instructors allow in CARs?",
+      "back": "About 20 to 30% of maximum.",
+      "x": "Range of Motion Solved: \"For CARs, FRS instructors cap whole-body tension at about 20 to 30% of maximum\""
+    },
+    {
+      "id": "rm-024",
+      "type": "flip",
+      "concept": "sarcomeres-and-remodeling",
+      "drive_url": "https://docs.google.com/document/d/1ursrHCzqyPVD4eNN1KVha1_npw8CnfpXugics7PBxZY/edit",
+      "cite": "Range of Motion Solved, Section 9",
+      "front": "Do PAILs and RAILs add sarcomeres?",
+      "back": "Unmeasured: no study has counted sarcomeres or fascicle length after PAILs/RAILs. It is a hypothesis.",
+      "x": "Range of Motion Solved: \"No published study has measured sarcomere number or fascicle length after PAILs and RAILs, so sarcomerogenesis from this method is a hypothesis, not a finding.\""
+    },
+    {
+      "id": "rm-025",
+      "type": "flip",
+      "concept": "sarcomeres-and-remodeling",
+      "drive_url": "https://docs.google.com/document/d/1ursrHCzqyPVD4eNN1KVha1_npw8CnfpXugics7PBxZY/edit",
+      "cite": "Range of Motion Solved, Section 9; Blazevich, Herzog and Nunes 2025 (mostly animal)",
+      "front": "What is the key trigger for adding sarcomeres in series (Blazevich 2025)?",
+      "back": "High active or passive muscle force at long fiber lengths, not large excursions alone; mostly animal evidence.",
+      "x": "Range of Motion Solved: \"high active or passive muscle force applied at long fiber lengths, rather than large movement excursions alone, is the key trigger for adding sarcomeres in series\""
+    },
+    {
+      "id": "rm-026",
+      "type": "flip",
+      "concept": "sarcomeres-and-remodeling",
+      "drive_url": "https://docs.google.com/document/d/1ursrHCzqyPVD4eNN1KVha1_npw8CnfpXugics7PBxZY/edit",
+      "cite": "Range of Motion Solved, Section 9; two uncontrolled Nordic studies, disputed animal data",
+      "front": "Does eccentric training add sarcomeres in people?",
+      "back": "Unsettled: it lengthens fascicles on ultrasound, but whether it adds sarcomeres is open.",
+      "x": "Range of Motion Solved: \"eccentric training lengthens fascicles in people, and whether it adds sarcomeres is unsettled\""
+    },
+    {
+      "id": "rm-027",
+      "type": "flip",
+      "concept": "strength-vs-stretching",
+      "drive_url": "https://docs.google.com/document/d/1ursrHCzqyPVD4eNN1KVha1_npw8CnfpXugics7PBxZY/edit",
+      "cite": "Range of Motion Solved, Section 10; Afonso 2021 meta-analysis",
+      "front": "Strength training vs stretching for ROM (Afonso 2021)?",
+      "back": "No significant difference (11 RCTs, 452 people).",
+      "x": "Range of Motion Solved: \"found no significant difference between full-range strength training and stretching for improving ROM\""
+    },
+    {
+      "id": "rm-028",
+      "type": "flip",
+      "concept": "strength-vs-stretching",
+      "drive_url": "https://docs.google.com/document/d/1ursrHCzqyPVD4eNN1KVha1_npw8CnfpXugics7PBxZY/edit",
+      "cite": "Range of Motion Solved, Section 10; 2023 meta-analysis (55 studies, 2,756 people)",
+      "front": "Which resistance training did not significantly improve ROM (2023 meta-analysis)?",
+      "back": "Body-weight-only training.",
+      "x": "Range of Motion Solved: \"Untrained people gained more than trained people, and body-weight-only training did not produce a significant gain\""
+    },
+    {
+      "id": "rm-029",
+      "type": "flip",
+      "concept": "strength-vs-stretching",
+      "drive_url": "https://docs.google.com/document/d/1ursrHCzqyPVD4eNN1KVha1_npw8CnfpXugics7PBxZY/edit",
+      "cite": "Range of Motion Solved, Section 15; 6-week RCT (35 dance students), not PAILs",
+      "front": "Dancers: end-range strength vs stretching for active range?",
+      "back": "End-range strength raised active range 23%, vs 19% gentle and 10% intense stretching; passive range similar.",
+      "x": "Range of Motion Solved: \"end range strength training raised active range by 23%, compared with 19% for gentle stretching and 10% for their usual intense stretching\""
+    },
+    {
+      "id": "rm-030",
+      "type": "flip",
+      "concept": "nervous-system-and-safety",
+      "drive_url": "https://docs.google.com/document/d/1ursrHCzqyPVD4eNN1KVha1_npw8CnfpXugics7PBxZY/edit",
+      "cite": "Range of Motion Solved, Section 12",
+      "front": "Can a joint feel tight without the tissue being short?",
+      "back": "Yes; the nervous system redistributes muscle activity to protect a region judged at risk.",
+      "x": "Range of Motion Solved: \"So a joint can feel tight without the tissue being short.\""
+    },
+    {
+      "id": "rm-031",
+      "type": "flip",
+      "concept": "nervous-system-and-safety",
+      "drive_url": "https://docs.google.com/document/d/1ursrHCzqyPVD4eNN1KVha1_npw8CnfpXugics7PBxZY/edit",
+      "cite": "Range of Motion Solved, Section 12; Grossman 2023, 39 physiologists 2026",
+      "front": "Should Polyvagal Theory explain end-range tolerance?",
+      "back": "No need; its claims are disputed. Feeling safe aiding tolerance fits the stretch tolerance research.",
+      "x": "Range of Motion Solved: \"The practical point that feeling safe and calm may help a person tolerate end range does not need Polyvagal Theory\""
+    },
+    {
+      "id": "rm-032",
+      "type": "flip",
+      "concept": "nervous-system-and-safety",
+      "drive_url": "https://docs.google.com/document/d/1ursrHCzqyPVD4eNN1KVha1_npw8CnfpXugics7PBxZY/edit",
+      "cite": "Range of Motion Solved, Section 16; FRC, Warwick Agreement",
+      "front": "What is a \"closing joint pinch\" and what do you do?",
+      "back": "Sharp pain or pinch on the shortening side; avoid that angle; a pinch that keeps returning is a reason to refer.",
+      "x": "Range of Motion Solved: \"A sharp pain or pinch on the closing side of a joint, the side that is shortening, is treated in FRC as a warning sign ... A pinch that keeps returning is a reason to refer to a clinician.\""
+    },
+    {
+      "id": "rm-033",
+      "type": "flip",
+      "concept": "nervous-system-and-safety",
+      "drive_url": "https://docs.google.com/document/d/1ursrHCzqyPVD4eNN1KVha1_npw8CnfpXugics7PBxZY/edit",
+      "cite": "Range of Motion Solved, Section 16",
+      "front": "When should maximal end-range isometrics not be done?",
+      "back": "On acute injuries, inflamed joints or painful conditions.",
+      "x": "Range of Motion Solved: \"should not be done on acute injuries, inflamed joints or painful conditions\""
+    },
+    {
+      "id": "rm-034",
+      "type": "flip",
+      "concept": "nervous-system-and-safety",
+      "drive_url": "https://docs.google.com/document/d/1ursrHCzqyPVD4eNN1KVha1_npw8CnfpXugics7PBxZY/edit",
+      "cite": "Range of Motion Solved, Section 16; Markow Training Systems (coach source)",
+      "front": "Beginner end-range isometric dose (Markow)?",
+      "back": "1 to 3 sets of 30-second contractions at 0 to 30% effort, practicing ramping up and down.",
+      "x": "Range of Motion Solved: \"Beginners start low, with 1 to 3 sets of 30 second contractions at 0 to 30% effort and practice ramping effort up and down\""
+    },
+    {
+      "id": "rm-035",
+      "type": "flip",
+      "concept": "mobility-programming",
+      "drive_url": "https://docs.google.com/document/d/1ursrHCzqyPVD4eNN1KVha1_npw8CnfpXugics7PBxZY/edit",
+      "cite": "Range of Motion Solved, Section 17; stretching meta-analysis",
+      "front": "What predicted stretching range gains: session length or weekly volume?",
+      "back": "Total weekly time and sessions per week; single-session length did not.",
+      "x": "Range of Motion Solved: \"total weekly time and the number of sessions per week predicted range gains, while the length of a single session did not\""
+    },
+    {
+      "id": "rm-036",
+      "type": "flip",
+      "concept": "mobility-programming",
+      "drive_url": "https://docs.google.com/document/d/1ursrHCzqyPVD4eNN1KVha1_npw8CnfpXugics7PBxZY/edit",
+      "cite": "Range of Motion Solved, Section 17; detraining meta-analysis, low certainty",
+      "front": "What happens to ROM after 2 to 6 weeks off stretching?",
+      "back": "It falls slightly from post-training but stays above baseline; low certainty.",
+      "x": "Range of Motion Solved: \"ROM fell slightly from its post-training level (effect size = -0.41) but stayed above where it started (effect size = 0.55)\""
+    },
+    {
+      "id": "rm-037",
+      "type": "flip",
+      "concept": "mobility-programming",
+      "drive_url": "https://docs.google.com/document/d/1ursrHCzqyPVD4eNN1KVha1_npw8CnfpXugics7PBxZY/edit",
+      "cite": "Range of Motion Solved, Section 17; ACSM position stand",
+      "front": "ACSM-based stretching frequency guideline?",
+      "back": "At least twice per week to maintain normal ROM; 3 to 7 days per week for tight joints.",
+      "x": "Range of Motion Solved: \"stretch at least twice per week to maintain normal ROM and three to seven days per week for joints that are tight\""
+    },
+    {
+      "id": "rm-038",
+      "type": "flip",
+      "concept": "mobility-programming",
+      "drive_url": "https://docs.google.com/document/d/1ursrHCzqyPVD4eNN1KVha1_npw8CnfpXugics7PBxZY/edit",
+      "cite": "Range of Motion Solved, Section 17",
+      "front": "What should come first for most people: strength training or end-range work?",
+      "back": "Full-range strength training first, then targeted end-range work where a joint is limited.",
+      "x": "Range of Motion Solved: \"it makes sense to put strength training first and add targeted end range work where a joint is limited\""
+    }
+  ]
+}
