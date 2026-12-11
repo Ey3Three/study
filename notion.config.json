@@ -518,6 +518,173 @@
           "label": "Mobility programming"
         }
       ]
+    },
+    {
+      "id": "isometrics",
+      "notion": "Isometrics",
+      "title": "Isometrics (Solved)",
+      "version": 1,
+      "source_url": "https://docs.google.com/document/d/17a--kVO0T7HbJpbCN0GD4ma3zBkpWPrJ-Ub7_Fqha1A/edit",
+      "concepts": [
+        {
+          "id": "pushing-vs-holding",
+          "label": "Pushing vs holding"
+        },
+        {
+          "id": "isometrics-and-blood-pressure",
+          "label": "Isometrics and blood pressure"
+        },
+        {
+          "id": "isometrics-for-tendons",
+          "label": "Isometrics for tendons"
+        },
+        {
+          "id": "neural-adaptations-to-isometrics",
+          "label": "Neural adaptations to isometrics"
+        },
+        {
+          "id": "muscle-length-and-growth",
+          "label": "Muscle length and growth"
+        },
+        {
+          "id": "rapid-force-and-transfer",
+          "label": "Rapid force and transfer"
+        },
+        {
+          "id": "joint-angle-specificity",
+          "label": "Joint angle specificity"
+        },
+        {
+          "id": "adaptive-force-and-quasi-isometrics",
+          "label": "Adaptive force and quasi-isometrics"
+        },
+        {
+          "id": "mental-fatigue-and-force",
+          "label": "Mental fatigue and force"
+        },
+        {
+          "id": "isometrics-in-rehab",
+          "label": "Isometrics in rehab"
+        },
+        {
+          "id": "isometric-programming",
+          "label": "Isometric programming"
+        },
+        {
+          "id": "isometric-research-gaps",
+          "label": "Isometric research gaps"
+        }
+      ]
+    },
+    {
+      "id": "muscle-recovery",
+      "notion": "Muscle Recovery",
+      "title": "Muscle Recovery (Solved)",
+      "version": 1,
+      "source_url": "https://docs.google.com/document/d/1H-ZhJB9sxjDMkS0Zf0CSAv4Eh3NgO_asbUdqgDMJRoY/edit",
+      "concepts": [
+        {
+          "id": "muscle-damage-eimd",
+          "label": "Muscle damage (EIMD)"
+        },
+        {
+          "id": "strength-as-a-damage-marker",
+          "label": "Strength as a damage marker"
+        },
+        {
+          "id": "imtp-and-cmj-testing",
+          "label": "IMTP and CMJ testing"
+        },
+        {
+          "id": "recovery-timelines",
+          "label": "Recovery timelines"
+        },
+        {
+          "id": "muscle-length-and-recovery",
+          "label": "Muscle length and recovery"
+        },
+        {
+          "id": "stretching-and-recovery",
+          "label": "Stretching and recovery"
+        },
+        {
+          "id": "recovery-aids",
+          "label": "Recovery aids"
+        },
+        {
+          "id": "aging-and-clinical-recovery",
+          "label": "Aging and clinical recovery"
+        },
+        {
+          "id": "dynamic-strength-index",
+          "label": "Dynamic strength index"
+        },
+        {
+          "id": "long-length-adaptations",
+          "label": "Long-length adaptations"
+        }
+      ]
+    },
+    {
+      "id": "exercise-science",
+      "notion": "Exercise Science",
+      "title": "Exercise Science (Solved)",
+      "version": 1,
+      "source_url": "https://docs.google.com/document/d/1BnjGqdZMw55l5YyI6qHEVNbwARg9j4me8Lf0mOfZQVQ/edit",
+      "concepts": [
+        {
+          "id": "exercise-science-subdisciplines",
+          "label": "Exercise science subdisciplines"
+        },
+        {
+          "id": "exercise-and-depression",
+          "label": "Exercise and depression"
+        },
+        {
+          "id": "blood-pressure-and-heart-health",
+          "label": "Blood pressure and heart health"
+        },
+        {
+          "id": "response-variation",
+          "label": "Response variation"
+        },
+        {
+          "id": "training-principles-and-dose",
+          "label": "Training principles and dose"
+        },
+        {
+          "id": "concurrent-training",
+          "label": "Concurrent training"
+        },
+        {
+          "id": "acute-exercise-responses",
+          "label": "Acute exercise responses"
+        },
+        {
+          "id": "energy-systems-and-lactate",
+          "label": "Energy systems and lactate"
+        },
+        {
+          "id": "chronic-adaptations",
+          "label": "Chronic adaptations"
+        },
+        {
+          "id": "bone-loading",
+          "label": "Bone loading"
+        },
+        {
+          "id": "protein-timing",
+          "label": "Protein timing"
+        },
+        {
+          "id": "immunity-and-the-brain",
+          "label": "Immunity and the brain"
+        },
+        {
+          "id": "exercise-research-limits",
+          "label": "Exercise research limits"
+        }
+      ]
     }
   ],
   "speech": {

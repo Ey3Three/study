@@ -1,0 +1,592 @@
+{
+  "id": "exercise-science",
+  "title": "Exercise Science (Solved)",
+  "version": 1,
+  "source_url": "https://docs.google.com/document/d/1BnjGqdZMw55l5YyI6qHEVNbwARg9j4me8Lf0mOfZQVQ/edit",
+  "concepts": [
+    {
+      "id": "exercise-science-subdisciplines",
+      "label": "Exercise science subdisciplines"
+    },
+    {
+      "id": "exercise-and-depression",
+      "label": "Exercise and depression"
+    },
+    {
+      "id": "blood-pressure-and-heart-health",
+      "label": "Blood pressure and heart health"
+    },
+    {
+      "id": "response-variation",
+      "label": "Response variation"
+    },
+    {
+      "id": "training-principles-and-dose",
+      "label": "Training principles and dose"
+    },
+    {
+      "id": "concurrent-training",
+      "label": "Concurrent training"
+    },
+    {
+      "id": "acute-exercise-responses",
+      "label": "Acute exercise responses"
+    },
+    {
+      "id": "energy-systems-and-lactate",
+      "label": "Energy systems and lactate"
+    },
+    {
+      "id": "chronic-adaptations",
+      "label": "Chronic adaptations"
+    },
+    {
+      "id": "bone-loading",
+      "label": "Bone loading"
+    },
+    {
+      "id": "protein-timing",
+      "label": "Protein timing"
+    },
+    {
+      "id": "immunity-and-the-brain",
+      "label": "Immunity and the brain"
+    },
+    {
+      "id": "exercise-research-limits",
+      "label": "Exercise research limits"
+    }
+  ],
+  "cards": [
+    {
+      "id": "es-001",
+      "type": "flip",
+      "concept": "exercise-science-subdisciplines",
+      "drive_url": "https://docs.google.com/document/d/1BnjGqdZMw55l5YyI6qHEVNbwARg9j4me8Lf0mOfZQVQ/edit",
+      "cite": "Exercise Science Solved, Field definition; ACSM position stand",
+      "front": "What is exercise science?",
+      "back": "The study of physiological, biomechanical and psychological responses and adaptations to physical activity.",
+      "x": "Exercise Science Solved: \"Exercise science is defined as the systematic study of human physiological, biomechanical, and psychological responses and adaptations to physical activity\""
+    },
+    {
+      "id": "es-002",
+      "type": "flip",
+      "concept": "exercise-science-subdisciplines",
+      "drive_url": "https://docs.google.com/document/d/1BnjGqdZMw55l5YyI6qHEVNbwARg9j4me8Lf0mOfZQVQ/edit",
+      "cite": "Exercise Science Solved, Field definition; ACSM position stands page",
+      "front": "How does exercise science differ from sports medicine?",
+      "back": "Sports medicine: clinical diagnosis and management. Exercise science: the mechanisms behind performance, conditioning and pre-rehab.",
+      "x": "Exercise Science Solved: \"While sports medicine emphasizes acute clinical diagnosis and pathological management, exercise science establishes the mechanistic framework for performance optimization, physical conditioning, and pre-rehabilitation\""
+    },
+    {
+      "id": "es-003",
+      "type": "flip",
+      "concept": "exercise-and-depression",
+      "drive_url": "https://docs.google.com/document/d/1BnjGqdZMw55l5YyI6qHEVNbwARg9j4me8Lf0mOfZQVQ/edit",
+      "cite": "Exercise Science Solved, What this means for teaching; Noetel 2024 BMJ network meta-analysis (218 RCTs)",
+      "front": "How well did yoga ease depression in trials?",
+      "back": "About as much as walking or jogging (g −0.55 vs active controls), and well tolerated. Very low confidence.",
+      "x": "Exercise Science Solved: \"Yoga reduced depressive symptoms in trials about as much as walking or jogging (g −0.55 against active controls), and students tolerated it well (dropout odds ratio 0.57); confidence in those estimates is very low\""
+    },
+    {
+      "id": "es-004",
+      "type": "flip",
+      "concept": "exercise-and-depression",
+      "drive_url": "https://docs.google.com/document/d/1BnjGqdZMw55l5YyI6qHEVNbwARg9j4me8Lf0mOfZQVQ/edit",
+      "cite": "Exercise Science Solved, What this means for teaching",
+      "front": "What does the doc say goes on a slide about yoga and depression?",
+      "back": "\"Yoga eased depression in trials,\" with a referral line for anyone in treatment.",
+      "x": "Exercise Science Solved: \"so the claim on a slide is \"yoga eased depression in trials\" with a referral line for anyone in treatment\""
+    },
+    {
+      "id": "es-005",
+      "type": "flip",
+      "concept": "exercise-and-depression",
+      "drive_url": "https://docs.google.com/document/d/1BnjGqdZMw55l5YyI6qHEVNbwARg9j4me8Lf0mOfZQVQ/edit",
+      "cite": "Exercise Science Solved, Depression; Noetel 2024 BMJ",
+      "front": "Rank the main exercise types for depression (effect vs active controls).",
+      "back": "Walking or jogging g −0.62, yoga −0.55, strength −0.49, mixed aerobic −0.43.",
+      "x": "Exercise Science Solved: \"walking or jogging g = −0.62 (95% CrI −0.80 to −0.45), yoga −0.55 (−0.73 to −0.36), strength training −0.49 (−0.69 to −0.29), mixed aerobic −0.43 (−0.61 to −0.24)\""
+    },
+    {
+      "id": "es-006",
+      "type": "flip",
+      "concept": "exercise-and-depression",
+      "drive_url": "https://docs.google.com/document/d/1BnjGqdZMw55l5YyI6qHEVNbwARg9j4me8Lf0mOfZQVQ/edit",
+      "cite": "Exercise Science Solved, Depression; Noetel 2024 BMJ",
+      "front": "How did intensity relate to the depression effect?",
+      "back": "Effects rose with intensity: light g −0.58, vigorous −0.74.",
+      "x": "Exercise Science Solved: \"Effects rose with prescribed intensity: light activity g −0.58, vigorous −0.74\""
+    },
+    {
+      "id": "es-007",
+      "type": "flip",
+      "concept": "exercise-and-depression",
+      "drive_url": "https://docs.google.com/document/d/1BnjGqdZMw55l5YyI6qHEVNbwARg9j4me8Lf0mOfZQVQ/edit",
+      "cite": "Exercise Science Solved, Depression; Noetel 2024 BMJ",
+      "front": "Which exercise types had lower dropout than controls in depression trials?",
+      "back": "Strength training (odds ratio 0.55) and yoga (0.57).",
+      "x": "Exercise Science Solved: \"Strength training and yoga were well tolerated, with lower dropout than active controls (odds ratios 0.55 and 0.57)\""
+    },
+    {
+      "id": "es-008",
+      "type": "flip",
+      "concept": "exercise-and-depression",
+      "drive_url": "https://docs.google.com/document/d/1BnjGqdZMw55l5YyI6qHEVNbwARg9j4me8Lf0mOfZQVQ/edit",
+      "cite": "Exercise Science Solved, Depression; Noetel 2024 BMJ, low/very low",
+      "front": "How confident is the evidence on exercise for depression?",
+      "back": "Low for walking or jogging; very low for the other types.",
+      "x": "Exercise Science Solved: \"Confidence was low for walking or jogging and very low for the other modalities (CINeMA)\""
+    },
+    {
+      "id": "es-009",
+      "type": "flip",
+      "concept": "exercise-and-depression",
+      "drive_url": "https://docs.google.com/document/d/1BnjGqdZMw55l5YyI6qHEVNbwARg9j4me8Lf0mOfZQVQ/edit",
+      "cite": "Exercise Science Solved, Depression (gap)",
+      "front": "What is known about why exercise eases depression?",
+      "back": "Proposed: monoamines, HPA axis, BDNF, self-efficacy. Mechanism data is a GAP.",
+      "x": "Exercise Science Solved: \"Proposed mechanisms include monoamine regulation, HPA axis changes, BDNF, and self-efficacy; GAP: mechanism data, research and add to Drive\""
+    },
+    {
+      "id": "es-010",
+      "type": "flip",
+      "concept": "blood-pressure-and-heart-health",
+      "drive_url": "https://docs.google.com/document/d/1BnjGqdZMw55l5YyI6qHEVNbwARg9j4me8Lf0mOfZQVQ/edit",
+      "cite": "Exercise Science Solved, What this means for teaching; Edwards 2023 BJSM network meta-analysis",
+      "front": "Which training mode lowered resting blood pressure most?",
+      "back": "Isometric training (SBP −8.24, DBP −4.00 mmHg); wall squats most of all (−10.47/−5.33).",
+      "x": "Exercise Science Solved: \"Isometric training lowered resting blood pressure more than any other mode (SBP −8.24, DBP −4.00 mmHg), and wall squats the most (−10.47/−5.33)\""
+    },
+    {
+      "id": "es-011",
+      "type": "flip",
+      "concept": "blood-pressure-and-heart-health",
+      "drive_url": "https://docs.google.com/document/d/1BnjGqdZMw55l5YyI6qHEVNbwARg9j4me8Lf0mOfZQVQ/edit",
+      "cite": "Exercise Science Solved, What this means for teaching (gap)",
+      "front": "Is there blood pressure data for yoga holds like Chair pose?",
+      "back": "No: the trials used set wall-squat protocols. Yoga hold data is a GAP.",
+      "x": "Exercise Science Solved: \"The trials used set wall-squat protocols; GAP: blood pressure data for yoga holds such as Chair pose\""
+    },
+    {
+      "id": "es-012",
+      "type": "flip",
+      "concept": "blood-pressure-and-heart-health",
+      "drive_url": "https://docs.google.com/document/d/1BnjGqdZMw55l5YyI6qHEVNbwARg9j4me8Lf0mOfZQVQ/edit",
+      "cite": "Exercise Science Solved, Modality table; Edwards 2023 BJSM",
+      "front": "How did aerobic, resistance and combined training compare for resting BP?",
+      "back": "Aerobic −4.49/−2.53, resistance −4.55/−3.04, combined −6.04/−2.54 mmHg.",
+      "x": "Exercise Science Solved: \"SBP −4.49, DBP −2.53 mmHg ... SBP −4.55, DBP −3.04 mmHg ... SBP −6.04, DBP −2.54 mmHg\""
+    },
+    {
+      "id": "es-013",
+      "type": "flip",
+      "concept": "blood-pressure-and-heart-health",
+      "drive_url": "https://docs.google.com/document/d/1BnjGqdZMw55l5YyI6qHEVNbwARg9j4me8Lf0mOfZQVQ/edit",
+      "cite": "Exercise Science Solved, Cardiovascular disease; ACSM position stand",
+      "front": "How much does regular physical activity cut cardiovascular disease and mortality?",
+      "back": "By 30% to 40%.",
+      "x": "Exercise Science Solved: \"Regular physical activity reduces cardiovascular disease incidence and overall mortality by 30% to 40%\""
+    },
+    {
+      "id": "es-014",
+      "type": "flip",
+      "concept": "response-variation",
+      "drive_url": "https://docs.google.com/document/d/1BnjGqdZMw55l5YyI6qHEVNbwARg9j4me8Lf0mOfZQVQ/edit",
+      "cite": "Exercise Science Solved, Individual variation; Bouchard 1999 HERITAGE (481 adults)",
+      "front": "On the same 20-week program, how much did VO2max gains vary?",
+      "back": "From almost nothing to more than 1 L/min (HERITAGE).",
+      "x": "Exercise Science Solved: \"On the same 20-week program, VO2max gains ranged from almost nothing to more than 1 L/min, with heritability up to 47% ... yet individual responses ranged from virtually no gain (\"non-responders\") to increases exceeding 1,000 mL/min (\"high responders\")\""
+    },
+    {
+      "id": "es-015",
+      "type": "flip",
+      "concept": "response-variation",
+      "drive_url": "https://docs.google.com/document/d/1BnjGqdZMw55l5YyI6qHEVNbwARg9j4me8Lf0mOfZQVQ/edit",
+      "cite": "Exercise Science Solved, What this means for teaching",
+      "front": "What does that spread mean for a class?",
+      "back": "Students on the same sequence progress at different rates, and that spread is normal.",
+      "x": "Exercise Science Solved: \"Students on the same sequence progress at different rates, and that spread is normal\""
+    },
+    {
+      "id": "es-016",
+      "type": "flip",
+      "concept": "response-variation",
+      "drive_url": "https://docs.google.com/document/d/1BnjGqdZMw55l5YyI6qHEVNbwARg9j4me8Lf0mOfZQVQ/edit",
+      "cite": "Exercise Science Solved, Individual variation; Bouchard 1999 HERITAGE",
+      "front": "How heritable is VO2max trainability?",
+      "back": "About 47% genetically determined, with maternal transmission about 28%.",
+      "x": "Exercise Science Solved: \"~47% of the variance in trainability is genetically determined, with maternal transmission contributing ~28% of the variance\""
+    },
+    {
+      "id": "es-017",
+      "type": "flip",
+      "concept": "response-variation",
+      "drive_url": "https://docs.google.com/document/d/1BnjGqdZMw55l5YyI6qHEVNbwARg9j4me8Lf0mOfZQVQ/edit",
+      "cite": "Exercise Science Solved, Individual variation; Wolpern 2015 (36 completers, ACE-funded), small",
+      "front": "What often explains \"non-responders\"?",
+      "back": "Intensity set by % of max, ignoring personal thresholds. Threshold-based dosing made 12 of 12 respond vs 5 of 12.",
+      "x": "Exercise Science Solved: \"often reflects standardized relative intensity prescriptions ... that fail to account for individual metabolic thresholds ... threshold-based prescription made all 12 trained participants responders, against 5 of 12 with a standard %HRR prescription\""
+    },
+    {
+      "id": "es-018",
+      "type": "flip",
+      "concept": "training-principles-and-dose",
+      "drive_url": "https://docs.google.com/document/d/1BnjGqdZMw55l5YyI6qHEVNbwARg9j4me8Lf0mOfZQVQ/edit",
+      "cite": "Exercise Science Solved, What this means for teaching; Pelland 2026 meta-regression (read via summary)",
+      "front": "Where do strength gains plateau with weekly sets?",
+      "back": "Near 3 to 4 weekly sets per muscle.",
+      "x": "Exercise Science Solved: \"Strength gains plateau near 3 to 4 weekly sets per muscle\""
+    },
+    {
+      "id": "es-019",
+      "type": "flip",
+      "concept": "training-principles-and-dose",
+      "drive_url": "https://docs.google.com/document/d/1BnjGqdZMw55l5YyI6qHEVNbwARg9j4me8Lf0mOfZQVQ/edit",
+      "cite": "Exercise Science Solved, Volume; Pelland 2026 meta-regression (67 studies, read via summary)",
+      "front": "Is there a magic number of sets for muscle growth?",
+      "back": "No: growth keeps rising with volume at a shrinking rate, about +0.24% per added weekly set near average.",
+      "x": "Exercise Science Solved: \"muscle growth keeps rising with volume at a shrinking rate, with no magic set number ... about +0.24% muscle size per added weekly set near the average volume, no fixed threshold such as 10, 15, or 20 sets\""
+    },
+    {
+      "id": "es-020",
+      "type": "flip",
+      "concept": "training-principles-and-dose",
+      "drive_url": "https://docs.google.com/document/d/1BnjGqdZMw55l5YyI6qHEVNbwARg9j4me8Lf0mOfZQVQ/edit",
+      "cite": "Exercise Science Solved, Contested frontiers; Pelland 2026",
+      "front": "Where does uncertainty about high training volume get large?",
+      "back": "Beyond roughly 25 to 30 weekly sets; 43 or more sets are too poorly documented to judge.",
+      "x": "Exercise Science Solved: \"Uncertainty rises sharply beyond roughly 25 to 30 weekly sets, and volumes of 43 or more sets are too poorly documented to judge\""
+    },
+    {
+      "id": "es-021",
+      "type": "flip",
+      "concept": "training-principles-and-dose",
+      "drive_url": "https://docs.google.com/document/d/1BnjGqdZMw55l5YyI6qHEVNbwARg9j4me8Lf0mOfZQVQ/edit",
+      "cite": "Exercise Science Solved, Training principles; ACSM position stand",
+      "front": "What is the SAID principle?",
+      "back": "Adaptations are specific to the energy systems, movement velocity, force vectors and motor patterns trained.",
+      "x": "Exercise Science Solved: \"The Specific Adaptations to Imposed Demands principle dictates that biological adaptations are specific to the energy systems, movement velocity, force vectors, and motor patterns trained\""
+    },
+    {
+      "id": "es-022",
+      "type": "flip",
+      "concept": "training-principles-and-dose",
+      "drive_url": "https://docs.google.com/document/d/1BnjGqdZMw55l5YyI6qHEVNbwARg9j4me8Lf0mOfZQVQ/edit",
+      "cite": "Exercise Science Solved, Training principles; ACSM 1998 position stand",
+      "front": "What is progressive overload?",
+      "back": "Adaptation needs stress beyond what you're used to, adjusted by intensity, volume, frequency or complexity.",
+      "x": "Exercise Science Solved: \"Adaptation requires systematic exposure to training stresses exceeding customary physical thresholds ... Overload is managed by adjusting intensity, volume, frequency, or mechanical complexity\""
+    },
+    {
+      "id": "es-023",
+      "type": "flip",
+      "concept": "training-principles-and-dose",
+      "drive_url": "https://docs.google.com/document/d/1BnjGqdZMw55l5YyI6qHEVNbwARg9j4me8Lf0mOfZQVQ/edit",
+      "cite": "Exercise Science Solved, Training principles; ACSM 1998 position stand",
+      "front": "Linear vs undulating periodization?",
+      "back": "Linear: from high volume and low intensity toward low volume and high intensity. Undulating: rotate them daily or weekly.",
+      "x": "Exercise Science Solved: \"Linear models transition progressively from high-volume, low-intensity phases toward low-volume, high-intensity phases. Undulating models rotate volume and intensity frequently (daily or weekly)\""
+    },
+    {
+      "id": "es-024",
+      "type": "flip",
+      "concept": "training-principles-and-dose",
+      "drive_url": "https://docs.google.com/document/d/1BnjGqdZMw55l5YyI6qHEVNbwARg9j4me8Lf0mOfZQVQ/edit",
+      "cite": "Exercise Science Solved, Key literature; Garber 2011 ACSM position stand",
+      "front": "What weekly exercise does the ACSM guideline recommend for healthy adults?",
+      "back": "150 min moderate or 75 min vigorous, alongside biweekly resistance training.",
+      "x": "Exercise Science Solved: \"150 min/wk moderate or 75 min/wk vigorous exercise alongside biweekly resistance training\""
+    },
+    {
+      "id": "es-025",
+      "type": "flip",
+      "concept": "training-principles-and-dose",
+      "drive_url": "https://docs.google.com/document/d/1BnjGqdZMw55l5YyI6qHEVNbwARg9j4me8Lf0mOfZQVQ/edit",
+      "cite": "Exercise Science Solved, Contested frontiers; single personalized-training study cited",
+      "front": "HIIT vs moderate continuous training over the long term?",
+      "back": "Similar gains in body composition, BP and metabolic markers; HIIT's strain can hurt adherence in inactive people.",
+      "x": "Exercise Science Solved: \"long-term interventions demonstrate comparable improvements in body composition, blood pressure, and metabolic markers between HIIT and MICT ... the high perceptual strain of HIIT can diminish compliance in inactive populations\""
+    },
+    {
+      "id": "es-026",
+      "type": "flip",
+      "concept": "training-principles-and-dose",
+      "drive_url": "https://docs.google.com/document/d/1BnjGqdZMw55l5YyI6qHEVNbwARg9j4me8Lf0mOfZQVQ/edit",
+      "cite": "Exercise Science Solved, Detraining; ACSM position stand (ResearchGate copy)",
+      "front": "What happens to cardio fitness and strength when you stop training?",
+      "back": "Cardio fitness drops within 1 to 2 weeks; strength decays more slowly.",
+      "x": "Exercise Science Solved: \"Cardiorespiratory fitness declines within 1 to 2 weeks, driven by rapid drops in plasma volume and mitochondrial enzyme activity ... Skeletal muscle strength decays more slowly\""
+    },
+    {
+      "id": "es-027",
+      "type": "flip",
+      "concept": "concurrent-training",
+      "drive_url": "https://docs.google.com/document/d/1BnjGqdZMw55l5YyI6qHEVNbwARg9j4me8Lf0mOfZQVQ/edit",
+      "cite": "Exercise Science Solved, What this means for teaching; Schumann 2022 meta-analysis (43 studies)",
+      "front": "Does adding cardio to strength work hurt muscle growth or max strength?",
+      "back": "No; only explosive strength dropped, mainly when both were in the same session.",
+      "x": "Exercise Science Solved: \"Adding cardio to strength work left muscle growth and maximal strength unchanged; only explosive strength dropped, mainly when both happened in the same session\""
+    },
+    {
+      "id": "es-028",
+      "type": "flip",
+      "concept": "concurrent-training",
+      "drive_url": "https://docs.google.com/document/d/1BnjGqdZMw55l5YyI6qHEVNbwARg9j4me8Lf0mOfZQVQ/edit",
+      "cite": "Exercise Science Solved, Concurrent training; Schumann 2022",
+      "front": "How far apart should cardio and strength sessions be to avoid the explosive-strength drop?",
+      "back": "3 hours or more; then the effect was not significant.",
+      "x": "Exercise Science Solved: \"with 3 hours or more between sessions, the effect was not significant\""
+    },
+    {
+      "id": "es-029",
+      "type": "flip",
+      "concept": "concurrent-training",
+      "drive_url": "https://docs.google.com/document/d/1BnjGqdZMw55l5YyI6qHEVNbwARg9j4me8Lf0mOfZQVQ/edit",
+      "cite": "Exercise Science Solved, Concurrent training; Hickson (as cited)",
+      "front": "What was the original \"interference effect\" hypothesis?",
+      "back": "That concurrent training blunts both adaptations, with endurance-driven AMPK inhibiting mTORC1.",
+      "x": "Exercise Science Solved: \"The \"interference effect,\" first identified by Hickson, hypothesized that concurrent strength and endurance training blunts adaptations in both modalities due to conflicting signaling pathways ... it was hypothesized that AMPK activation from endurance exercise directly inhibits mTORC1\""
+    },
+    {
+      "id": "es-030",
+      "type": "flip",
+      "concept": "acute-exercise-responses",
+      "drive_url": "https://docs.google.com/document/d/1BnjGqdZMw55l5YyI6qHEVNbwARg9j4me8Lf0mOfZQVQ/edit",
+      "cite": "Exercise Science Solved, Acute responses; ACSM 1998 position stand",
+      "front": "How does cardiac output change from rest to maximal exercise?",
+      "back": "From about 5 L/min to over 35 to 40 L/min in elite endurance athletes.",
+      "x": "Exercise Science Solved: \"increases proportionally with metabolic demand from a resting baseline of approximately 5 L/min to over 35–40 L/min during maximal exertion in elite endurance athletes\""
+    },
+    {
+      "id": "es-031",
+      "type": "flip",
+      "concept": "acute-exercise-responses",
+      "drive_url": "https://docs.google.com/document/d/1BnjGqdZMw55l5YyI6qHEVNbwARg9j4me8Lf0mOfZQVQ/edit",
+      "cite": "Exercise Science Solved, Acute responses (no source cited)",
+      "front": "What share of cardiac output goes to working muscle at rest vs at max?",
+      "back": "15% to 20% at rest; up to 85% at maximal exercise.",
+      "x": "Exercise Science Solved: \"At rest, active skeletal muscle receives 15% to 20% of total cardiac output; during maximal exercise, muscle beds receive up to 85%\""
+    },
+    {
+      "id": "es-032",
+      "type": "flip",
+      "concept": "acute-exercise-responses",
+      "drive_url": "https://docs.google.com/document/d/1BnjGqdZMw55l5YyI6qHEVNbwARg9j4me8Lf0mOfZQVQ/edit",
+      "cite": "Exercise Science Solved, Acute responses (no source cited)",
+      "front": "What is EPOC?",
+      "back": "Raised oxygen use after exercise to restore balance: phosphocreatine, lactate, temperature, ion gradients.",
+      "x": "Exercise Science Solved: \"excess post-exercise oxygen consumption (EPOC), defined as the elevated rate of oxygen consumption following exercise required to restore homeostatic balance (including phosphocreatine resynthesis, lactate clearance, temperature regulation, and ion gradient restoration)\""
+    },
+    {
+      "id": "es-033",
+      "type": "flip",
+      "concept": "acute-exercise-responses",
+      "drive_url": "https://docs.google.com/document/d/1BnjGqdZMw55l5YyI6qHEVNbwARg9j4me8Lf0mOfZQVQ/edit",
+      "cite": "Exercise Science Solved, Acute responses; personalized-training study cited",
+      "front": "What are ventilatory thresholds 1 and 2?",
+      "back": "VT1: lactate starts to rise; top of low intensity. VT2: lactate builds uncontrollably; the line between sustainable and not.",
+      "x": "Exercise Science Solved: \"defined as the exercise intensity at which blood lactate begins to accumulate above resting levels ... represents the upper limit of low-intensity exercise ... defined as the exercise intensity at which arterial lactate accumulates uncontrollably ... marks the critical threshold between sustainable and unsustainable exertion\""
+    },
+    {
+      "id": "es-034",
+      "type": "flip",
+      "concept": "acute-exercise-responses",
+      "drive_url": "https://docs.google.com/document/d/1BnjGqdZMw55l5YyI6qHEVNbwARg9j4me8Lf0mOfZQVQ/edit",
+      "cite": "Exercise Science Solved, Endocrine dynamics; HERITAGE review (as cited)",
+      "front": "How can working muscle take up glucose without insulin?",
+      "back": "Contraction activates AMPK, which moves GLUT4 to the membrane, even in insulin resistance.",
+      "x": "Exercise Science Solved: \"increases the AMP-to-ATP ratio, activating AMP-activated protein kinase (AMPK) ... Activated AMPK phosphorylates downstream target proteins TBC1D1 and TBC1D4, driving GLUT4 storage vesicles to fuse with the sarcolemma. This pathway allows contracting skeletal muscle to clear plasma glucose effectively even in insulin-resistant conditions\""
+    },
+    {
+      "id": "es-035",
+      "type": "flip",
+      "concept": "energy-systems-and-lactate",
+      "drive_url": "https://docs.google.com/document/d/1BnjGqdZMw55l5YyI6qHEVNbwARg9j4me8Lf0mOfZQVQ/edit",
+      "cite": "Exercise Science Solved, Bioenergetics; lactate review (as cited)",
+      "front": "How long does each energy system power maximal effort?",
+      "back": "Phosphagen: 8 to 10 s. Fast glycolysis: 10 to 120 s. Oxidative: prolonged work at lower power.",
+      "x": "Exercise Science Solved: \"but depletes within 8 to 10 seconds of maximal exertion ... fast glycolysis rapidly generates ATP to sustain maximal efforts lasting 10 to 120 seconds ... it provides high energy capacity at lower power outputs for prolonged exercise\""
+    },
+    {
+      "id": "es-036",
+      "type": "flip",
+      "concept": "energy-systems-and-lactate",
+      "drive_url": "https://docs.google.com/document/d/1BnjGqdZMw55l5YyI6qHEVNbwARg9j4me8Lf0mOfZQVQ/edit",
+      "cite": "Exercise Science Solved, Bioenergetics; Brooks lactate shuttle reviews",
+      "front": "What is the Crossover Concept?",
+      "back": "Fuel shifts with intensity: fats dominate at low intensity (under 45%); carbohydrate takes over as intensity rises.",
+      "x": "Exercise Science Solved: \"Substrate selection is governed by exercise intensity and duration, described by the Crossover Concept ... At low exercise intensities (<45% ... plasma free fatty acids and intramuscular triglycerides serve as the primary substrates ... As intensity increases toward carbohydrate-dependent thresholds, glycolytic flux accelerates\""
+    },
+    {
+      "id": "es-037",
+      "type": "flip",
+      "concept": "energy-systems-and-lactate",
+      "drive_url": "https://docs.google.com/document/d/1BnjGqdZMw55l5YyI6qHEVNbwARg9j4me8Lf0mOfZQVQ/edit",
+      "cite": "Exercise Science Solved, Lactate; Brooks reviews",
+      "front": "Is lactate a waste product?",
+      "back": "No: it's a fuel, a precursor for making glucose, and a signaling molecule.",
+      "x": "Exercise Science Solved: \"Research led by George Brooks established the Lactate Shuttle Theory, redefining lactate as a vital oxidative substrate, gluconeogenic precursor, and signaling molecule\""
+    },
+    {
+      "id": "es-038",
+      "type": "flip",
+      "concept": "energy-systems-and-lactate",
+      "drive_url": "https://docs.google.com/document/d/1BnjGqdZMw55l5YyI6qHEVNbwARg9j4me8Lf0mOfZQVQ/edit",
+      "cite": "Exercise Science Solved, Lactate; Brooks reviews",
+      "front": "Does lactate form only when oxygen is short?",
+      "back": "No: it forms continuously under fully aerobic conditions.",
+      "x": "Exercise Science Solved: \"Lactate forms continuously under fully aerobic conditions as a result of glycolytic flux\""
+    },
+    {
+      "id": "es-039",
+      "type": "flip",
+      "concept": "energy-systems-and-lactate",
+      "drive_url": "https://docs.google.com/document/d/1BnjGqdZMw55l5YyI6qHEVNbwARg9j4me8Lf0mOfZQVQ/edit",
+      "cite": "Exercise Science Solved, Lactate; Brooks 2021 heart review",
+      "front": "Where does lactate go?",
+      "back": "Through MCT1 and MCT4 to oxidative fibers, heart, neurons and liver.",
+      "x": "Exercise Science Solved: \"lactate is transported via Monocarboxylate Transporters (MCT1 and MCT4) to consumer cells, including oxidative muscle fibers, cardiac myocytes, neurons, and hepatocytes\""
+    },
+    {
+      "id": "es-040",
+      "type": "flip",
+      "concept": "chronic-adaptations",
+      "drive_url": "https://docs.google.com/document/d/1BnjGqdZMw55l5YyI6qHEVNbwARg9j4me8Lf0mOfZQVQ/edit",
+      "cite": "Exercise Science Solved, Neural adaptations; ACSM 2026 position stand (news page)",
+      "front": "What drives strength gains in the first 4 to 8 weeks of training?",
+      "back": "Nervous system adaptations: strength rises without proportional muscle growth.",
+      "x": "Exercise Science Solved: \"During the initial 4 to 8 weeks of resistance training, muscle strength increases rapidly without proportional gains in muscle cross-sectional area ... These early strength improvements are driven by central nervous system adaptations\""
+    },
+    {
+      "id": "es-041",
+      "type": "flip",
+      "concept": "chronic-adaptations",
+      "drive_url": "https://docs.google.com/document/d/1BnjGqdZMw55l5YyI6qHEVNbwARg9j4me8Lf0mOfZQVQ/edit",
+      "cite": "Exercise Science Solved, Neural adaptations (gap)",
+      "front": "What is known about Golgi tendon organ changes in early strength gains?",
+      "back": "GAP: no data in the doc. Less antagonist co-activation is proposed.",
+      "x": "Exercise Science Solved: \"Down-regulation of antagonist muscle co-activation is proposed to allow greater net torque around target joints ... GAP: data on Golgi tendon organ desensitization; research and add to Drive\""
+    },
+    {
+      "id": "es-042",
+      "type": "flip",
+      "concept": "chronic-adaptations",
+      "drive_url": "https://docs.google.com/document/d/1BnjGqdZMw55l5YyI6qHEVNbwARg9j4me8Lf0mOfZQVQ/edit",
+      "cite": "Exercise Science Solved, Mitochondrial biogenesis; lactate shuttle review (as cited)",
+      "front": "Which protein coordinates new mitochondria?",
+      "back": "PGC-1α, a master transcriptional coactivator.",
+      "x": "Exercise Science Solved: \"This network expansion is coordinated by peroxisome proliferator-activated receptor gamma coactivator 1-alpha (PGC-1α), defined as a master transcriptional coactivator\""
+    },
+    {
+      "id": "es-043",
+      "type": "flip",
+      "concept": "chronic-adaptations",
+      "drive_url": "https://docs.google.com/document/d/1BnjGqdZMw55l5YyI6qHEVNbwARg9j4me8Lf0mOfZQVQ/edit",
+      "cite": "Exercise Science Solved, Hypertrophy; ACSM 2026 position stand (news page)",
+      "front": "What is the primary trigger for muscle growth?",
+      "back": "Mechanical tension.",
+      "x": "Exercise Science Solved: \"Mechanical tension is the primary mechanical trigger for muscle growth\""
+    },
+    {
+      "id": "es-044",
+      "type": "flip",
+      "concept": "chronic-adaptations",
+      "drive_url": "https://docs.google.com/document/d/1BnjGqdZMw55l5YyI6qHEVNbwARg9j4me8Lf0mOfZQVQ/edit",
+      "cite": "Exercise Science Solved, Hypertrophy; ACSM 2026 position stand (news page)",
+      "front": "What do satellite cells do in muscle growth?",
+      "back": "Fuse with fibers and donate nuclei, preserving each nucleus's domain as fibers grow.",
+      "x": "Exercise Science Solved: \"satellite cells proliferate, differentiate, and fuse with existing fibers, donating nuclei to preserve the myonuclear domain\""
+    },
+    {
+      "id": "es-045",
+      "type": "flip",
+      "concept": "chronic-adaptations",
+      "drive_url": "https://docs.google.com/document/d/1BnjGqdZMw55l5YyI6qHEVNbwARg9j4me8Lf0mOfZQVQ/edit",
+      "cite": "Exercise Science Solved, Cardiovascular adaptations; Kay 2004",
+      "front": "How much and how fast does plasma volume expand with training?",
+      "back": "Up to 20% over several days; one session gave no significant rise at 24 hours.",
+      "x": "Exercise Science Solved: \"Over several days of repeated training, resting plasma volume can rise by up to 20%; a single session produced no significant expansion at 24 hours in one study\""
+    },
+    {
+      "id": "es-046",
+      "type": "flip",
+      "concept": "bone-loading",
+      "drive_url": "https://docs.google.com/document/d/1BnjGqdZMw55l5YyI6qHEVNbwARg9j4me8Lf0mOfZQVQ/edit",
+      "cite": "Exercise Science Solved, Skeletal integrity; Kohrt 2004 ACSM position stand",
+      "front": "What kind of loading builds bone, per ACSM?",
+      "back": "Impact (jumping, plyometrics) and heavy resistance (80–85% 1RM); leisure walking and swimming do little.",
+      "x": "Exercise Science Solved: \"weight-bearing impact activities (e.g., jumping, plyometrics) and heavy resistance training (80–85% 1RM) generate force vectors necessary to stimulate osteogenesis ... Low-impact or non-weight-bearing activities, such as leisure walking or swimming, exert minimal osteogenic effects\""
+    },
+    {
+      "id": "es-047",
+      "type": "flip",
+      "concept": "protein-timing",
+      "drive_url": "https://docs.google.com/document/d/1BnjGqdZMw55l5YyI6qHEVNbwARg9j4me8Lf0mOfZQVQ/edit",
+      "cite": "Exercise Science Solved, Anabolic window; ACSM nutrition statement, Morton 2018",
+      "front": "Is there a strict 30 to 60 minute \"anabolic window\"?",
+      "back": "Reviews challenge it; total daily protein intake carries the effect.",
+      "x": "Exercise Science Solved: \"Recent systematic reviews challenge this rigid timeframe ... Total daily protein intake carries the effect\""
+    },
+    {
+      "id": "es-048",
+      "type": "flip",
+      "concept": "protein-timing",
+      "drive_url": "https://docs.google.com/document/d/1BnjGqdZMw55l5YyI6qHEVNbwARg9j4me8Lf0mOfZQVQ/edit",
+      "cite": "Exercise Science Solved, Anabolic window; Morton 2018 meta-analysis",
+      "front": "Above what daily protein intake did training gains stop increasing?",
+      "back": "About 1.62 g/kg/day (49 RCTs, 1,863 people).",
+      "x": "Exercise Science Solved: \"across 49 RCTs (1,863 participants), added protein stopped increasing resistance-training gains in fat-free mass beyond about 1.62 g/kg/day\""
+    },
+    {
+      "id": "es-049",
+      "type": "flip",
+      "concept": "immunity-and-the-brain",
+      "drive_url": "https://docs.google.com/document/d/1BnjGqdZMw55l5YyI6qHEVNbwARg9j4me8Lf0mOfZQVQ/edit",
+      "cite": "Exercise Science Solved, Immunomodulation; lactate myokine review",
+      "front": "What is a myokine?",
+      "back": "A cytokine or peptide released by contracting muscle that acts locally or through the body.",
+      "x": "Exercise Science Solved: \"myokines, defined as cytokines or peptides synthesized and released by muscle fibers during contraction that exert autocrine, paracrine, or systemic endocrine effects\""
+    },
+    {
+      "id": "es-050",
+      "type": "flip",
+      "concept": "immunity-and-the-brain",
+      "drive_url": "https://docs.google.com/document/d/1BnjGqdZMw55l5YyI6qHEVNbwARg9j4me8Lf0mOfZQVQ/edit",
+      "cite": "Exercise Science Solved, Immunomodulation; single review cited",
+      "front": "What does muscle-made IL-6 do?",
+      "back": "Starts an anti-inflammatory cascade: IL-10 and IL-1ra up, TNF-alpha down.",
+      "x": "Exercise Science Solved: \"Muscle-derived Interleukin-6 (IL-6) acts in an anti-inflammatory cascade, inducing systemic release of Interleukin-10 (IL-10) and Interleukin-1 receptor antagonist (IL-1ra) while suppressing tumor necrosis factor-alpha\""
+    },
+    {
+      "id": "es-051",
+      "type": "flip",
+      "concept": "immunity-and-the-brain",
+      "drive_url": "https://docs.google.com/document/d/1BnjGqdZMw55l5YyI6qHEVNbwARg9j4me8Lf0mOfZQVQ/edit",
+      "cite": "Exercise Science Solved, Immunomodulation; ACSM position stand",
+      "front": "What shape is the exercise and immunity relationship?",
+      "back": "An inverted J: moderate exercise enhances immune surveillance.",
+      "x": "Exercise Science Solved: \"The relationship between physical activity and immune function follows an inverted J-shaped curve ... Moderate exercise enhances immune surveillance\""
+    },
+    {
+      "id": "es-052",
+      "type": "flip",
+      "concept": "immunity-and-the-brain",
+      "drive_url": "https://docs.google.com/document/d/1BnjGqdZMw55l5YyI6qHEVNbwARg9j4me8Lf0mOfZQVQ/edit",
+      "cite": "Exercise Science Solved, Neuroplasticity; BDNF review (2025)",
+      "front": "How does exercise support the brain?",
+      "back": "It raises BDNF, which with VEGF-driven blood vessel growth promotes new neurons in the hippocampus.",
+      "x": "Exercise Science Solved: \"Exercise elevates circulating concentrations of Brain-Derived Neurotrophic Factor (BDNF) ... Systemic BDNF elevation, combined with VEGF-mediated cerebral angiogenesis, promotes neurogenesis within the dentate gyrus of the hippocampus\""
+    },
+    {
+      "id": "es-053",
+      "type": "flip",
+      "concept": "exercise-research-limits",
+      "drive_url": "https://docs.google.com/document/d/1BnjGqdZMw55l5YyI6qHEVNbwARg9j4me8Lf0mOfZQVQ/edit",
+      "cite": "Exercise Science Solved, Methodological limitations",
+      "front": "What methodological limits does the doc list for exercise research?",
+      "back": "Small samples, untrained subjects, %-of-max intensity prescriptions, and publication bias.",
+      "x": "Exercise Science Solved: \"Sample Size Constraints ... Participant Training Status ... Intensity Prescription Heterogeneity ... Publication Bias\""
+    }
+  ]
+}

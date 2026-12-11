@@ -1,0 +1,480 @@
+{
+  "id": "muscle-recovery",
+  "title": "Muscle Recovery (Solved)",
+  "version": 1,
+  "source_url": "https://docs.google.com/document/d/1H-ZhJB9sxjDMkS0Zf0CSAv4Eh3NgO_asbUdqgDMJRoY/edit",
+  "concepts": [
+    {
+      "id": "muscle-damage-eimd",
+      "label": "Muscle damage (EIMD)"
+    },
+    {
+      "id": "strength-as-a-damage-marker",
+      "label": "Strength as a damage marker"
+    },
+    {
+      "id": "imtp-and-cmj-testing",
+      "label": "IMTP and CMJ testing"
+    },
+    {
+      "id": "recovery-timelines",
+      "label": "Recovery timelines"
+    },
+    {
+      "id": "muscle-length-and-recovery",
+      "label": "Muscle length and recovery"
+    },
+    {
+      "id": "stretching-and-recovery",
+      "label": "Stretching and recovery"
+    },
+    {
+      "id": "recovery-aids",
+      "label": "Recovery aids"
+    },
+    {
+      "id": "aging-and-clinical-recovery",
+      "label": "Aging and clinical recovery"
+    },
+    {
+      "id": "dynamic-strength-index",
+      "label": "Dynamic strength index"
+    },
+    {
+      "id": "long-length-adaptations",
+      "label": "Long-length adaptations"
+    }
+  ],
+  "cards": [
+    {
+      "id": "mr-001",
+      "type": "flip",
+      "concept": "muscle-damage-eimd",
+      "drive_url": "https://docs.google.com/document/d/1H-ZhJB9sxjDMkS0Zf0CSAv4Eh3NgO_asbUdqgDMJRoY/edit",
+      "cite": "Muscle Recovery Solved, Pathophysiology of EIMD; Stožer 2020 review",
+      "front": "What type of muscle action mainly drives exercise-induced muscle damage?",
+      "back": "Eccentric actions: lengthening the muscle-tendon unit under tension.",
+      "x": "Muscle Recovery Solved: \"The genesis of functional impairment in the human musculoskeletal system is frequently traced to eccentric muscle actions, which involve the lengthening of the muscle-tendon unit while under tension ... This specific mode of contraction is the primary driver of exercise-induced muscle damage\""
+    },
+    {
+      "id": "mr-002",
+      "type": "flip",
+      "concept": "muscle-damage-eimd",
+      "drive_url": "https://docs.google.com/document/d/1H-ZhJB9sxjDMkS0Zf0CSAv4Eh3NgO_asbUdqgDMJRoY/edit",
+      "cite": "Muscle Recovery Solved, Pathophysiology of EIMD; Stožer 2020 review",
+      "front": "What are \"popped sarcomeres\"?",
+      "back": "The weakest sarcomeres overstretch past filament overlap, then the next-weakest overstretch in turn.",
+      "x": "Muscle Recovery Solved: \"This occurs when the weakest sarcomeres are overstretched beyond their filament overlap, after which the next-weakest sarcomere overstretches in turn\""
+    },
+    {
+      "id": "mr-003",
+      "type": "flip",
+      "concept": "muscle-damage-eimd",
+      "drive_url": "https://docs.google.com/document/d/1H-ZhJB9sxjDMkS0Zf0CSAv4Eh3NgO_asbUdqgDMJRoY/edit",
+      "cite": "Muscle Recovery Solved, Pathophysiology of EIMD; Peake 2017 review",
+      "front": "What does recovery time after muscle damage depend on?",
+      "back": "How much damage there was: shaped by intensity and duration, joint angle or muscle length, and the muscle used.",
+      "x": "Muscle Recovery Solved: \"How long recovery takes depends on the extent of initial damage, which is shaped by exercise intensity and duration, joint angle or muscle length, and the muscle group used\""
+    },
+    {
+      "id": "mr-004",
+      "type": "flip",
+      "concept": "muscle-damage-eimd",
+      "drive_url": "https://docs.google.com/document/d/1H-ZhJB9sxjDMkS0Zf0CSAv4Eh3NgO_asbUdqgDMJRoY/edit",
+      "cite": "Muscle Recovery Solved, Pathophysiology of EIMD; Stožer 2020 review",
+      "front": "What symptoms does muscle damage cause?",
+      "back": "Swelling, decreased ROM, increased passive tension, and delayed onset muscle soreness (DOMS).",
+      "x": "Muscle Recovery Solved: \"clinical symptoms such as muscle swelling, decreased ROM, increased passive tension, and the onset of delayed onset muscle soreness (DOMS)\""
+    },
+    {
+      "id": "mr-005",
+      "type": "flip",
+      "concept": "muscle-damage-eimd",
+      "drive_url": "https://docs.google.com/document/d/1H-ZhJB9sxjDMkS0Zf0CSAv4Eh3NgO_asbUdqgDMJRoY/edit",
+      "cite": "Muscle Recovery Solved, Pathophysiology of EIMD; Lima and Denadai 2015, Peake 2017",
+      "front": "Is inflammation after muscle damage helpful or harmful?",
+      "back": "Both: part of recovery and a source of secondary damage. Tightly regulated inflammation is integral to repair.",
+      "x": "Muscle Recovery Solved: \"The inflammatory response following the initial mechanical insult is part of the recovery process and also a source of secondary damage ... Inflammation that stays tightly regulated is now viewed as integral to muscle repair and regeneration\""
+    },
+    {
+      "id": "mr-006",
+      "type": "flip",
+      "concept": "muscle-damage-eimd",
+      "drive_url": "https://docs.google.com/document/d/1H-ZhJB9sxjDMkS0Zf0CSAv4Eh3NgO_asbUdqgDMJRoY/edit",
+      "cite": "Muscle Recovery Solved, EIMD phase table",
+      "front": "What is the repeated bout effect?",
+      "back": "Reduced damage in later sessions: the adaptation phase of muscle damage.",
+      "x": "Muscle Recovery Solved: \"Repeated Bout Effect (RBE) | Reduced damage in subsequent sessions\""
+    },
+    {
+      "id": "mr-007",
+      "type": "flip",
+      "concept": "strength-as-a-damage-marker",
+      "drive_url": "https://docs.google.com/document/d/1H-ZhJB9sxjDMkS0Zf0CSAv4Eh3NgO_asbUdqgDMJRoY/edit",
+      "cite": "Muscle Recovery Solved, Isometric strength as a biomarker; Paulsen 2012 review",
+      "front": "What is the main indirect marker of muscle damage?",
+      "back": "Loss of maximal force; its size and recovery speed grade the damage.",
+      "x": "Muscle Recovery Solved: \"Change in maximal force-generating capacity is used as the main indirect marker of muscle damage, and the size of the force loss and how fast it recovers are used to grade damage as mild, moderate, or severe\""
+    },
+    {
+      "id": "mr-008",
+      "type": "flip",
+      "concept": "strength-as-a-damage-marker",
+      "drive_url": "https://docs.google.com/document/d/1H-ZhJB9sxjDMkS0Zf0CSAv4Eh3NgO_asbUdqgDMJRoY/edit",
+      "cite": "Muscle Recovery Solved, Temporal profiles; Paulsen 2012 review",
+      "front": "How is muscle damage graded by force loss?",
+      "back": "Mild: 20% or less, back in 48 h. Moderate: 20 to 50%, back in 2 to 7 days. Severe: larger, over a week.",
+      "x": "Muscle Recovery Solved: \"a drop of 20% or less that recovers within 48 hours is mild, a 20% to 50% drop that recovers within 2 to 7 days is moderate, and larger drops lasting more than a week are severe\""
+    },
+    {
+      "id": "mr-009",
+      "type": "flip",
+      "concept": "strength-as-a-damage-marker",
+      "drive_url": "https://docs.google.com/document/d/1H-ZhJB9sxjDMkS0Zf0CSAv4Eh3NgO_asbUdqgDMJRoY/edit",
+      "cite": "Muscle Recovery Solved, Isometric strength as a biomarker; James 2024 meta-analysis",
+      "front": "Do isometric strength gains track 1RM gains?",
+      "back": "Only loosely: across 11 studies the two showed limited proportionality.",
+      "x": "Muscle Recovery Solved: \"Isometric and dynamic strength still behave as separate qualities: across 11 training studies, changes in isometric strength and changes in 1RM strength showed limited proportionality\""
+    },
+    {
+      "id": "mr-010",
+      "type": "flip",
+      "concept": "strength-as-a-damage-marker",
+      "drive_url": "https://docs.google.com/document/d/1H-ZhJB9sxjDMkS0Zf0CSAv4Eh3NgO_asbUdqgDMJRoY/edit",
+      "cite": "Muscle Recovery Solved, Readiness thresholds; Peñailillo 2015",
+      "front": "Which marker detects muscle damage more sensitively than peak force?",
+      "back": "Late-phase rate of force development (100 to 200 ms); it fell 7 to 19% more than peak torque.",
+      "x": "Muscle Recovery Solved: \"late-phase rate of force development (100 to 200 ms) fell 7% to 19% more than MVC peak torque after eccentric exercise, making it a more sensitive marker than peak force alone\""
+    },
+    {
+      "id": "mr-011",
+      "type": "flip",
+      "concept": "strength-as-a-damage-marker",
+      "drive_url": "https://docs.google.com/document/d/1H-ZhJB9sxjDMkS0Zf0CSAv4Eh3NgO_asbUdqgDMJRoY/edit",
+      "cite": "Muscle Recovery Solved, Recovery metric table; Lima and Denadai 2015",
+      "front": "Does a rise in creatine kinase (CK) track lost muscle function?",
+      "back": "No.",
+      "x": "Muscle Recovery Solved: \"CK rise does not track loss of muscle function\""
+    },
+    {
+      "id": "mr-012",
+      "type": "flip",
+      "concept": "strength-as-a-damage-marker",
+      "drive_url": "https://docs.google.com/document/d/1H-ZhJB9sxjDMkS0Zf0CSAv4Eh3NgO_asbUdqgDMJRoY/edit",
+      "cite": "Muscle Recovery Solved, Conclusion",
+      "front": "How should assessments be matched to training?",
+      "back": "Match the angles and actions used in training, since angle, length, contraction type and muscle all change recovery.",
+      "x": "Muscle Recovery Solved: \"joint angle, muscle length, contraction type, and the muscle trained all change the recovery picture, so assessments are most informative when they match the angles and actions used in training\""
+    },
+    {
+      "id": "mr-013",
+      "type": "flip",
+      "concept": "imtp-and-cmj-testing",
+      "drive_url": "https://docs.google.com/document/d/1H-ZhJB9sxjDMkS0Zf0CSAv4Eh3NgO_asbUdqgDMJRoY/edit",
+      "cite": "Muscle Recovery Solved, IMTP; Pojskić 2025",
+      "front": "Why is the isometric mid-thigh pull (IMTP) used instead of 1RM testing?",
+      "back": "1RM lifts demand technical skill to perform safely.",
+      "x": "Muscle Recovery Solved: \"The Isometric Mid-Thigh Pull (IMTP) assesses whole-body maximal force production and is often used in place of one-repetition maximum (1RM) testing, since 1RM lifts demand technical skill to perform safely\""
+    },
+    {
+      "id": "mr-014",
+      "type": "flip",
+      "concept": "imtp-and-cmj-testing",
+      "drive_url": "https://docs.google.com/document/d/1H-ZhJB9sxjDMkS0Zf0CSAv4Eh3NgO_asbUdqgDMJRoY/edit",
+      "cite": "Muscle Recovery Solved, IMTP; Warneke 2023 narrative review",
+      "front": "Can IMTP results replace 1RM testing?",
+      "back": "No: they correlate (r 0.52 to 0.97), but 7 to 17% error exceeds typical 10 to 19% training gains.",
+      "x": "Muscle Recovery Solved: \"with reported correlation coefficients (r) from 0.52 to 0.97 ... Correlation is a different thing from agreement: modelled error between isometric and 1RM values of 7% to 17% exceeds typical training gains of 10% to 19%, so IMTP results cannot replace 1RM testing\""
+    },
+    {
+      "id": "mr-015",
+      "type": "flip",
+      "concept": "imtp-and-cmj-testing",
+      "drive_url": "https://docs.google.com/document/d/1H-ZhJB9sxjDMkS0Zf0CSAv4Eh3NgO_asbUdqgDMJRoY/edit",
+      "cite": "Muscle Recovery Solved, IMTP; Grgic 2022 systematic review",
+      "front": "How reliable is IMTP peak force?",
+      "back": "Very: ICC 0.73 to 0.99 (median 0.96), CV 4.9% across 16 studies. Early-phase force is less reliable.",
+      "x": "Muscle Recovery Solved: \"Across 16 studies, intraclass correlation coefficients (ICCs) for IMTP peak force ranged from 0.73 to 0.99 (median 0.96), with a median coefficient of variation of 4.9% ... Early-phase force measures are less reliable\""
+    },
+    {
+      "id": "mr-016",
+      "type": "flip",
+      "concept": "imtp-and-cmj-testing",
+      "drive_url": "https://docs.google.com/document/d/1H-ZhJB9sxjDMkS0Zf0CSAv4Eh3NgO_asbUdqgDMJRoY/edit",
+      "cite": "Muscle Recovery Solved, Readiness thresholds; Pojskić 2025 (45 elite athletes)",
+      "front": "When can a drop in a test score be read as a real change?",
+      "back": "Only when it exceeds the test's measurement error (6.3 to 8.9% for IMTP and CMJ after hard exercise).",
+      "x": "Muscle Recovery Solved: \"A drop in a test score can be read as real change only when it exceeds the test's measurement error; after exhaustive exercise, IMTP and CMJ typical error was 6.3% to 8.9%\""
+    },
+    {
+      "id": "mr-017",
+      "type": "flip",
+      "concept": "recovery-timelines",
+      "drive_url": "https://docs.google.com/document/d/1H-ZhJB9sxjDMkS0Zf0CSAv4Eh3NgO_asbUdqgDMJRoY/edit",
+      "cite": "Muscle Recovery Solved, Temporal profiles; Assumpção 2013",
+      "front": "How much strength is lost after muscle-damaging exercise, and for how long?",
+      "back": "From 5 to 10% up to about 60%, staying impaired for 1 to 7 days.",
+      "x": "Muscle Recovery Solved: \"Strength loss after muscle-damaging exercise ranges from 5% to 10% up to about 60%, depending on the protocol and the type of strength test, and force can stay impaired for 1 to 7 days\""
+    },
+    {
+      "id": "mr-018",
+      "type": "flip",
+      "concept": "recovery-timelines",
+      "drive_url": "https://docs.google.com/document/d/1H-ZhJB9sxjDMkS0Zf0CSAv4Eh3NgO_asbUdqgDMJRoY/edit",
+      "cite": "Muscle Recovery Solved, Temporal profiles; Kouzaki 2016, Philippou 2003",
+      "front": "Does range of motion or strength recover first?",
+      "back": "No fixed order. After long-length holds, strength returned by day 3 while ROM stayed down through day 4.",
+      "x": "Muscle Recovery Solved: \"Strength and ROM follow no fixed order of recovery ... After maximal isometric holds at a long muscle length, ROM stayed below baseline through day 4 while strength at the trained angle had returned by day 3\""
+    },
+    {
+      "id": "mr-019",
+      "type": "flip",
+      "concept": "recovery-timelines",
+      "drive_url": "https://docs.google.com/document/d/1H-ZhJB9sxjDMkS0Zf0CSAv4Eh3NgO_asbUdqgDMJRoY/edit",
+      "cite": "Muscle Recovery Solved, Temporal profiles; Wei 2025",
+      "front": "When does muscle soreness (DOMS) appear and resolve?",
+      "back": "It appears 24 to 72 hours after unaccustomed exercise and resolves within 5 to 7 days.",
+      "x": "Muscle Recovery Solved: \"Soreness typically appears 24 to 72 hours after unaccustomed exercise and resolves within 5 to 7 days\""
+    },
+    {
+      "id": "mr-020",
+      "type": "flip",
+      "concept": "recovery-timelines",
+      "drive_url": "https://docs.google.com/document/d/1H-ZhJB9sxjDMkS0Zf0CSAv4Eh3NgO_asbUdqgDMJRoY/edit",
+      "cite": "Muscle Recovery Solved, Pectoralis case study; Rosaci 2026 (12 trained men)",
+      "front": "In the pectoralis study, what outlasted the return of force?",
+      "back": "Muscle thickness (still up at 24 h) and soreness (48 h); force and power were back by 24 h.",
+      "x": "Muscle Recovery Solved: \"Peak force, power, and echo intensity returned to baseline by 24 hours, muscle thickness stayed elevated at 24 hours, and soreness persisted for 48 hours\""
+    },
+    {
+      "id": "mr-021",
+      "type": "flip",
+      "concept": "muscle-length-and-recovery",
+      "drive_url": "https://docs.google.com/document/d/1H-ZhJB9sxjDMkS0Zf0CSAv4Eh3NgO_asbUdqgDMJRoY/edit",
+      "cite": "Muscle Recovery Solved, Muscle length; McMahon 2024 crossover (8 adults)",
+      "front": "Long vs short length isometrics: which impairs the knee extensors more?",
+      "back": "Long length (90° knee flexion): more peak torque loss over 48 h, with similar CK and soreness.",
+      "x": "Muscle Recovery Solved: \"4 sets of 8 maximal isometric knee extensions at a long muscle length (LML, 90° knee flexion) reduced peak torque and muscle activity more over the following 48 hours than the same work at a short muscle length ... Creatine kinase and soreness rose after both conditions, with no difference between them\""
+    },
+    {
+      "id": "mr-022",
+      "type": "flip",
+      "concept": "muscle-length-and-recovery",
+      "drive_url": "https://docs.google.com/document/d/1H-ZhJB9sxjDMkS0Zf0CSAv4Eh3NgO_asbUdqgDMJRoY/edit",
+      "cite": "Muscle Recovery Solved, Muscle length; Philippou 2003",
+      "front": "What does \"angle-specific\" damage mean in practice?",
+      "back": "You can be recovered at the angle you trained while still showing deficits at another angle.",
+      "x": "Muscle Recovery Solved: \"A person can be recovered at the angle they trained while still showing deficits at another angle\""
+    },
+    {
+      "id": "mr-023",
+      "type": "flip",
+      "concept": "muscle-length-and-recovery",
+      "drive_url": "https://docs.google.com/document/d/1H-ZhJB9sxjDMkS0Zf0CSAv4Eh3NgO_asbUdqgDMJRoY/edit",
+      "cite": "Muscle Recovery Solved, Pectoralis case study; Rosaci 2026",
+      "front": "Did the pec major show the same muscle-length effect?",
+      "back": "No: long and short lengths gave similar damage, soreness and performance drops.",
+      "x": "Muscle Recovery Solved: \"In this muscle, long and short length protocols produced similar damage, soreness, and drops in performance, which differs from earlier elbow flexor and knee extensor findings\""
+    },
+    {
+      "id": "mr-024",
+      "type": "flip",
+      "concept": "stretching-and-recovery",
+      "drive_url": "https://docs.google.com/document/d/1H-ZhJB9sxjDMkS0Zf0CSAv4Eh3NgO_asbUdqgDMJRoY/edit",
+      "cite": "Muscle Recovery Solved, Training vs stretching; Afonso 2021 meta-analysis",
+      "front": "Strength training vs stretching for range of motion gains?",
+      "back": "No difference (11 RCTs, 452 people), with high heterogeneity.",
+      "x": "Muscle Recovery Solved: \"A meta-analysis of 11 randomized trials (452 participants) found no difference in ROM gains between strength training and stretching (ES = -0.22, p = 0.206), with high heterogeneity between studies\""
+    },
+    {
+      "id": "mr-025",
+      "type": "flip",
+      "concept": "stretching-and-recovery",
+      "drive_url": "https://docs.google.com/document/d/1H-ZhJB9sxjDMkS0Zf0CSAv4Eh3NgO_asbUdqgDMJRoY/edit",
+      "cite": "Muscle Recovery Solved, Stretch tolerance; Murakami 2025 RCT (36 men)",
+      "front": "What drove ROM gains in both stretching and resistance training?",
+      "back": "Greater stretch tolerance: ROM tracked higher passive torque at end range.",
+      "x": "Muscle Recovery Solved: \"in both groups the ROM gain tracked an increase in passive torque at end range, which the authors attribute to greater stretch tolerance\""
+    },
+    {
+      "id": "mr-026",
+      "type": "flip",
+      "concept": "stretching-and-recovery",
+      "drive_url": "https://docs.google.com/document/d/1H-ZhJB9sxjDMkS0Zf0CSAv4Eh3NgO_asbUdqgDMJRoY/edit",
+      "cite": "Muscle Recovery Solved, Stretch tolerance; Murakami 2025 RCT",
+      "front": "When choose resistance training vs static stretching?",
+      "back": "Resistance training for more ROM plus strength; stretching for more ROM plus lower passive stiffness.",
+      "x": "Muscle Recovery Solved: \"The authors concluded that RT should be chosen when the goal is more ROM and more strength, and SS when the goal is more ROM and lower passive stiffness\""
+    },
+    {
+      "id": "mr-027",
+      "type": "flip",
+      "concept": "stretching-and-recovery",
+      "drive_url": "https://docs.google.com/document/d/1H-ZhJB9sxjDMkS0Zf0CSAv4Eh3NgO_asbUdqgDMJRoY/edit",
+      "cite": "Muscle Recovery Solved, Stretch tolerance; Warneke 2025 Delphi consensus",
+      "front": "What stretching dose builds strength and muscle size, per the expert consensus?",
+      "back": "More than 15 minutes per muscle, at least 5 days a week.",
+      "x": "Muscle Recovery Solved: \"the expert consensus places the required dose at more than 15 minutes per muscle on at least 5 days per week\""
+    },
+    {
+      "id": "mr-028",
+      "type": "flip",
+      "concept": "stretching-and-recovery",
+      "drive_url": "https://docs.google.com/document/d/1H-ZhJB9sxjDMkS0Zf0CSAv4Eh3NgO_asbUdqgDMJRoY/edit",
+      "cite": "Muscle Recovery Solved, Stretching and recovery; Zhang 2025 meta-analysis",
+      "front": "Does post-exercise stretching speed recovery?",
+      "back": "No: it didn't improve soreness, strength, performance, flexibility or pain threshold (15 studies).",
+      "x": "Muscle Recovery Solved: \"A 2025 systematic review and meta-analysis of 15 studies (465 participants) ... post-exercise stretching, as a standalone recovery intervention, does not significantly improve muscle soreness, strength, performance, flexibility, or pain threshold\""
+    },
+    {
+      "id": "mr-029",
+      "type": "flip",
+      "concept": "stretching-and-recovery",
+      "drive_url": "https://docs.google.com/document/d/1H-ZhJB9sxjDMkS0Zf0CSAv4Eh3NgO_asbUdqgDMJRoY/edit",
+      "cite": "Muscle Recovery Solved, Stretching and recovery; Wei 2025 (5 per group), Weak",
+      "front": "Which result conflicts with the stretching-for-recovery finding?",
+      "back": "One small trial (5 per group) found better knee ROM after static stretching over 72 hours.",
+      "x": "Muscle Recovery Solved: \"One small trial with 5 people per group found better knee ROM after static stretching than after other recovery methods over 72 hours; this single result conflicts with the pooled finding above\""
+    },
+    {
+      "id": "mr-030",
+      "type": "flip",
+      "concept": "stretching-and-recovery",
+      "drive_url": "https://docs.google.com/document/d/1H-ZhJB9sxjDMkS0Zf0CSAv4Eh3NgO_asbUdqgDMJRoY/edit",
+      "cite": "Muscle Recovery Solved, Stretch tolerance; Longo 2025 review",
+      "front": "What can passive static stretching do to maximal isometric strength?",
+      "back": "Transiently reduce it, especially at higher intensities and longer durations.",
+      "x": "Muscle Recovery Solved: \"Passive static stretching can transiently reduce maximal isometric strength, particularly at higher intensities and longer durations\""
+    },
+    {
+      "id": "mr-031",
+      "type": "flip",
+      "concept": "recovery-aids",
+      "drive_url": "https://docs.google.com/document/d/1H-ZhJB9sxjDMkS0Zf0CSAv4Eh3NgO_asbUdqgDMJRoY/edit",
+      "cite": "Muscle Recovery Solved, Creatine; Yamaguchi 2025 RCT (40 adults)",
+      "front": "What did creatine do in the 2025 randomized trial?",
+      "back": "Faster strength (MVC) recovery, lower stiffness and fatigue after eccentric elbow work.",
+      "x": "Muscle Recovery Solved: \"A 2025 double-blind, randomized, placebo-controlled trial in 40 adults ... found that 33 days of creatine monohydrate (CrM) supplementation gave a faster recovery of MVC after eccentric elbow flexor exercise than placebo, with lower muscle stiffness (shear modulus) and lower fatigue scores\""
+    },
+    {
+      "id": "mr-032",
+      "type": "flip",
+      "concept": "recovery-aids",
+      "drive_url": "https://docs.google.com/document/d/1H-ZhJB9sxjDMkS0Zf0CSAv4Eh3NgO_asbUdqgDMJRoY/edit",
+      "cite": "Muscle Recovery Solved, Creatine; Northeast 2021, Doma 2022 meta-analyses",
+      "front": "What do creatine meta-analyses say about recovery?",
+      "back": "Mixed: one found no effect on strength, soreness or ROM; another found fewer damage markers after one bout.",
+      "x": "Muscle Recovery Solved: \"Meta-analyses give a mixed picture. One pooled 13 studies (278 participants) and found no effect of creatine on strength, soreness, ROM, or inflammation at any of five time points ... Another pooled 23 studies and found fewer muscle damage markers after a single bout of exercise, with the effect reversed after several weeks of training\""
+    },
+    {
+      "id": "mr-033",
+      "type": "flip",
+      "concept": "recovery-aids",
+      "drive_url": "https://docs.google.com/document/d/1H-ZhJB9sxjDMkS0Zf0CSAv4Eh3NgO_asbUdqgDMJRoY/edit",
+      "cite": "Muscle Recovery Solved, Cold water immersion; Roberts 2015 (21 men)",
+      "front": "What does regular cold water immersion do to strength training gains?",
+      "back": "Smaller gains in muscle mass and strength over 12 weeks, with blunted anabolic signaling.",
+      "x": "Muscle Recovery Solved: \"Over 12 weeks of strength training in 21 men, CWI after each session produced smaller gains in muscle mass and strength than active recovery and blunted satellite cell and anabolic signaling for up to 2 days after exercise\""
+    },
+    {
+      "id": "mr-034",
+      "type": "flip",
+      "concept": "recovery-aids",
+      "drive_url": "https://docs.google.com/document/d/1H-ZhJB9sxjDMkS0Zf0CSAv4Eh3NgO_asbUdqgDMJRoY/edit",
+      "cite": "Muscle Recovery Solved, Cold water immersion; Aidar 2025 crossover (11 Paralympic powerlifters)",
+      "front": "Short term, did cold water immersion help powerlifters?",
+      "back": "Max isometric force was higher 48 h after CWI than passive recovery; inflammatory markers didn't differ.",
+      "x": "Muscle Recovery Solved: \"maximal isometric force was higher 48 hours after CWI than after passive recovery, while inflammatory markers did not differ between methods\""
+    },
+    {
+      "id": "mr-035",
+      "type": "flip",
+      "concept": "recovery-aids",
+      "drive_url": "https://docs.google.com/document/d/1H-ZhJB9sxjDMkS0Zf0CSAv4Eh3NgO_asbUdqgDMJRoY/edit",
+      "cite": "Muscle Recovery Solved, Foam rolling; Wiewelhove 2019 meta-analysis (21 studies)",
+      "front": "How much does foam rolling help recovery?",
+      "back": "A little: small reductions in pain and performance loss. Evidence is stronger for warm-up than recovery.",
+      "x": "Muscle Recovery Solved: \"reduced perceived muscle pain (+6.0%, g = 0.47) ... The authors judged the overall effects minor and the evidence stronger for FR as a warm-up than as a recovery tool\""
+    },
+    {
+      "id": "mr-036",
+      "type": "flip",
+      "concept": "aging-and-clinical-recovery",
+      "drive_url": "https://docs.google.com/document/d/1H-ZhJB9sxjDMkS0Zf0CSAv4Eh3NgO_asbUdqgDMJRoY/edit",
+      "cite": "Muscle Recovery Solved, Sarcopenia; López 2025 protocol",
+      "front": "In adults 70 and over, which usually comes first: strength loss or muscle loss?",
+      "back": "Strength loss (dynapenia) often comes before muscle loss (sarcopenia) and affects function more.",
+      "x": "Muscle Recovery Solved: \"In adults aged 70 and over, loss of strength (dynapenia) often precedes loss of muscle mass (sarcopenia) and has a greater impact on functional ability\""
+    },
+    {
+      "id": "mr-037",
+      "type": "flip",
+      "concept": "aging-and-clinical-recovery",
+      "drive_url": "https://docs.google.com/document/d/1H-ZhJB9sxjDMkS0Zf0CSAv4Eh3NgO_asbUdqgDMJRoY/edit",
+      "cite": "Muscle Recovery Solved, Sarcopenia; López 2025 protocol (gap)",
+      "front": "Is there trial evidence that isometric training helps sarcopenia?",
+      "back": "Not yet: a 16-week trial in 18 older adults has not reported results.",
+      "x": "Muscle Recovery Solved: \"a published protocol describes a 16-week single-arm trial in 18 older adults that has not yet reported results\""
+    },
+    {
+      "id": "mr-038",
+      "type": "flip",
+      "concept": "aging-and-clinical-recovery",
+      "drive_url": "https://docs.google.com/document/d/1H-ZhJB9sxjDMkS0Zf0CSAv4Eh3NgO_asbUdqgDMJRoY/edit",
+      "cite": "Muscle Recovery Solved, Sarcopenia; Leong 2015 PURE (139,691 adults), observational",
+      "front": "What did the PURE study link to lower grip strength?",
+      "back": "Each 5 kg lower: higher all-cause (HR 1.16) and cardiovascular mortality. Raising strength wasn't tested.",
+      "x": "Muscle Recovery Solved: \"each 5 kg lower grip strength was associated with higher all-cause mortality (HR 1.16) and cardiovascular mortality (HR 1.17) ... whether raising strength lowers this risk was not tested\""
+    },
+    {
+      "id": "mr-039",
+      "type": "flip",
+      "concept": "aging-and-clinical-recovery",
+      "drive_url": "https://docs.google.com/document/d/1H-ZhJB9sxjDMkS0Zf0CSAv4Eh3NgO_asbUdqgDMJRoY/edit",
+      "cite": "Muscle Recovery Solved, ACL; Alqahtani 2025 cross-sectional (132 patients)",
+      "front": "After ACL reconstruction, what was starting physical therapy within 2 weeks linked to?",
+      "back": "Better function, quad strength and knee ROM than starting at 4+ weeks, without more graft failure.",
+      "x": "Muscle Recovery Solved: \"starting physical therapy within 2 weeks of surgery was associated with better function scores, quadriceps strength, and knee ROM than starting at 4 weeks or later, without more graft failure\""
+    },
+    {
+      "id": "mr-040",
+      "type": "flip",
+      "concept": "dynamic-strength-index",
+      "drive_url": "https://docs.google.com/document/d/1H-ZhJB9sxjDMkS0Zf0CSAv4Eh3NgO_asbUdqgDMJRoY/edit",
+      "cite": "Muscle Recovery Solved, DSI; McMahon 2017",
+      "front": "What is the dynamic strength index (DSI)?",
+      "back": "Ballistic peak force (usually a CMJ) divided by isometric peak force (usually an IMTP).",
+      "x": "Muscle Recovery Solved: \"The DSI is the ratio of ballistic peak force (usually from a CMJ) to isometric peak force (usually from an IMTP)\""
+    },
+    {
+      "id": "mr-041",
+      "type": "flip",
+      "concept": "dynamic-strength-index",
+      "drive_url": "https://docs.google.com/document/d/1H-ZhJB9sxjDMkS0Zf0CSAv4Eh3NgO_asbUdqgDMJRoY/edit",
+      "cite": "Muscle Recovery Solved, DSI; Comfort 2018, McMahon 2017",
+      "front": "What DSI cutoffs are suggested, and how firm are they?",
+      "back": "0.60 or lower suggests ballistic training, 0.80 or higher max strength. Suggestions only; jump strategy affects them.",
+      "x": "Muscle Recovery Solved: \"A DSI of 0.60 or lower is suggested to indicate a need for ballistic training, and 0.80 or higher a need for maximal strength training ... These cutoffs are suggestions: jump strategy strongly affects CMJ peak force\""
+    },
+    {
+      "id": "mr-042",
+      "type": "flip",
+      "concept": "long-length-adaptations",
+      "drive_url": "https://docs.google.com/document/d/1H-ZhJB9sxjDMkS0Zf0CSAv4Eh3NgO_asbUdqgDMJRoY/edit",
+      "cite": "Muscle Recovery Solved, Long muscle length; Bizet 2025 (33 adults)",
+      "front": "What did 8 weeks of long-length eccentric calf training change?",
+      "back": "Longer gastrocnemius fascicles, without changes in shear modulus or slack length.",
+      "x": "Muscle Recovery Solved: \"8 weeks of eccentric plantar flexor training at long muscle lengths increased gastrocnemius medialis fascicle length without changes in muscle shear modulus or slack length\""
+    },
+    {
+      "id": "mr-043",
+      "type": "flip",
+      "concept": "long-length-adaptations",
+      "drive_url": "https://docs.google.com/document/d/1H-ZhJB9sxjDMkS0Zf0CSAv4Eh3NgO_asbUdqgDMJRoY/edit",
+      "cite": "Muscle Recovery Solved, Long muscle length; Bizet 2025 (proposed)",
+      "front": "What is one proposed mechanism for longer fascicles after long-length training?",
+      "back": "Adding sarcomeres in series.",
+      "x": "Muscle Recovery Solved: \"One proposed mechanism is the addition of sarcomeres in series, which would increase fascicle length\""
+    }
+  ]
+}
