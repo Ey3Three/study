@@ -4,25 +4,61 @@
   "version": 1,
   "source_url": "https://app.notion.com/p/41ada0eb6b0e814ab168f06fa71da7c6",
   "concepts": [
-    { "id": "righting-reflex", "label": "Righting reflex" },
-    { "id": "reactance", "label": "Reactance" },
-    { "id": "spirit-pace", "label": "Spirit (PACE)" },
-    { "id": "darn", "label": "DARN" },
-    { "id": "cats", "label": "CATS" },
-    { "id": "reflections", "label": "Reflections" },
-    { "id": "elicit-provide-elicit", "label": "Elicit, Provide, Elicit" },
-    { "id": "four-processes", "label": "Four processes" },
-    { "id": "when-to-put-it-down", "label": "When to put it down" },
-    { "id": "evocative-cueing", "label": "Evocative cueing in the room" },
-    { "id": "oars", "label": "OARS" }
+    {
+      "id": "righting-reflex",
+      "label": "Righting reflex"
+    },
+    {
+      "id": "reactance",
+      "label": "Reactance"
+    },
+    {
+      "id": "spirit-pace",
+      "label": "Spirit (PACE)"
+    },
+    {
+      "id": "darn",
+      "label": "DARN"
+    },
+    {
+      "id": "cats",
+      "label": "CATS"
+    },
+    {
+      "id": "reflections",
+      "label": "Reflections"
+    },
+    {
+      "id": "elicit-provide-elicit",
+      "label": "Elicit, Provide, Elicit"
+    },
+    {
+      "id": "four-processes",
+      "label": "Four processes"
+    },
+    {
+      "id": "when-to-put-it-down",
+      "label": "When to put it down"
+    },
+    {
+      "id": "evocative-cueing",
+      "label": "Evocative cueing in the room"
+    },
+    {
+      "id": "oars",
+      "label": "OARS"
+    }
   ],
   "cards": [
     {
       "id": "mi-001",
       "type": "mc",
       "concept": "righting-reflex",
-      "to_confirm": ["concept"],
+      "to_confirm": [
+        "concept"
+      ],
       "source_url": "https://app.notion.com/p/41ada0eb6b0e814ab168f06fa71da7c6",
+      "notion_url": "https://app.notion.com/p/42eda0eb6b0e81188c8bf1fa94ce5c11",
       "q": "What is the righting reflex?",
       "o": [
         "The immediate urge to correct and fix what is wrong, the ego of the expert",
@@ -39,8 +75,11 @@
       "id": "mi-002",
       "type": "mc",
       "concept": "reactance",
-      "to_confirm": ["concept"],
+      "to_confirm": [
+        "concept"
+      ],
       "source_url": "https://app.notion.com/p/41ada0eb6b0e814ab168f06fa71da7c6",
+      "notion_url": "https://app.notion.com/p/42eda0eb6b0e8113b3d6c582687fea1c",
       "q": "What is psychological reactance?",
       "o": [
         "Someone's resistance or defense against the change, to stay exactly as they are",
@@ -57,8 +96,11 @@
       "id": "mi-003",
       "type": "mc",
       "concept": "spirit-pace",
-      "to_confirm": ["concept"],
+      "to_confirm": [
+        "concept"
+      ],
       "source_url": "https://app.notion.com/p/41ada0eb6b0e814ab168f06fa71da7c6",
+      "notion_url": "https://app.notion.com/p/42eda0eb6b0e8155a6f8f8f3539b0e94",
       "q": "In PACE, what does the C stand for and mean?",
       "o": [
         "Partnership: the student is the expert of their own body",
@@ -75,10 +117,18 @@
       "id": "mi-004",
       "type": "mc",
       "concept": "darn",
-      "to_confirm": ["concept"],
+      "to_confirm": [
+        "concept"
+      ],
       "source_url": "https://app.notion.com/p/41ada0eb6b0e814ab168f06fa71da7c6",
+      "notion_url": "https://app.notion.com/p/42eda0eb6b0e8150a2b8d433850345fc",
       "q": "“I managed to stick to a routine before so I know I am capable.” Which DARN CAT category is this?",
-      "o": ["Desire", "Ability", "Commitment", "Need"],
+      "o": [
+        "Desire",
+        "Ability",
+        "Commitment",
+        "Need"
+      ],
       "c": 1,
       "x": "Ability: capability or confidence. It's preparatory language (DARN).",
       "ok": "Yes, that's Ability.",
@@ -88,8 +138,11 @@
       "id": "mi-005",
       "type": "mc",
       "concept": "cats",
-      "to_confirm": ["concept"],
+      "to_confirm": [
+        "concept"
+      ],
       "source_url": "https://app.notion.com/p/41ada0eb6b0e814ab168f06fa71da7c6",
+      "notion_url": "https://app.notion.com/p/42eda0eb6b0e81ebb768db5f58ab2965",
       "q": "“I am ready to...” is which category, and which kind of language?",
       "o": [
         "Activation, mobilizing language (CAT)",
@@ -106,8 +159,11 @@
       "id": "mi-006",
       "type": "mc",
       "concept": "reflections",
-      "to_confirm": ["concept"],
+      "to_confirm": [
+        "concept"
+      ],
       "source_url": "https://app.notion.com/p/41ada0eb6b0e814ab168f06fa71da7c6",
+      "notion_url": "https://app.notion.com/p/42eda0eb6b0e812194fbcbc080278b91",
       "q": "What makes a reflection complex?",
       "o": [
         "It repeats their exact words back, like a flat mirror",
@@ -124,8 +180,11 @@
       "id": "mi-007",
       "type": "mc",
       "concept": "reflections",
-      "to_confirm": ["concept"],
+      "to_confirm": [
+        "concept"
+      ],
       "source_url": "https://app.notion.com/p/41ada0eb6b0e814ab168f06fa71da7c6",
+      "notion_url": "https://app.notion.com/p/42eda0eb6b0e813887ebf2752496c468",
       "q": "What's your reflection-to-question ratio?",
       "o": [
         "One reflection for every question",
@@ -142,8 +201,11 @@
       "id": "mi-008",
       "type": "mc",
       "concept": "elicit-provide-elicit",
-      "to_confirm": ["concept"],
+      "to_confirm": [
+        "concept"
+      ],
       "source_url": "https://app.notion.com/p/41ada0eb6b0e814ab168f06fa71da7c6",
+      "notion_url": "https://app.notion.com/p/42eda0eb6b0e81219ed8dd75446a75a5",
       "q": "What is the order of Elicit, Provide, Elicit in the room?",
       "o": [
         "Give clinical information, ask what they feel, then correct the pose",
@@ -160,10 +222,18 @@
       "id": "mi-009",
       "type": "mc",
       "concept": "four-processes",
-      "to_confirm": ["concept"],
+      "to_confirm": [
+        "concept"
+      ],
       "source_url": "https://app.notion.com/p/41ada0eb6b0e814ab168f06fa71da7c6",
+      "notion_url": "https://app.notion.com/p/42eda0eb6b0e81baa0dbcba9b4a89031",
       "q": "In your four processes house analogy, which process is the roof?",
-      "o": ["Engaging", "Focusing", "Evoking", "Planning"],
+      "o": [
+        "Engaging",
+        "Focusing",
+        "Evoking",
+        "Planning"
+      ],
       "c": 3,
       "x": "Engaging is the foundation, focusing is the framing, evoking is the wiring and plumbing, and planning is the roof. You can go back a step anytime; engaging runs the whole time.",
       "ok": "Roof is planning.",
@@ -173,10 +243,18 @@
       "id": "mi-010",
       "type": "mc",
       "concept": "when-to-put-it-down",
-      "to_confirm": ["concept"],
+      "to_confirm": [
+        "concept"
+      ],
       "source_url": "https://app.notion.com/p/41ada0eb6b0e814ab168f06fa71da7c6",
+      "notion_url": "https://app.notion.com/p/42eda0eb6b0e81ab861eece8afe677b8",
       "q": "If MI is the steering wheel, what is direct cueing?",
-      "o": ["The GPS", "The emergency brake", "The spring", "The magnifying glass"],
+      "o": [
+        "The GPS",
+        "The emergency brake",
+        "The spring",
+        "The magnifying glass"
+      ],
       "c": 1,
       "x": "Do not use MI when there's an actual risk in the room. Safety is the number one priority. You cannot drive a car by pulling the emergency brake every 20 minutes.",
       "ok": "Emergency brake.",
@@ -190,6 +268,7 @@
         "concept"
       ],
       "source_url": "https://app.notion.com/p/41ada0eb6b0e814ab168f06fa71da7c6",
+      "notion_url": "https://app.notion.com/p/42eda0eb6b0e81668b37db3450381278",
       "quote": "I really want to have more energy in the morning.",
       "categories": [
         "Desire",
@@ -211,6 +290,7 @@
         "concept"
       ],
       "source_url": "https://app.notion.com/p/41ada0eb6b0e814ab168f06fa71da7c6",
+      "notion_url": "https://app.notion.com/p/42eda0eb6b0e8102992ae143c8457a93",
       "quote": "I managed to stick to a routine before so I know I am capable.",
       "categories": [
         "Desire",
@@ -232,6 +312,7 @@
         "concept"
       ],
       "source_url": "https://app.notion.com/p/41ada0eb6b0e814ab168f06fa71da7c6",
+      "notion_url": "https://app.notion.com/p/42eda0eb6b0e81df8095ffe076488201",
       "quote": "If I quit, I will improve...",
       "categories": [
         "Desire",
@@ -253,6 +334,7 @@
         "concept"
       ],
       "source_url": "https://app.notion.com/p/41ada0eb6b0e814ab168f06fa71da7c6",
+      "notion_url": "https://app.notion.com/p/42eda0eb6b0e816981eef8fb2cb2dc4f",
       "quote": "I can't keep doing this or this might happen.",
       "categories": [
         "Desire",
@@ -274,6 +356,7 @@
         "concept"
       ],
       "source_url": "https://app.notion.com/p/41ada0eb6b0e814ab168f06fa71da7c6",
+      "notion_url": "https://app.notion.com/p/42eda0eb6b0e81509161dbdf41c76df8",
       "quote": "I will...",
       "categories": [
         "Desire",
@@ -295,6 +378,7 @@
         "concept"
       ],
       "source_url": "https://app.notion.com/p/41ada0eb6b0e814ab168f06fa71da7c6",
+      "notion_url": "https://app.notion.com/p/42eda0eb6b0e81209ed5de7b2b66bf28",
       "quote": "I am ready to...",
       "categories": [
         "Desire",
@@ -316,6 +400,7 @@
         "concept"
       ],
       "source_url": "https://app.notion.com/p/41ada0eb6b0e814ab168f06fa71da7c6",
+      "notion_url": "https://app.notion.com/p/42eda0eb6b0e81918fcae02008a2bd30",
       "quote": "I (performed the action) yesterday.",
       "categories": [
         "Desire",
@@ -338,6 +423,7 @@
         "task"
       ],
       "source_url": "https://app.notion.com/p/41ada0eb6b0e814ab168f06fa71da7c6",
+      "notion_url": "https://app.notion.com/p/42eda0eb6b0e81d4a41bc240a4a3b21a",
       "task": "Evocative cue",
       "directive": "flatten your lower back",
       "example": "What changes in your lower back when you engage the outer arches of your feet?",
@@ -352,6 +438,7 @@
         "task"
       ],
       "source_url": "https://app.notion.com/p/41ada0eb6b0e814ab168f06fa71da7c6",
+      "notion_url": "https://app.notion.com/p/42eda0eb6b0e815b92b0c4f65d52b0ab",
       "task": "Evocative cue",
       "directive": "tuck your tailbone and straighten your leg",
       "example": "Notice what happens in your lower back when you lift your hip points towards your ribs."
@@ -365,6 +452,7 @@
         "task"
       ],
       "source_url": "https://app.notion.com/p/41ada0eb6b0e814ab168f06fa71da7c6",
+      "notion_url": "https://app.notion.com/p/42eda0eb6b0e819d86cdd1eb5ac6a820",
       "task": "Evocative cue",
       "directive": "externally rotate your shoulders and pull your shoulders down from your ears.",
       "example": "Look at your hands as you turn them away from each other. Can you soften the sides of your neck?",
@@ -379,6 +467,7 @@
         "task"
       ],
       "source_url": "https://app.notion.com/p/41ada0eb6b0e814ab168f06fa71da7c6",
+      "notion_url": "https://app.notion.com/p/42eda0eb6b0e810ca2d8cd6d6223002d",
       "task": "Open question",
       "directive": "Are your glutes firing?",
       "example": "Where do you feel the effort in your back leg right now?",
@@ -393,6 +482,7 @@
         "task"
       ],
       "source_url": "https://app.notion.com/p/41ada0eb6b0e814ab168f06fa71da7c6",
+      "notion_url": "https://app.notion.com/p/42eda0eb6b0e81f1b2e2e9424716ffd5",
       "task": "Affirmation",
       "directive": "the poses look beautiful",
       "example": "I see the focus it's taking to stabilize that front ankle.",
@@ -407,6 +497,7 @@
         "task"
       ],
       "source_url": "https://app.notion.com/p/41ada0eb6b0e814ab168f06fa71da7c6",
+      "notion_url": "https://app.notion.com/p/42eda0eb6b0e8168b9dfff25ebf43f19",
       "task": "Reflection",
       "directive": "breathe in chair pose",
       "example": "I see that there's a lot of breath being held in this pose.",
@@ -415,57 +506,306 @@
     {
       "id": "mi-map",
       "type": "map",
-      "to_confirm": ["groups"],
+      "to_confirm": [
+        "groups"
+      ],
       "source_url": "https://app.notion.com/p/41ada0eb6b0e814ab168f06fa71da7c6",
+      "notion_url": "https://app.notion.com/p/42eda0eb6b0e8176b407ea53b7fed770",
       "title": "Motivational interviewing",
       "keywords": [
-        {"id": "pa", "l": "Partnership", "x": 110, "y": 95},
-        {"id": "ac", "l": "Acceptance", "x": 270, "y": 95},
-        {"id": "co", "l": "Compassion", "x": 110, "y": 150},
-        {"id": "ev", "l": "Evocation", "x": 270, "y": 150},
-        {"id": "en", "l": "Engage", "s": "foundation", "x": 600, "y": 100},
-        {"id": "fo", "l": "Focus", "x": 700, "y": 100},
-        {"id": "evk", "l": "Evoke", "x": 800, "y": 100},
-        {"id": "pl", "l": "Plan", "s": "roof", "x": 900, "y": 100},
-        {"id": "mi", "l": "Motivational interviewing", "core": true, "x": 500, "y": 255},
-        {"id": "su", "l": "Sustain talk", "s": "status quo", "core": true, "x": 390, "y": 375},
-        {"id": "ch", "l": "Change talk", "s": "favors change", "core": true, "x": 610, "y": 375},
-        {"id": "rr", "l": "Righting reflex", "s": "the spring", "x": 130, "y": 255},
-        {"id": "re", "l": "Reactance", "s": "autonomy", "x": 130, "y": 375},
-        {"id": "da", "l": "DARN", "s": "preparatory", "x": 870, "y": 255},
-        {"id": "ca", "l": "CATS", "s": "mobilizing", "x": 870, "y": 375},
-        {"id": "oq", "l": "Open questions", "x": 120, "y": 545},
-        {"id": "af", "l": "Affirmations", "x": 290, "y": 545},
-        {"id": "rf", "l": "Reflections", "s": "mirror, magnifier, 2 to 1", "x": 205, "y": 605},
-        {"id": "sm", "l": "Summarizing", "x": 120, "y": 665},
-        {"id": "e1", "l": "Elicit", "x": 620, "y": 545},
-        {"id": "pr", "l": "Provide", "x": 735, "y": 545},
-        {"id": "e2", "l": "Elicit", "x": 850, "y": 545},
-        {"id": "cu", "l": "Evocative cue", "s": "notice, see what happens, adapt", "x": 735, "y": 605},
-        {"id": "sp", "l": "Self-perception", "s": "own voice", "x": 735, "y": 665},
-        {"id": "sw", "l": "Steering wheel", "s": "MI", "x": 330, "y": 785},
-        {"id": "eb", "l": "Emergency brake", "s": "direct cue: risk, mechanical fix, action phase", "x": 640, "y": 785}
+        {
+          "id": "pa",
+          "l": "Partnership",
+          "x": 110,
+          "y": 95
+        },
+        {
+          "id": "ac",
+          "l": "Acceptance",
+          "x": 270,
+          "y": 95
+        },
+        {
+          "id": "co",
+          "l": "Compassion",
+          "x": 110,
+          "y": 150
+        },
+        {
+          "id": "ev",
+          "l": "Evocation",
+          "x": 270,
+          "y": 150
+        },
+        {
+          "id": "en",
+          "l": "Engage",
+          "s": "foundation",
+          "x": 600,
+          "y": 100
+        },
+        {
+          "id": "fo",
+          "l": "Focus",
+          "x": 700,
+          "y": 100
+        },
+        {
+          "id": "evk",
+          "l": "Evoke",
+          "x": 800,
+          "y": 100
+        },
+        {
+          "id": "pl",
+          "l": "Plan",
+          "s": "roof",
+          "x": 900,
+          "y": 100
+        },
+        {
+          "id": "mi",
+          "l": "Motivational interviewing",
+          "core": true,
+          "x": 500,
+          "y": 255
+        },
+        {
+          "id": "su",
+          "l": "Sustain talk",
+          "s": "status quo",
+          "core": true,
+          "x": 390,
+          "y": 375
+        },
+        {
+          "id": "ch",
+          "l": "Change talk",
+          "s": "favors change",
+          "core": true,
+          "x": 610,
+          "y": 375
+        },
+        {
+          "id": "rr",
+          "l": "Righting reflex",
+          "s": "the spring",
+          "x": 130,
+          "y": 255
+        },
+        {
+          "id": "re",
+          "l": "Reactance",
+          "s": "autonomy",
+          "x": 130,
+          "y": 375
+        },
+        {
+          "id": "da",
+          "l": "DARN",
+          "s": "preparatory",
+          "x": 870,
+          "y": 255
+        },
+        {
+          "id": "ca",
+          "l": "CATS",
+          "s": "mobilizing",
+          "x": 870,
+          "y": 375
+        },
+        {
+          "id": "oq",
+          "l": "Open questions",
+          "x": 120,
+          "y": 545
+        },
+        {
+          "id": "af",
+          "l": "Affirmations",
+          "x": 290,
+          "y": 545
+        },
+        {
+          "id": "rf",
+          "l": "Reflections",
+          "s": "mirror, magnifier, 2 to 1",
+          "x": 205,
+          "y": 605
+        },
+        {
+          "id": "sm",
+          "l": "Summarizing",
+          "x": 120,
+          "y": 665
+        },
+        {
+          "id": "e1",
+          "l": "Elicit",
+          "x": 620,
+          "y": 545
+        },
+        {
+          "id": "pr",
+          "l": "Provide",
+          "x": 735,
+          "y": 545
+        },
+        {
+          "id": "e2",
+          "l": "Elicit",
+          "x": 850,
+          "y": 545
+        },
+        {
+          "id": "cu",
+          "l": "Evocative cue",
+          "s": "notice, see what happens, adapt",
+          "x": 735,
+          "y": 605
+        },
+        {
+          "id": "sp",
+          "l": "Self-perception",
+          "s": "own voice",
+          "x": 735,
+          "y": 665
+        },
+        {
+          "id": "sw",
+          "l": "Steering wheel",
+          "s": "MI",
+          "x": 330,
+          "y": 785
+        },
+        {
+          "id": "eb",
+          "l": "Emergency brake",
+          "s": "direct cue: risk, mechanical fix, action phase",
+          "x": 640,
+          "y": 785
+        }
       ],
       "groups": [
-        {"id": "g1", "l": "Spirit (PACE)", "x": 150, "y": 40, "members": ["pa", "ac", "co", "ev"]},
-        {"id": "g2", "l": "Four processes", "x": 750, "y": 40, "members": ["en", "fo", "evk", "pl"]},
-        {"id": "g3", "l": "Skills (OARS)", "x": 200, "y": 490, "members": ["oq", "af", "rf", "sm"]},
-        {"id": "g4", "l": "In the room", "x": 730, "y": 490, "members": ["e1", "pr", "e2", "cu", "sp"]},
-        {"id": "g5", "l": "When to put it down", "x": 470, "y": 720, "members": ["sw", "eb"]}
+        {
+          "id": "g1",
+          "l": "Spirit (PACE)",
+          "x": 150,
+          "y": 40,
+          "members": [
+            "pa",
+            "ac",
+            "co",
+            "ev"
+          ]
+        },
+        {
+          "id": "g2",
+          "l": "Four processes",
+          "x": 750,
+          "y": 40,
+          "members": [
+            "en",
+            "fo",
+            "evk",
+            "pl"
+          ]
+        },
+        {
+          "id": "g3",
+          "l": "Skills (OARS)",
+          "x": 200,
+          "y": 490,
+          "members": [
+            "oq",
+            "af",
+            "rf",
+            "sm"
+          ]
+        },
+        {
+          "id": "g4",
+          "l": "In the room",
+          "x": 730,
+          "y": 490,
+          "members": [
+            "e1",
+            "pr",
+            "e2",
+            "cu",
+            "sp"
+          ]
+        },
+        {
+          "id": "g5",
+          "l": "When to put it down",
+          "x": 470,
+          "y": 720,
+          "members": [
+            "sw",
+            "eb"
+          ]
+        }
       ],
       "edges": [
-        {"f": "en", "t": "fo"},
-        {"f": "fo", "t": "evk"},
-        {"f": "evk", "t": "pl"},
-        {"f": "mi", "t": "ch", "k": "core", "l": "goal"},
-        {"f": "su", "t": "ch", "k": "core", "l": "shift the ratio"},
-        {"f": "rr", "t": "re", "l": "triggers"},
-        {"f": "re", "t": "su", "l": "feeds"},
-        {"f": "da", "t": "ca"},
-        {"f": "ch", "t": "ca", "k": "leader", "l": "sounds like"},
-        {"f": "rf", "t": "ch", "k": "core", "l": "magnifies"},
-        {"f": "e1", "t": "pr"},
-        {"f": "pr", "t": "e2"}
+        {
+          "f": "en",
+          "t": "fo"
+        },
+        {
+          "f": "fo",
+          "t": "evk"
+        },
+        {
+          "f": "evk",
+          "t": "pl"
+        },
+        {
+          "f": "mi",
+          "t": "ch",
+          "k": "core",
+          "l": "goal"
+        },
+        {
+          "f": "su",
+          "t": "ch",
+          "k": "core",
+          "l": "shift the ratio"
+        },
+        {
+          "f": "rr",
+          "t": "re",
+          "l": "triggers"
+        },
+        {
+          "f": "re",
+          "t": "su",
+          "l": "feeds"
+        },
+        {
+          "f": "da",
+          "t": "ca"
+        },
+        {
+          "f": "ch",
+          "t": "ca",
+          "k": "leader",
+          "l": "sounds like"
+        },
+        {
+          "f": "rf",
+          "t": "ch",
+          "k": "core",
+          "l": "magnifies"
+        },
+        {
+          "f": "e1",
+          "t": "pr"
+        },
+        {
+          "f": "pr",
+          "t": "e2"
+        }
       ]
     }
   ]
