@@ -12,7 +12,7 @@ import { countedDays, dayRecord, dueReviewsToday, dumpsByDay, missedToday, PLAN,
 import { replay, type ReplayResult } from './core/replay';
 import { computeStats, type Stats } from './core/stats';
 import { cardTypeOf, type Deck, type Grade, type LogEvent, type MarkEvent, type NoteEvent, type UserCardEvent } from './core/types';
-import { DECKS } from './decks';
+import { loadDecks } from './decks';
 import * as db from './store/db';
 import { syncWithGist, type SyncResult } from './store/gistSync';
 
@@ -69,6 +69,7 @@ const AUTO_SYNC_GAP = 5 * 60 * 1000;
 export function AppProvider({ children }: { children: ReactNode }) {
   const [ready, setReady] = useState(false);
   const [initError, setInitError] = useState<string | null>(null);
+  const [baseDecks, setBaseDecks] = useState<Deck[]>([]);
   const [events, setEvents] = useState<LogEvent[]>([]);
   const [settings, setSettings] = useState<db.Settings>(db.DEFAULT_SETTINGS);
   const settingsRef = useRef(settings);
@@ -82,19 +83,38 @@ export function AppProvider({ children }: { children: ReactNode }) {
   };
 
   useEffect(() => {
-    Promise.all([db.loadEvents(), db.loadSettings()])
+    let cancelled = false;
+    const decksPromise = loadDecks()
+      .then((loaded) => {
+        if (!cancelled) setBaseDecks(loaded);
+      })
+      .catch((err) => {
+        console.error('Could not load decks', err);
+        if (!cancelled) {
+          setInitError((prev) => prev ?? 'Could not load study decks. Try reloading the page.');
+        }
+      });
+    const storagePromise = Promise.all([db.loadEvents(), db.loadSettings()])
       .then(([e, s]) => {
+        if (cancelled) return;
         commit(mergeEvents(e));
         setSettings(s);
       })
       .catch((err) => {
         console.error('Could not open saved progress', err);
-        setInitError('Could not open saved progress in this browser. Changes may not be saved; check storage permissions or private browsing mode.');
-      })
-      .finally(() => setReady(true));
+        if (!cancelled) {
+          setInitError((prev) => prev ?? 'Could not open saved progress in this browser. Changes may not be saved; check storage permissions or private browsing mode.');
+        }
+      });
+    Promise.all([decksPromise, storagePromise]).finally(() => {
+      if (!cancelled) setReady(true);
+    });
     const refresh = () => document.visibilityState === 'visible' && setNow(Date.now());
     document.addEventListener('visibilitychange', refresh);
-    return () => document.removeEventListener('visibilitychange', refresh);
+    return () => {
+      cancelled = true;
+      document.removeEventListener('visibilitychange', refresh);
+    };
   }, []);
 
   const replayed = useMemo(() => replay(events), [events]);
@@ -114,8 +134,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
     [replayed, now, notes, marks, cardsByDay],
   );
   const decks = useMemo(
-    () => (notes.userCards.length ? [...DECKS, mineDeck(notes.userCards)] : DECKS),
-    [notes],
+    () => (notes.userCards.length ? [...baseDecks, mineDeck(notes.userCards)] : baseDecks),
+    [baseDecks, notes],
   );
   const queue = useMemo(
     () => buildQueue(decks, replayed.progress, replayed.scored, now, settings.newPerDay, marks),

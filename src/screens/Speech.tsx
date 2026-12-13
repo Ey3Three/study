@@ -3,20 +3,14 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import speech from '../../speech/speech.json';
 import { dayKey } from '../core/dates';
-import { DECKS } from '../decks';
 import { FILLERS, type SpeechData } from '../core/speech';
+import { useApp } from '../state';
 
 const data = speech as SpeechData;
 type Tool = 'words' | 'sprint' | 'tally';
 type Source = 'all' | 'cues' | 'poses' | 'anatomy';
 
-const ANATOMY: string[] = Array.from(
-  new Set(
-    DECKS.filter((d) => d.id !== 'mi').flatMap((d) => (d.concepts ?? []).map((c) => c.label)),
-  ),
-);
 const POSES: string[] = Array.from(new Set([...data.poses.map((p) => p.name)]));
-const POOLS: Record<Exclude<Source, 'all'>, string[]> = { cues: data.cues, poses: POSES, anatomy: ANATOMY };
 
 const pick = <T,>(list: T[], not?: T): T | undefined => {
   if (list.length === 0) return undefined;
@@ -87,9 +81,21 @@ const isCounts = (v: unknown): v is Counts => typeof v === 'object' && v !== nul
 const isTallyLog = (v: unknown): v is { day: string; context: string; line: string }[] => Array.isArray(v);
 
 function WordDrills() {
+  const { decks } = useApp();
   const [source, setSource] = useStored<Source>('speech.source', 'all', isSource);
   const [drill, setDrill] = useStored<keyof typeof DRILLS>('speech.drill', 'noun', isDrill);
-  const pool = useMemo(() => (source === 'all' ? [...POOLS.cues, ...POOLS.poses, ...POOLS.anatomy] : POOLS[source]), [source]);
+  const pools = useMemo<Record<Exclude<Source, 'all'>, string[]>>(() => {
+    const anatomy = Array.from(
+      new Set(
+        decks.filter((d) => d.id !== 'mi').flatMap((d) => (d.concepts ?? []).map((c) => c.label)),
+      ),
+    );
+    return { cues: data.cues, poses: POSES, anatomy };
+  }, [decks]);
+  const pool = useMemo(
+    () => (source === 'all' ? [...pools.cues, ...pools.poses, ...pools.anatomy] : pools[source]),
+    [pools, source],
+  );
   const [prompt, setPrompt] = useState<string | undefined>(() => pick(pool));
   const [left, setLeft] = useState<number>(DRILLS[drill].secs);
   const [running, setRunning] = useState(false);
@@ -98,7 +104,7 @@ function WordDrills() {
   const [log, setLog] = useStored<{ day: string; drill: string; prompt: string; fillers: number }[]>('speech.wordLog', [], isWordLog);
   const done = left === 0;
 
-  useEffect(() => { setPrompt(pick(pool)); }, [pool]);
+  useEffect(() => { setPrompt((cur) => (cur && pool.includes(cur) ? cur : pick(pool))); }, [pool]);
   useEffect(() => {
     endAtRef.current = null;
     setLeft(DRILLS[drill].secs);
@@ -158,7 +164,7 @@ function WordDrills() {
       <div className="row" style={{ marginTop: 8 }}>
         {(['all', 'cues', 'poses', 'anatomy'] as Source[]).map((s) => (
           <button key={s} className={`chip${source === s ? ' on' : ''}`} onClick={() => setSource(s)}>
-            {s === 'all' ? 'All' : s === 'cues' ? `Cues (${POOLS.cues.length})` : s === 'poses' ? `Poses (${POOLS.poses.length})` : `Anatomy (${POOLS.anatomy.length})`}
+            {s === 'all' ? 'All' : s === 'cues' ? `Cues (${pools.cues.length})` : s === 'poses' ? `Poses (${pools.poses.length})` : `Anatomy (${pools.anatomy.length})`}
           </button>
         ))}
       </div>
