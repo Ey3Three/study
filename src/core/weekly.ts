@@ -51,26 +51,40 @@ export function weeklyReview(
       if (hasGap(card) || marks.suspended.has(key)) continue;
       const list = runs.get(key);
       if (!list || list.length < RUN) continue;
+      const handledAt = marks.weeklyAt.get(key) ?? 0;
       const missed = list[list.length - 1].grade === 1;
       // Walk back to the start of the current run of misses (or of recalls).
+      // For misses, only count misses after weeklyAt so a card that keeps slipping re-flags after 3 new misses.
       let start = list.length - 1;
-      while (start > 0 && (list[start - 1].grade === 1) === missed) start--;
+      while (
+        start > 0 &&
+        (list[start - 1].grade === 1) === missed &&
+        (!missed || list[start - 1].ts > handledAt)
+      ) {
+        start--;
+      }
+      if (missed && list[start].ts <= handledAt) continue;
       if (list.length - start < RUN) continue;
       const runAt = list[start + RUN - 1].ts;
-      if ((marks.weeklyAt.get(key) ?? 0) >= runAt) continue;
+      if (handledAt >= runAt) continue;
       (missed ? deeper : upgrade).push({ deck, card, runAt });
     }
   }
 
-  const weekStart = weekKey(dayKey(now));
+  const today = dayKey(now);
+  const weekStart = weekKey(today);
+  const inWeek = (ts: number) => {
+    const dk = dayKey(ts);
+    return dk >= weekStart && dk <= today;
+  };
   const touched = new Set(
-    scored.filter((s) => dayKey(s.event.ts) >= weekStart).map((s) => `${s.event.deckId}/${s.event.cardId}`),
+    scored.filter((s) => inWeek(s.event.ts)).map((s) => `${s.event.deckId}/${s.event.cardId}`),
   );
   const consolidate = concepts.flatMap(({ deck, info }) =>
     info
       .filter((i) => i.stage === 'rookie')
       .filter((i) => i.cards.some((c) => touched.has(cardKey(deck.id, c.id))))
-      .filter((i) => !i.dumps.some((d) => dayKey(d.ts) >= weekStart))
+      .filter((i) => !i.dumps.some((d) => inWeek(d.ts)))
       .map((i) => ({ deck, info: i })),
   );
   const preview = concepts.flatMap(({ deck, info }) => info.filter((i) => i.stage === 'new').slice(0, 1).map((i) => ({ deck, info: i })));

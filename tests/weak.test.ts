@@ -1,8 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { dailyPlan, weakCards } from '../src/core/weak';
+import { conceptsInProgress, dailyPlan, weakCards, weakestConcept } from '../src/core/weak';
 import { buildQueue } from '../src/core/queue';
 import { conceptInfo } from '../src/core/mastery';
+import { makeNote } from '../src/core/log';
 import { NO_MARKS } from '../src/core/marks';
+import { computeNotes } from '../src/core/notes';
 import { replay } from '../src/core/replay';
 import type { Deck } from '../src/core/types';
 import { day, ev } from './helpers';
@@ -55,5 +57,45 @@ describe('daily plan', () => {
     const queue = buildQueue([empty], progress, scored, now, 10, NO_MARKS);
     const plan = dailyPlan({ decks: [empty], progress, scored, queue, concepts: [{ deck: empty, info: [] }], newToday: [], now });
     expect(plan.steps).toEqual([]);
+  });
+});
+
+describe('Sung features', () => {
+  const info = (id: string, stage: string, extra: object = {}) =>
+    ({ id, label: id, stage, cards: [], playable: [mc(`${id}-1`, id)], started: 1, steady: 0, dumps: [], clean: false, ...extra }) as never;
+
+  it('counts started, unsteady concepts as in progress', () => {
+    const busy = conceptsInProgress([{ deck, info: [info('a', 'rookie'), info('b', 'rookie', { steady: 1 }), info('c', 'new')] }]);
+    expect(busy.map((b) => b.concept.id)).toEqual(['a']);
+  });
+
+  it('turns the next concept into a preview when you are at the concept cap', () => {
+    const now = day(2026, 12, 6).getTime();
+    const { progress, scored, queue } = setup([], now);
+    const concepts = [{ deck, info: [info('a', 'rookie'), info('b', 'rookie'), info('c', 'new')] }];
+    const capped = dailyPlan({ decks: [deck], progress, scored, queue, concepts, newToday: [], now, conceptCap: 2 });
+    expect(capped.steps.at(-1)?.kind).toBe('preview');
+    const open = dailyPlan({ decks: [deck], progress, scored, queue, concepts, newToday: [], now, conceptCap: 0 });
+    expect(open.steps.at(-1)?.kind).toBe('study');
+  });
+
+  it('weights weakestConcept by importance rating', () => {
+    const now = day(2026, 12, 12).getTime();
+    // c1 reviewed 5 days ago (slightly higher recall), c2 reviewed 8 days ago (slightly lower recall).
+    // Rating c1 = 10 and c2 = 1 should make c1 outrank c2 as the concept most needing attention.
+    const events = [
+      ev(day(2026, 12, 7), 3, { cardId: 'mi-001' }),
+      ev(day(2026, 12, 4), 3, { cardId: 'mi-004' }),
+    ];
+    const { progress } = replay(events);
+    const unratedConcepts = [{ deck, info: conceptInfo(deck, progress, NO_MARKS) }];
+    expect(weakestConcept(unratedConcepts, progress, now)?.concept.id).toBe('c2');
+
+    const notes = computeNotes([
+      makeNote({ note: 'rank', deckId: 'mi', target: 'c1', text: '10' }, 1),
+      makeNote({ note: 'rank', deckId: 'mi', target: 'c2', text: '1' }, 2),
+    ]);
+    const ratedConcepts = [{ deck, info: conceptInfo(deck, progress, NO_MARKS, notes) }];
+    expect(weakestConcept(ratedConcepts, progress, now)?.concept.id).toBe('c1');
   });
 });

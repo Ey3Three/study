@@ -1,4 +1,5 @@
 // Backup files: export your progress to JSON and merge it back in.
+import { dayKey } from '../core/dates';
 import { mergeEvents, sanitizeEvents } from '../core/log';
 import type { LogEvent } from '../core/types';
 
@@ -33,7 +34,7 @@ export function downloadBackup(events: LogEvent[]) {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = `study-progress-${new Date().toISOString().slice(0, 10)}.json`;
+  a.download = `study-progress-${dayKey(Date.now())}.json`;
   a.click();
-  URL.revokeObjectURL(url);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
 }

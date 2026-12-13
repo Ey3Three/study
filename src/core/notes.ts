@@ -30,9 +30,11 @@ export interface Notes {
   closes: Map<string, string>;
   /** Your daily commitment, in your words. */
   commitment: string;
+  /** `deckId/conceptId` → how important you rated it, 1 to 10. */
+  ranks: Map<string, number>;
 }
 
-const empty = (): Notes => ({ hooks: new Map(), dumps: new Map(), userCards: [], whys: new Map(), closes: new Map(), commitment: '' });
+const empty = (): Notes => ({ hooks: new Map(), dumps: new Map(), userCards: [], whys: new Map(), closes: new Map(), commitment: '', ranks: new Map() });
 export const NO_NOTES: Notes = empty();
 
 export function computeNotes(events: LogEvent[]): Notes {
@@ -61,7 +63,11 @@ export function computeNotes(events: LogEvent[]): Notes {
 function addNote(notes: Notes, e: NoteEvent) {
   const key = `${e.deckId}/${e.target}`;
   const latest = (map: Map<string, string>, k: string) => (e.text.trim() ? map.set(k, e.text) : map.delete(k));
-  if (e.note === 'hook') latest(notes.hooks, key);
+  if (e.note === 'rank') {
+    const n = Number(e.text);
+    if (Number.isFinite(n) && n >= 1 && n <= 10) notes.ranks.set(key, Math.round(n));
+    else notes.ranks.delete(key);
+  } else if (e.note === 'hook') latest(notes.hooks, key);
   else if (e.note === 'why') latest(notes.whys, key);
   else if (e.note === 'close') latest(notes.closes, e.target);
   else if (e.note === 'commit') notes.commitment = e.text.trim();

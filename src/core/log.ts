@@ -38,10 +38,17 @@ export function mergeEvents<T extends LogEvent>(...logs: T[][]): T[] {
 
 const GRADES = new Set([1, 2, 3, 4]);
 const MARKS = new Set(['studied', 'retired', 'suspended', 'weekly', 'focus', 'step']);
-const NOTES = new Set(['dump', 'hook', 'why', 'close', 'commit']);
+const NOTES = new Set(['dump', 'hook', 'why', 'close', 'commit', 'rank']);
 const strings = (v: unknown) => v === undefined || (Array.isArray(v) && v.every((x) => typeof x === 'string'));
 
-const isObj = (e: any) => e != null && typeof e === 'object' && typeof e.id === 'string' && typeof e.ts === 'number';
+const isObj = (e: any) =>
+  e != null &&
+  typeof e === 'object' &&
+  typeof e.id === 'string' &&
+  e.id.length > 0 &&
+  typeof e.ts === 'number' &&
+  Number.isFinite(e.ts) &&
+  e.ts > 0;
 
 /** Keeps only well-formed events from an imported or synced file. */
 export function sanitizeEvents(input: unknown): LogEvent[] {
@@ -49,11 +56,24 @@ export function sanitizeEvents(input: unknown): LogEvent[] {
   return input.filter((e: any): e is LogEvent => {
     if (!isObj(e)) return false;
     if (e.kind === 'usercard')
-      return typeof e.cardId === 'string' && typeof e.front === 'string' && typeof e.back === 'string' && strings(e.from);
+      return (
+        typeof e.cardId === 'string' &&
+        typeof e.front === 'string' &&
+        typeof e.back === 'string' &&
+        strings(e.from) &&
+        (e.removed === undefined || typeof e.removed === 'boolean')
+      );
     if (typeof e.deckId !== 'string') return false;
     if (e.kind === 'mark') return MARKS.has(e.mark) && typeof e.on === 'boolean' && typeof e.target === 'string';
     if (e.kind === 'note')
-      return NOTES.has(e.note) && (e.depth === undefined || e.depth === 'integrated' || e.depth === 'isolated') && typeof e.target === 'string' && typeof e.text === 'string' && strings(e.covered);
+      return (
+        NOTES.has(e.note) &&
+        (e.depth === undefined || e.depth === 'integrated' || e.depth === 'isolated') &&
+        typeof e.target === 'string' &&
+        typeof e.text === 'string' &&
+        strings(e.covered) &&
+        (e.of === undefined || (typeof e.of === 'number' && Number.isFinite(e.of) && e.of >= 0))
+      );
     if (e.kind !== undefined) return false;
     return (
       (e.text === undefined || typeof e.text === 'string') &&

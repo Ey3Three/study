@@ -3,8 +3,8 @@
 import { useMemo, useState } from 'react';
 import { GRINDE, scoreMap, type AttemptEdge, type MapScore, type Placement } from '../core/map';
 import { shuffle } from '../core/queue';
-import type { Grade, MapCard as MapCardT, MapKeyword } from '../core/types';
-import { SourceLink, XpBadge, type CardProps, YourWords } from './shared';
+import { safeUrl, type Grade, type MapCard as MapCardT, type MapKeyword } from '../core/types';
+import { InfoLine, SourceLink, XpBadge, type CardProps, YourWords } from './shared';
 
 const GRADES: { grade: Grade; label: string; hint: string }[] = [
   { grade: 1, label: 'Again', hint: 'lost the shape' },
@@ -34,7 +34,7 @@ export function MapCard({ item, mode, onGrade, onNext }: CardProps) {
 
   return (
     <div className="card map-card">
-      <div className="tag">{item.deck.title} · map rebuild{item.isNew ? ' · new' : ''}</div>
+      <div className="tag">{item.deck.title} · map rebuild{card.info ? ` · ${card.info}` : ''}{item.isNew ? ' · new' : ''}</div>
       <p className="prompt">{card.title}</p>
       <ol className="steps small" aria-label="Steps">
         {(['group', 'link', 'compare'] as Step[]).map((s, i) => (
@@ -47,8 +47,9 @@ export function MapCard({ item, mode, onGrade, onNext }: CardProps) {
       {step === 'compare' && score && (
         <>
           <Compare card={card} placement={placement} score={score} />
-          <SourceLink url={card.source_url ?? item.deck.source_url} drive={card.drive_url} cite={card.cite} />
+          <SourceLink url={safeUrl(card.source_url) ?? safeUrl(item.deck.source_url)} drive={card.drive_url} cite={card.cite} />
           <YourWords mine={card.mine} notionUrl={card.notion_url} />
+          <InfoLine info={card.info} />
 
           <h3 style={{ marginTop: 18 }}>GRINDE check</h3>
           <p className="muted small" style={{ margin: '2px 0 8px' }}>Tick what your rebuild did.</p>

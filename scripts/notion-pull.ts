@@ -18,17 +18,32 @@ const config: NotionConfig = JSON.parse(readFileSync(join(root, 'notion.config.j
 
 async function api(path: string, body?: unknown): Promise<any> {
   for (let attempt = 0; ; attempt++) {
-    const res = await fetch(`https://api.notion.com/v1/${path}`, {
-      method: body ? 'POST' : 'GET',
-      headers: {
-        Authorization: `Bearer ${token}`,
-        'Notion-Version': '2022-06-28',
-        'Content-Type': 'application/json',
-      },
-      body: body ? JSON.stringify(body) : undefined,
-    });
+    let res: Response;
+    try {
+      res = await fetch(`https://api.notion.com/v1/${path}`, {
+        method: body ? 'POST' : 'GET',
+        headers: {
+          Authorization: `Bearer ${token}`,
+          'Notion-Version': '2022-06-28',
+          'Content-Type': 'application/json',
+        },
+        body: body ? JSON.stringify(body) : undefined,
+        signal: AbortSignal.timeout(30_000),
+      });
+    } catch (err) {
+      if (attempt < 5) {
+        await new Promise((r) => setTimeout(r, 1000 * Math.min(16, 2 ** attempt)));
+        continue;
+      }
+      throw err;
+    }
     if (res.status === 429 && attempt < 5) {
-      await new Promise((r) => setTimeout(r, 1000 * Number(res.headers.get('retry-after') ?? 1)));
+      const waitSec = Math.max(1, Number(res.headers.get('retry-after')) || 1);
+      await new Promise((r) => setTimeout(r, 1000 * waitSec));
+      continue;
+    }
+    if (res.status >= 500 && attempt < 5) {
+      await new Promise((r) => setTimeout(r, 1000 * Math.min(16, 2 ** attempt)));
       continue;
     }
     if (!res.ok) throw new Error(`Notion ${res.status} on ${path}: ${await res.text()}`);
@@ -92,6 +107,7 @@ async function fetchRows(): Promise<Row[]> {
         driveSource: text(p['Drive source']),
         citedAs: text(p['Cited as']),
         inMyWords: text(p['In my words']),
+        infoType: text(p['Info type']),
         toConfirm: (p['To confirm']?.multi_select ?? []).map((o: any) => o.name),
         status: text(p['Status']),
       };
@@ -200,6 +216,7 @@ async function pullSpeech() {
     }
     cursor = res.has_more ? res.next_cursor : undefined;
   } while (cursor);
+  poses.sort((a, b) => a.name.localeCompare(b.name));
 
   // The sprint lives in the Track 3 Control Panel callout: a "Sprint · …" line, then The focus / Rehearsal / Audit question.
   let sprint = before.sprint;

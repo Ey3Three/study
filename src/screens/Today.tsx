@@ -1,11 +1,11 @@
 // Today: the daily plan. Four steps, about 30 minutes: recall, patch the holes, reviews, close.
 // The day counts toward your streak once recall and reviews are done.
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { SourceLink } from '../cards/shared';
 import { addDays, dayKey, dayStart } from '../core/dates';
 import { PLAN, REVIEW_CAP, stepKey, type RecallPick } from '../core/plan';
 import { interleave, isHeavyWeek, shuffle, type QueueItem } from '../core/queue';
-import { cardAnswer, cardPrompt, isBuilt } from '../core/types';
+import { cardAnswer, cardPrompt, isBuilt, safeUrl } from '../core/types';
 import { isWeeklyReviewDay } from '../core/weekly';
 import { useApp } from '../state';
 import { weakCards, DRILL_SIZE } from '../core/weak';
@@ -29,7 +29,10 @@ export function Today({ onStart, onOpenDecks, onOpenWeekly, onOpenHowTo }: { onS
   const { today, week } = plan;
   const lockedConcepts = new Set(queue.locked.map((i) => `${i.deck.id}/${i.card.concept}`)).size;
   const left = [!today.recall && 'recall', !today.reviews && 'reviews'].filter(Boolean) as string[];
-  const weak = weakCards(decks, replayed.progress, replayed.scored, queue, Date.now()).slice(0, DRILL_SIZE);
+  const weak = useMemo(
+    () => weakCards(decks, replayed.progress, replayed.scored, queue, Date.now()).slice(0, DRILL_SIZE),
+    [decks, replayed, queue],
+  );
   // The guide's pose follows the next step you haven't done.
   const next = !today.recall ? 'recall' : !today.patch ? 'patch' : !today.reviews ? 'reviews' : !today.close ? 'close' : null;
   const pose: Pose = next === 'recall' ? 'seated' : next === 'patch' ? 'tree' : next === 'reviews' ? 'warrior' : next === 'close' ? 'downdog' : 'twist';
@@ -80,7 +83,7 @@ export function Today({ onStart, onOpenDecks, onOpenWeekly, onOpenHowTo }: { onS
                   : today.reviews
                     ? 'Nothing due. Done.'
                     : 'Nothing due.'}
-                {today.reviews && due.length > 0 && ` You hit ${REVIEW_CAP} today; the rest wait for tomorrow.`}
+                {today.reviews && due.length > 0 && plan.dueDone >= REVIEW_CAP && ` You hit ${REVIEW_CAP} today; the rest wait for tomorrow.`}
               </p>
               {due.length > 0 && (
                 <div className="row">
@@ -177,6 +180,24 @@ function Commitment() {
   const { notes, addNote } = useApp();
   const [editing, setEditing] = useState(false);
   const [text, setText] = useState(notes.commitment);
+  const [saving, setSaving] = useState(false);
+
+  function startEdit() {
+    setText(notes.commitment);
+    setEditing(true);
+  }
+
+  async function save() {
+    if (saving) return;
+    setSaving(true);
+    try {
+      await addNote({ note: 'commit', deckId: PLAN, target: 'commitment', text: text.trim() });
+      setEditing(false);
+    } finally {
+      setSaving(false);
+    }
+  }
+
   if (editing) {
     return (
       <div style={{ margin: '6px 0 4px' }}>
@@ -185,16 +206,16 @@ function Commitment() {
           <input value={text} onChange={(e) => setText(e.target.value)} placeholder="30 minutes after my morning coffee, every weekday" autoFocus />
         </label>
         <div className="row">
-          <button className="btn primary" onClick={async () => { await addNote({ note: 'commit', deckId: PLAN, target: 'commitment', text: text.trim() }); setEditing(false); }}>Save</button>
-          <button className="btn quiet" onClick={() => setEditing(false)}>Cancel</button>
+          <button className="btn primary" disabled={saving} onClick={save}>Save</button>
+          <button className="btn quiet" disabled={saving} onClick={() => setEditing(false)}>Cancel</button>
         </div>
       </div>
     );
   }
   return notes.commitment ? (
-    <p className="commit" onClick={() => setEditing(true)} title="Tap to change">“{notes.commitment}”</p>
+    <p className="commitment" onClick={startEdit} title="Tap to change">“{notes.commitment}”</p>
   ) : (
-    <button className="btn quiet" style={{ paddingLeft: 0 }} onClick={() => setEditing(true)}>Set your daily commitment →</button>
+    <button className="btn quiet" style={{ paddingLeft: 0 }} onClick={startEdit}>Set your daily commitment →</button>
   );
 }
 
@@ -253,7 +274,7 @@ function RecallStep({ onOpenDecks, onStart }: { onOpenDecks: () => void; onStart
         {active && active.info.stage === 'new' && (
           <div className="notice" style={{ marginTop: 6 }}>
             <p style={{ margin: '0 0 8px' }}>You haven't studied {active.info.label} yet. Read that part of your notes, wait a few minutes, then come back and recall it.</p>
-            <SourceLink url={active.info.cards.find((c) => c.source_url)?.source_url ?? active.deck.source_url} />
+            <SourceLink url={active.info.cards.map((c) => safeUrl(c.source_url)).find(Boolean) ?? safeUrl(active.deck.source_url)} />
             <button className="btn block" style={{ marginTop: 8 }} onClick={() => mark({ mark: 'studied', on: true, deckId: active.deck.id, target: active.info.id })}>
               I've studied it
             </button>
@@ -303,7 +324,7 @@ function PatchStep() {
                         <li key={id}>
                           {cardPrompt(c)}
                           <div className="answer small-answer">{cardAnswer(c)}</div>
-                          <SourceLink url={c.source_url ?? deck.source_url} />
+                          <SourceLink url={safeUrl(c.source_url) ?? safeUrl(deck.source_url)} />
                         </li>
                       );
                     })}
@@ -328,7 +349,22 @@ function CloseStep() {
   const [cue, setCue] = useState('');
   const [question, setQuestion] = useState('');
   const [change, setChange] = useState('');
-  const text = [cue && `Cue: ${cue.trim()}`, question && `Question: ${question.trim()}`, change && `Change tomorrow: ${change.trim()}`].filter(Boolean).join('\n');
+  const [saving, setSaving] = useState(false);
+  const text = [
+    cue.trim() && `Cue: ${cue.trim()}`,
+    question.trim() && `Question: ${question.trim()}`,
+    change.trim() && `Change tomorrow: ${change.trim()}`,
+  ].filter(Boolean).join('\n');
+
+  async function save() {
+    if (saving || !text) return;
+    setSaving(true);
+    try {
+      await addNote({ note: 'close', deckId: PLAN, target: day, text });
+    } finally {
+      setSaving(false);
+    }
+  }
   return (
     <li className={plan.today.close ? 'done' : ''}>
       <span className="num-dot">{plan.today.close ? '✓' : 4}</span>
@@ -345,7 +381,7 @@ function CloseStep() {
             <label className="field"><span>One cue</span><input value={cue} onChange={(e) => setCue(e.target.value)} /></label>
             <label className="field"><span>One question</span><input value={question} onChange={(e) => setQuestion(e.target.value)} /></label>
             <label className="field"><span>One change for tomorrow</span><input value={change} onChange={(e) => setChange(e.target.value)} /></label>
-            <button className="btn block" disabled={!text} onClick={() => addNote({ note: 'close', deckId: PLAN, target: day, text })}>Save the close</button>
+            <button className="btn block" disabled={saving || !text} onClick={save}>Save the close</button>
           </>
         )}
       </div>

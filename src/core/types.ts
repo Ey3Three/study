@@ -5,6 +5,10 @@ export const GAP = 'GAP';
 
 export type CardType = 'mc' | 'flip' | 'classify' | 'rewrite' | 'map';
 
+/** Justin Sung's PACER types: procedural, analogous, conceptual, evidence, reference. */
+export type InfoType = 'procedural' | 'analogous' | 'conceptual' | 'evidence' | 'reference';
+export const INFO_TYPES: InfoType[] = ['procedural', 'analogous', 'conceptual', 'evidence', 'reference'];
+
 interface BaseCard {
   /** Stable id, unique within the deck. Never reuse an id: progress is keyed on it. */
   id: string;
@@ -21,6 +25,8 @@ interface BaseCard {
   mine?: string;
   /** The card's own row in the Study Cards database, to edit it. */
   notion_url?: string;
+  /** What kind of information it is (PACER): decides how you practice it. */
+  info?: InfoType;
   /** Fields you still need to fill from your notes. Cards with gaps stay out of reviews. */
   gaps?: string[];
   /** Fields Claude filled in (never study content) that you should confirm. */
@@ -202,10 +208,11 @@ export interface NoteEvent {
   /**
    * dump: a brain dump on a concept. hook: a memory aid on a card. why: why a focus concept matters now.
    * close: the day's close (cue, question, one change), target is the day key. commit: your daily commitment.
+   * rank: 1 to 10 importance rating on a concept (empty text clears it).
    */
-  note: 'dump' | 'hook' | 'why' | 'close' | 'commit';
+  note: 'dump' | 'hook' | 'why' | 'close' | 'commit' | 'rank';
   deckId: string;
-  /** A concept id for a dump or a why, a card id for a hook, a day key for a close, 'commitment' for a commit. */
+  /** A concept id for a dump, a why or a rank, a card id for a hook, a day key for a close, 'commitment' for a commit. */
   target: string;
   text: string;
   /** For a dump: did you explain how ideas connect (integrated), or list facts (isolated)? */
@@ -249,12 +256,30 @@ export const BUILT_TYPES: ReadonlySet<CardType> = new Set<CardType>(['mc', 'flip
 export const isBuilt = (card: Card) => BUILT_TYPES.has(cardTypeOf(card));
 
 /** Where a card comes from. A GAP here is a missing citation, which the deck check reports; it never holds a card out of reviews. */
-const SOURCE_FIELDS: ReadonlySet<string> = new Set(['source_url', 'drive_url', 'cite', 'to_confirm', 'mine', 'notion_url']);
+const SOURCE_FIELDS: ReadonlySet<string> = new Set(['source_url', 'drive_url', 'cite', 'to_confirm', 'mine', 'notion_url', 'info']);
 
 /** True when a card's study content still has holes your notes need to fill. */
 export function hasGap(card: Card): boolean {
   if (card.gaps && card.gaps.length > 0) return true;
-  return Object.entries(card).some(
-    ([k, v]) => !SOURCE_FIELDS.has(k) && (v === GAP || (Array.isArray(v) && v.some((item) => item === GAP))),
-  );
+  if (
+    Object.entries(card).some(
+      ([k, v]) => !SOURCE_FIELDS.has(k) && (v === GAP || (Array.isArray(v) && v.some((item) => item === GAP))),
+    )
+  ) {
+    return true;
+  }
+  if (card.type === 'map') {
+    if ((card.keywords ?? []).some((k) => k.id === GAP || k.l === GAP || k.s === GAP)) return true;
+    if ((card.groups ?? []).some((g) => g.id === GAP || g.l === GAP || (g.members ?? []).some((m) => m === GAP))) return true;
+    if ((card.edges ?? []).some((e) => e.f === GAP || e.t === GAP || e.l === GAP)) return true;
+  }
+  return false;
+}
+
+/** Returns a safe http(s) URL, or undefined for empty values, 'GAP', or unsafe schemes like javascript:. */
+export function safeUrl(u?: string): string | undefined {
+  if (typeof u !== 'string') return undefined;
+  const trimmed = u.trim();
+  if (!trimmed || trimmed === GAP) return undefined;
+  return /^https?:\/\//i.test(trimmed) ? trimmed : undefined;
 }

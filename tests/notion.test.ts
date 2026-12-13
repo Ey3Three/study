@@ -44,6 +44,15 @@ describe('Notion rows', () => {
     expect(warnings.join('\n')).toMatch(/Brand new idea/);
   });
 
+  it('does not add an empty-id concept when the concept name has no ASCII letters or digits', () => {
+    const row = { ...allRows().find((r) => r.cardId === 'sh-001')!, concept: '🔥 ☆☆☆' };
+    const { decks: pulled, warnings } = rowsToDecks([row], cfg);
+    const pulledDeck = pulled.find((d) => d.id === 'shoulder');
+    expect(pulledDeck.concepts.some((c: any) => c.id === '')).toBe(false);
+    expect(pulledDeck.cards[0].concept).toBeUndefined();
+    expect(warnings.join('\n')).toMatch(/🔥 ☆☆☆/);
+  });
+
   it('carries the Drive source and how you cite it, both ways', () => {
     const row = {
       ...allRows().find((r) => r.cardId === 'sh-001')!,
@@ -70,6 +79,25 @@ describe('Notion rows', () => {
     expect(card.mine).toBe(row.inMyWords);
     expect(card.notion_url).toBe('https://app.notion.com/p/1234abcd567890abcdef1234567890ab');
     expect(cardToRow(card, dc, 1).inMyWords).toBe(row.inMyWords);
+  });
+
+  it('round-trips PACER infoType between Notion rows and cards', () => {
+    const dc = cfg.decks.find((d) => d.id === 'shoulder')!;
+    const base = allRows().find((r) => r.cardId === 'sh-001')!;
+    for (const [notionVal, expected] of [
+      ['Procedural', 'procedural'],
+      [' analogous ', 'analogous'],
+      ['Conceptual', 'conceptual'],
+      ['Evidence', 'evidence'],
+      ['Reference', 'reference'],
+    ] as const) {
+      const card = rowsToDecks([{ ...base, infoType: notionVal }], cfg).decks.find((d) => d.id === 'shoulder').cards[0];
+      expect(card.info).toBe(expected);
+      expect(cardToRow(card, dc, 1).infoType).toBe(expected[0].toUpperCase() + expected.slice(1));
+    }
+    const invalid = rowsToDecks([{ ...base, infoType: 'Unknown' }], cfg).decks.find((d) => d.id === 'shoulder').cards[0];
+    expect(invalid.info).toBeUndefined();
+    expect(cardToRow(invalid, dc, 1).infoType).toBe('');
   });
 });
 

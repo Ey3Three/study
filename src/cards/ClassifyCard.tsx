@@ -1,9 +1,9 @@
 // Classify: read a quote from your notes and tap the category it belongs to.
 // Categories keep the order from your notes (DARN, then CAT), since the order is part of what you learn.
 import { useState } from 'react';
-import type { ClassifyCard as Classify } from '../core/types';
+import { safeUrl, type ClassifyCard as Classify } from '../core/types';
 import { IconCheck, IconCross } from '../ui/icons';
-import { Hook, SourceLink, Stamp, XpBadge, type CardProps, YourWords } from './shared';
+import { Hook, InfoLine, SourceLink, Stamp, XpBadge, type CardProps, YourWords } from './shared';
 
 export function ClassifyCard({ item, mode, onGrade, onNext }: CardProps) {
   const card = item.card as Classify;
@@ -20,7 +20,7 @@ export function ClassifyCard({ item, mode, onGrade, onNext }: CardProps) {
 
   return (
     <div className="card">
-      <div className="tag">{item.deck.title} · classify{item.isNew ? ' · new' : ''}</div>
+      <div className="tag">{item.deck.title} · classify{card.info ? ` · ${card.info}` : ''}{item.isNew ? ' · new' : ''}</div>
       <blockquote className="prompt quote">“{card.quote}”</blockquote>
       <div className="options chips" role="group" aria-label="Categories">
         {card.categories.map((c) => {
@@ -42,8 +42,9 @@ export function ClassifyCard({ item, mode, onGrade, onNext }: CardProps) {
             <span style={{ marginLeft: 'auto' }}><XpBadge xp={xp} mode={mode} /></span>
           </div>
           {card.x && <p>{card.x}</p>}
-          <SourceLink url={card.source_url ?? item.deck.source_url} drive={card.drive_url} cite={card.cite} />
+          <SourceLink url={safeUrl(card.source_url) ?? safeUrl(item.deck.source_url)} drive={card.drive_url} cite={card.cite} />
           <YourWords mine={card.mine} notionUrl={card.notion_url} />
+          <InfoLine info={card.info} />
         </div>
       )}
       {answered && (

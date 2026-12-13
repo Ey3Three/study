@@ -8,7 +8,7 @@ import { computeMarks, type Marks } from './core/marks';
 import { conceptInfo, type ConceptInfo } from './core/mastery';
 import { buildQueue, forecast, type Queue, type QueueItem } from './core/queue';
 import { dayKey } from './core/dates';
-import { countedDays, dayRecord, dueReviewsToday, missedToday, PLAN, recallCandidates, reviewsDone, stepKey, weekScore, type DayRecord, type RecallPick, type WeekScore } from './core/plan';
+import { countedDays, dayRecord, dueReviewsToday, dumpsByDay, missedToday, PLAN, recallCandidates, reviewsDone, stepKey, weekScore, type DayRecord, type RecallPick, type WeekScore } from './core/plan';
 import { replay, type ReplayResult } from './core/replay';
 import { computeStats, type Stats } from './core/stats';
 import { cardTypeOf, type Deck, type Grade, type LogEvent, type MarkEvent, type NoteEvent, type UserCardEvent } from './core/types';
@@ -18,6 +18,7 @@ import { syncWithGist, type SyncResult } from './store/gistSync';
 
 interface AppState {
   ready: boolean;
+  initError: string | null;
   events: LogEvent[];
   settings: db.Settings;
   replayed: ReplayResult;
@@ -67,6 +68,7 @@ const AUTO_SYNC_GAP = 5 * 60 * 1000;
 
 export function AppProvider({ children }: { children: ReactNode }) {
   const [ready, setReady] = useState(false);
+  const [initError, setInitError] = useState<string | null>(null);
   const [events, setEvents] = useState<LogEvent[]>([]);
   const [settings, setSettings] = useState<db.Settings>(db.DEFAULT_SETTINGS);
   const settingsRef = useRef(settings);
@@ -85,7 +87,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
         commit(mergeEvents(e));
         setSettings(s);
       })
-      .catch((err) => console.error('Could not open saved progress', err))
+      .catch((err) => {
+        console.error('Could not open saved progress', err);
+        setInitError('Could not open saved progress in this browser. Changes may not be saved; check storage permissions or private browsing mode.');
+      })
       .finally(() => setReady(true));
     const refresh = () => document.visibilityState === 'visible' && setNow(Date.now());
     document.addEventListener('visibilitychange', refresh);
@@ -95,7 +100,15 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const replayed = useMemo(() => replay(events), [events]);
   const marks = useMemo(() => computeMarks(events), [events]);
   const notes = useMemo(() => computeNotes(events), [events]);
-  const cardsByDay = useMemo(() => computeStats(replayed.scored, now).reviewsByDay, [replayed, now]);
+  const dumpsIndex = useMemo(() => dumpsByDay(notes), [notes]);
+  const cardsByDay = useMemo(() => {
+    const map = new Map<string, number>();
+    for (const s of replayed.scored) {
+      const d = dayKey(s.event.ts);
+      map.set(d, (map.get(d) ?? 0) + 1);
+    }
+    return map;
+  }, [replayed]);
   const stats = useMemo(
     () => computeStats(replayed.scored, now, countedDays(notes, marks, cardsByDay, now)),
     [replayed, now, notes, marks, cardsByDay],
@@ -122,15 +135,15 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const plan = useMemo(() => {
     const dueLeft = queue.due.length;
     return {
-      today: dayRecord(dayKey(now), notes, marks, cardsByDay),
+      today: dayRecord(dayKey(now), notes, marks, cardsByDay, dumpsIndex),
       recall: recallCandidates(concepts, marks, notes, now),
       missed: missedToday(concepts, notes, now),
       dueLeft,
       dueDone: dueReviewsToday(replayed.scored, now),
       week: weekScore(concepts, notes, marks, cardsByDay, now),
     };
-  }, [queue, notes, marks, cardsByDay, concepts, replayed, now]);
-  const dayOf = useCallback((day: string) => dayRecord(day, notes, marks, cardsByDay), [notes, marks, cardsByDay]);
+  }, [queue, notes, marks, cardsByDay, dumpsIndex, concepts, replayed, now]);
+  const dayOf = useCallback((day: string) => dayRecord(day, notes, marks, cardsByDay, dumpsIndex), [notes, marks, cardsByDay, dumpsIndex]);
 
   const record = useCallback(async (item: QueueItem, grade: Grade, mode: 'due' | 'practice', text?: string) => {
     const event = makeEvent({ deckId: item.deck.id, cardId: item.card.id, cardType: cardTypeOf(item.card), grade, mode, text });
@@ -178,15 +191,28 @@ export function AppProvider({ children }: { children: ReactNode }) {
     await db.saveSettings(next);
   }, []);
 
-  const sync = useCallback(async () => {
-    if (!settings.gistToken) throw new Error('Add a GitHub token first.');
-    const result = await syncWithGist(settings.gistToken, settings.gistId, eventsRef.current);
-    await db.addEvents(result.events);
-    // Keep anything answered while the sync was running.
-    commit(mergeEvents(eventsRef.current, result.events));
-    await updateSettings({ gistId: result.gistId, lastSync: Date.now() });
-    return result;
-  }, [settings, updateSettings]);
+  const syncInFlight = useRef<Promise<SyncResult> | null>(null);
+  const sync = useCallback(() => {
+    if (syncInFlight.current) return syncInFlight.current;
+    const run = (async () => {
+      const { gistToken, gistId } = settingsRef.current;
+      if (!gistToken) throw new Error('Add a GitHub token first.');
+      const result = await syncWithGist(gistToken, gistId, eventsRef.current);
+      await db.addEvents(result.events);
+      // Keep anything answered while the sync was running.
+      commit(mergeEvents(eventsRef.current, result.events));
+      // Don't write gistId/lastSync back if the token was removed or replaced mid-flight.
+      if (settingsRef.current.gistToken === gistToken) {
+        await updateSettings({ gistId: result.gistId, lastSync: Date.now() });
+      }
+      return result;
+    })();
+    syncInFlight.current = run;
+    run.finally(() => {
+      if (syncInFlight.current === run) syncInFlight.current = null;
+    });
+    return run;
+  }, [updateSettings]);
 
   // With a token saved, sync on its own when the app opens or comes back to the screen, at most every few minutes.
   const syncRef = useRef(sync);
@@ -208,11 +234,18 @@ export function AppProvider({ children }: { children: ReactNode }) {
     return () => document.removeEventListener('visibilitychange', run);
   }, [ready]);
 
-  const value: AppState = {
-    ready, events, settings, replayed, stats, queue, decks, marks, notes, weekly, concepts, badges, next7, plan, dayOf,
-    record, mark, addNote, saveUserCard, importEvents, updateSettings, sync,
-    tick: () => setNow(Date.now()),
-  };
+  const tick = useCallback(() => setNow(Date.now()), []);
+
+  const value = useMemo<AppState>(
+    () => ({
+      ready, initError, events, settings, replayed, stats, queue, decks, marks, notes, weekly, concepts, badges, next7, plan, dayOf,
+      record, mark, addNote, saveUserCard, importEvents, updateSettings, sync, tick,
+    }),
+    [
+      ready, initError, events, settings, replayed, stats, queue, decks, marks, notes, weekly, concepts, badges, next7, plan, dayOf,
+      record, mark, addNote, saveUserCard, importEvents, updateSettings, sync, tick,
+    ],
+  );
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }
 

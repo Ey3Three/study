@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { parseBackup, toBackup } from '../src/store/backup';
-import { syncWithGist } from '../src/store/gistSync';
+import { SyncError, syncWithGist } from '../src/store/gistSync';
 import { day, ev } from './helpers';
 
 const a = ev(day(2026, 11, 1), 3, { id: 'a' });
@@ -58,5 +58,48 @@ describe('syncWithGist', () => {
   it('explains a rejected token', async () => {
     vi.stubGlobal('fetch', vi.fn(async () => new Response('{}', { status: 401 })));
     await expect(syncWithGist('bad', 'g1', [a])).rejects.toThrow(/token/);
+  });
+
+  it('throws SyncError when PATCH returns 404', async () => {
+    const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status });
+    vi.stubGlobal('fetch', vi.fn(async (_url: string, init: RequestInit = {}) => {
+      if ((init.method ?? 'GET') === 'PATCH') return json({}, 404);
+      return json({ files: { 'study-progress.json': { content: JSON.stringify(toBackup([a])) } } });
+    }));
+    await expect(syncWithGist('t', 'g1', [a, b])).rejects.toThrow(SyncError);
+  });
+
+  it('throws SyncError when POST returns 404', async () => {
+    const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status });
+    vi.stubGlobal('fetch', vi.fn(async (_url: string, init: RequestInit = {}) => {
+      if ((init.method ?? 'GET') === 'POST') return json({}, 404);
+      return json([]);
+    }));
+    await expect(syncWithGist('t', undefined, [a])).rejects.toThrow(SyncError);
+  });
+
+  it('throws SyncError when a truncated raw_url fetch fails', async () => {
+    const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status });
+    vi.stubGlobal('fetch', vi.fn(async (url: string) => {
+      if (url === 'https://raw.example/study-progress.json') return new Response('Server Error', { status: 500 });
+      return json({
+        files: {
+          'study-progress.json': {
+            truncated: true,
+            raw_url: 'https://raw.example/study-progress.json',
+            content: '',
+          },
+        },
+      });
+    }));
+    await expect(syncWithGist('t', 'g1', [a])).rejects.toThrow(SyncError);
+  });
+
+  it('skips PATCH when the remote gist already has every event', async () => {
+    const writes = fakeGitHub([a, b]);
+    const r = await syncWithGist('t', 'g1', [a]);
+    expect(writes).toHaveLength(0);
+    expect(r).toMatchObject({ gistId: 'g1', pulled: 1, pushed: 0 });
+    expect(r.events.map((e) => e.id)).toEqual(['a', 'b']);
   });
 });

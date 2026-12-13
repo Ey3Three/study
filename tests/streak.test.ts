@@ -42,6 +42,19 @@ describe('computeStreak', () => {
     expect(s.frozenDays).toEqual(['2026-11-18', '2026-11-24']);
   });
 
+  it('reports freezeAvailable as false on Monday when Sunday was frozen', () => {
+    // Active Mon 16..Sat 21, missed Sun 22 (frozen). On Mon 23 before studying,
+    // missing Mon 23 would be a 2nd consecutive miss and break the streak, so no freeze can cover today.
+    const monBefore = computeStreak(days(16, 17, 18, 19, 20, 21), at(23));
+    expect(monBefore.current).toBe(6);
+    expect(monBefore.frozenDays).toEqual(days(22));
+    expect(monBefore.freezeAvailable).toBe(false);
+    // Once Mon 23 is studied, this week's freeze is available again.
+    const monAfter = computeStreak(days(16, 17, 18, 19, 20, 21, 23), at(23));
+    expect(monAfter.current).toBe(7);
+    expect(monAfter.freezeAvailable).toBe(true);
+  });
+
   it('remembers the best streak after a break', () => {
     expect(computeStreak(days(1, 2, 3, 4, 5, 9, 10), at(10))).toMatchObject({ current: 2, best: 5 });
   });

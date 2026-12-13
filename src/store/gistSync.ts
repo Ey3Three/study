@@ -11,6 +11,7 @@ const DESCRIPTION = 'Study app progress (private, synced by the app)';
 export class SyncError extends Error {}
 
 async function gh(token: string, path: string, init: RequestInit = {}) {
+  const method = (init.method ?? 'GET').toUpperCase();
   const res = await fetch(`${API}${path}`, {
     ...init,
     headers: {
@@ -21,7 +22,7 @@ async function gh(token: string, path: string, init: RequestInit = {}) {
     },
   });
   if (res.status === 401) throw new SyncError('GitHub rejected the token. Check it and that it has the "gist" scope.');
-  if (res.status === 404) return null;
+  if (res.status === 404 && method === 'GET') return null;
   if (!res.ok) throw new SyncError(`GitHub returned ${res.status}. Try again in a minute.`);
   return res.json();
 }
@@ -42,8 +43,20 @@ async function readGist(token: string, id: string): Promise<LogEvent[] | null> {
   const file = gist?.files?.[FILE];
   if (!file) return null;
   // Large files come back truncated; fetch the full text from raw_url then.
-  const text = file.truncated ? await (await fetch(file.raw_url)).text() : file.content;
-  return parseBackup(text);
+  let text: string;
+  if (file.truncated) {
+    if (!file.raw_url) throw new SyncError('GitHub returned a truncated sync file without a raw URL.');
+    const rawRes = await fetch(file.raw_url);
+    if (!rawRes.ok) throw new SyncError(`GitHub returned ${rawRes.status} while reading the sync file. Try again in a minute.`);
+    text = await rawRes.text();
+  } else {
+    text = file.content;
+  }
+  try {
+    return parseBackup(text);
+  } catch (e) {
+    throw new SyncError(`The sync file in GitHub Gist could not be read: ${(e as Error).message}`);
+  }
 }
 
 export interface SyncResult {
@@ -62,11 +75,15 @@ export async function syncWithGist(token: string, gistId: string | undefined, lo
     remote = id ? ((await readGist(token, id)) ?? []) : [];
   }
 
-  const merged = mergeEvents(local, remote);
+  const localDeduped = mergeEvents(local);
+  const remoteDeduped = mergeEvents(remote);
+  const merged = mergeEvents(localDeduped, remoteDeduped);
   const files = { [FILE]: { content: JSON.stringify(toBackup(merged)) } };
 
   if (id) {
-    await gh(token, `/gists/${id}`, { method: 'PATCH', body: JSON.stringify({ description: DESCRIPTION, files }) });
+    if (merged.length !== remoteDeduped.length) {
+      await gh(token, `/gists/${id}`, { method: 'PATCH', body: JSON.stringify({ description: DESCRIPTION, files }) });
+    }
   } else {
     const created = await gh(token, '/gists', {
       method: 'POST',
@@ -78,7 +95,7 @@ export async function syncWithGist(token: string, gistId: string | undefined, lo
   return {
     gistId: id!,
     events: merged,
-    pulled: merged.length - local.length,
-    pushed: merged.length - remote.length,
+    pulled: Math.max(0, merged.length - localDeduped.length),
+    pushed: Math.max(0, merged.length - remoteDeduped.length),
   };
 }

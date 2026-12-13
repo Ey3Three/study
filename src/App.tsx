@@ -28,7 +28,7 @@ interface ActiveSession {
 }
 
 export function App() {
-  const { ready, tick } = useApp();
+  const { ready, initError, tick } = useApp();
   // ?tab=speech opens straight on a tab (Track 3 embeds the Speech tab this way).
   const [tab, setTab] = useState<Tab>(() => {
     const t = new URLSearchParams(location.search).get('tab') as Tab | null;
@@ -42,6 +42,7 @@ export function App() {
   if (session) {
     return (
       <div className="app">
+        {initError && <div className="notice" role="alert" style={{ margin: '12px 16px 0' }}>{initError}</div>}
         <Session {...session} onExit={() => { setSession(null); tick(); }} />
       </div>
     );
@@ -49,6 +50,7 @@ export function App() {
 
   return (
     <div className="app">
+      {initError && <div className="notice" role="alert" style={{ margin: '12px 16px 0' }}>{initError}</div>}
       {tab === 'today' && page === null && (
         <Today
           onStart={(items, title, mode = 'due') => setSession({ items, title, mode })}

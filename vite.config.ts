@@ -9,12 +9,12 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['icon.svg', 'apple-touch-icon.png'],
+      includeAssets: ['icon.svg', 'apple-touch-icon.png', 'guide-sprites.png'],
       manifest: {
         name: 'Study',
         short_name: 'Study',
         description: 'Spaced repetition study from my own teaching notes.',
-        theme_color: '#7d0a0a',
+        theme_color: '#c8102e',
         background_color: '#ffffff',
         display: 'standalone',
         start_url: '/study/',

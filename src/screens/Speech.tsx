@@ -2,6 +2,7 @@
 // Prompts come from speech/speech.json (Cue Bank + Pose Bank + sprint, pulled from Notion) and the anatomy decks.
 import { useEffect, useMemo, useRef, useState } from 'react';
 import speech from '../../speech/speech.json';
+import { dayKey } from '../core/dates';
 import { DECKS } from '../decks';
 import { FILLERS, type SpeechData } from '../core/speech';
 
@@ -11,25 +12,34 @@ type Source = 'all' | 'cues' | 'poses' | 'anatomy';
 
 const ANATOMY: string[] = Array.from(
   new Set(
-    DECKS.filter((d) => ['anatomy', 'shoulder', 'poses'].includes(d.id)).flatMap((d) => (d.concepts ?? []).map((c) => c.label)),
+    DECKS.filter((d) => d.id !== 'mi').flatMap((d) => (d.concepts ?? []).map((c) => c.label)),
   ),
 );
 const POSES: string[] = Array.from(new Set([...data.poses.map((p) => p.name)]));
 const POOLS: Record<Exclude<Source, 'all'>, string[]> = { cues: data.cues, poses: POSES, anatomy: ANATOMY };
 
-const pick = <T,>(list: T[], not?: T): T => {
-  if (list.length < 2) return list[0];
-  let v = list[Math.floor(Math.random() * list.length)];
-  while (v === not) v = list[Math.floor(Math.random() * list.length)];
-  return v;
+const pick = <T,>(list: T[], not?: T): T | undefined => {
+  if (list.length === 0) return undefined;
+  const choices = not !== undefined ? list.filter((x) => x !== not) : list;
+  const pool = choices.length > 0 ? choices : list;
+  return pool[Math.floor(Math.random() * pool.length)];
 };
 const mmss = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
-const today = () => new Date().toISOString().slice(0, 10);
+const today = () => dayKey(Date.now());
 
 // Light per-device memory; the app's real study history lives elsewhere.
-function useStored<T>(key: string, initial: T): [T, (v: T) => void] {
+function useStored<T>(key: string, initial: T, validate?: (v: unknown) => v is T): [T, (v: T) => void] {
   const [v, setV] = useState<T>(() => {
-    try { const raw = localStorage.getItem(key); return raw ? (JSON.parse(raw) as T) : initial; } catch { return initial; }
+    try {
+      const raw = localStorage.getItem(key);
+      if (raw === null) return initial;
+      const parsed: unknown = JSON.parse(raw);
+      if (parsed === null || parsed === undefined) return initial;
+      if (validate && !validate(parsed)) return initial;
+      return parsed as T;
+    } catch {
+      return initial;
+    }
   });
   const set = (n: T) => { setV(n); try { localStorage.setItem(key, JSON.stringify(n)); } catch { /* storage off */ } };
   return [v, set];
@@ -67,30 +77,75 @@ const DRILLS = {
   channel: { label: 'Open Channel · 2:00', secs: 120, rule: "Don't stop. Don't restart. Don't judge word choice. Keep the channel open." },
 } as const;
 
+const isSource = (v: unknown): v is Source => v === 'all' || v === 'cues' || v === 'poses' || v === 'anatomy';
+const isDrill = (v: unknown): v is keyof typeof DRILLS => typeof v === 'string' && v in DRILLS;
+const isWordLog = (v: unknown): v is { day: string; drill: string; prompt: string; fillers: number }[] => Array.isArray(v);
+const isSprintReps = (v: unknown): v is { day: string; clean: number; over: number } =>
+  typeof v === 'object' && v !== null && typeof (v as any).day === 'string' && typeof (v as any).clean === 'number' && typeof (v as any).over === 'number';
+const isTallyContext = (v: unknown): v is 'Class' | 'Tape' => v === 'Class' || v === 'Tape';
+const isCounts = (v: unknown): v is Counts => typeof v === 'object' && v !== null && !Array.isArray(v);
+const isTallyLog = (v: unknown): v is { day: string; context: string; line: string }[] => Array.isArray(v);
+
 function WordDrills() {
-  const [source, setSource] = useStored<Source>('speech.source', 'all');
-  const [drill, setDrill] = useStored<keyof typeof DRILLS>('speech.drill', 'noun');
+  const [source, setSource] = useStored<Source>('speech.source', 'all', isSource);
+  const [drill, setDrill] = useStored<keyof typeof DRILLS>('speech.drill', 'noun', isDrill);
   const pool = useMemo(() => (source === 'all' ? [...POOLS.cues, ...POOLS.poses, ...POOLS.anatomy] : POOLS[source]), [source]);
-  const [prompt, setPrompt] = useState(() => pick(pool));
+  const [prompt, setPrompt] = useState<string | undefined>(() => pick(pool));
   const [left, setLeft] = useState<number>(DRILLS[drill].secs);
   const [running, setRunning] = useState(false);
+  const endAtRef = useRef<number | null>(null);
   const [fillers, setFillers] = useState(0);
-  const [log, setLog] = useStored<{ day: string; drill: string; prompt: string; fillers: number }[]>('speech.wordLog', []);
+  const [log, setLog] = useStored<{ day: string; drill: string; prompt: string; fillers: number }[]>('speech.wordLog', [], isWordLog);
   const done = left === 0;
 
   useEffect(() => { setPrompt(pick(pool)); }, [pool]);
-  useEffect(() => { setLeft(DRILLS[drill].secs); setRunning(false); setFillers(0); }, [drill]);
   useEffect(() => {
-    if (!running) return;
-    const t = setInterval(() => setLeft((s) => {
-      if (s <= 1) { setRunning(false); return 0; }
-      return s - 1;
-    }), 1000);
-    return () => clearInterval(t);
+    endAtRef.current = null;
+    setLeft(DRILLS[drill].secs);
+    setRunning(false);
+    setFillers(0);
+  }, [drill]);
+  useEffect(() => {
+    if (!running || endAtRef.current === null) return;
+    const tick = () => {
+      if (endAtRef.current === null) return;
+      const remaining = Math.max(0, Math.ceil((endAtRef.current - Date.now()) / 1000));
+      setLeft(remaining);
+      if (remaining === 0) {
+        endAtRef.current = null;
+        setRunning(false);
+      }
+    };
+    tick();
+    const t = window.setInterval(tick, 250);
+    return () => window.clearInterval(t);
   }, [running]);
 
-  function next() { setPrompt(pick(pool, prompt)); setLeft(DRILLS[drill].secs); setRunning(false); setFillers(0); }
-  function save() { setLog([{ day: today(), drill: DRILLS[drill].label, prompt, fillers }, ...log].slice(0, 60)); next(); }
+  function toggleRunning() {
+    if (running) {
+      if (endAtRef.current !== null) {
+        setLeft(Math.max(0, Math.ceil((endAtRef.current - Date.now()) / 1000)));
+      }
+      endAtRef.current = null;
+      setRunning(false);
+    } else if (left > 0) {
+      endAtRef.current = Date.now() + left * 1000;
+      setRunning(true);
+    }
+  }
+
+  function next() {
+    endAtRef.current = null;
+    setPrompt(pick(pool, prompt));
+    setLeft(DRILLS[drill].secs);
+    setRunning(false);
+    setFillers(0);
+  }
+  function save() {
+    if (!prompt) return;
+    setLog([{ day: today(), drill: DRILLS[drill].label, prompt, fillers }, ...log].slice(0, 60));
+    next();
+  }
   const todayCount = log.filter((l) => l.day === today()).length;
 
   return (
@@ -110,15 +165,19 @@ function WordDrills() {
 
       <div className="card" style={{ textAlign: 'center' }}>
         <span className="tag">{DRILLS[drill].rule}</span>
-        <p className="prompt">{prompt}</p>
-        <div className="big num" aria-live="polite">{done ? 'Time' : mmss(left)}</div>
+        <p className="prompt">{prompt ?? 'No prompts in this pool yet.'}</p>
+        <div className="big num">{done ? 'Time' : mmss(left)}</div>
         <div className="row" style={{ justifyContent: 'center', marginTop: 14 }}>
-          {!done && <button className="btn primary" onClick={() => setRunning(!running)}>{running ? 'Pause' : left === DRILLS[drill].secs ? 'Start' : 'Resume'}</button>}
+          {!done && (
+            <button className="btn primary" disabled={!prompt} onClick={toggleRunning}>
+              {running ? 'Pause' : left === DRILLS[drill].secs ? 'Start' : 'Resume'}
+            </button>
+          )}
           <button className="btn" onClick={() => setFillers(fillers + 1)}>Filler +1 <span className="num">({fillers})</span></button>
-          <button className="btn quiet" onClick={next}>New prompt</button>
+          <button className="btn quiet" disabled={pool.length === 0} onClick={next}>New prompt</button>
         </div>
         {done && (
-          <div className={`feedback ${fillers === 0 ? 'right' : 'wrong'}`}>
+          <div className={`feedback ${fillers === 0 ? 'right' : 'wrong'}`} role="status">
             <p className="verdict">{fillers === 0 ? 'Zero fillers. The breath took every one.' : `${fillers} filler${fillers > 1 ? 's' : ''}. Each one marks a pause you can take next round.`}</p>
             <button className="btn primary" style={{ marginTop: 10 }} onClick={save}>Log it and go again</button>
           </div>
@@ -137,16 +196,16 @@ function SprintRehearsal() {
   const [pose, setPose] = useState(() => pick(data.poses));
   const [beats, setBeats] = useState(0);
   const [silence, setSilence] = useState(0);
-  const [reps, setReps] = useStored<{ day: string; clean: number; over: number }>('speech.sprintReps', { day: today(), clean: 0, over: 0 });
+  const [reps, setReps] = useStored<{ day: string; clean: number; over: number }>('speech.sprintReps', { day: today(), clean: 0, over: 0 }, isSprintReps);
   const timer = useRef<number | undefined>(undefined);
   const day = reps.day === today() ? reps : { day: today(), clean: 0, over: 0 };
 
   useEffect(() => () => window.clearInterval(timer.current), []);
 
   function beat() {
+    window.clearInterval(timer.current);
     if (beats >= 3) {
       // A fourth cue before the silence finished.
-      window.clearInterval(timer.current);
       setReps({ ...day, over: day.over + 1 });
       setBeats(4);
       setSilence(0);
@@ -155,11 +214,13 @@ function SprintRehearsal() {
     const n = beats + 1;
     setBeats(n);
     if (n === 3) {
+      const endAt = Date.now() + BREATH_SECS * 1000;
       setSilence(BREATH_SECS);
-      timer.current = window.setInterval(() => setSilence((s) => {
-        if (s <= 1) { window.clearInterval(timer.current); return 0; }
-        return s - 1;
-      }), 1000);
+      timer.current = window.setInterval(() => {
+        const rem = Math.max(0, Math.ceil((endAt - Date.now()) / 1000));
+        setSilence(rem);
+        if (rem === 0) window.clearInterval(timer.current);
+      }, 250);
     }
   }
   const held = beats === 3 && silence === 0;
@@ -176,26 +237,30 @@ function SprintRehearsal() {
         <p className="muted small" style={{ margin: '6px 0 0' }}>Rehearsal: {data.sprint.rehearsal}</p>
       </div>
 
-      <div className="card" style={{ textAlign: 'center' }}>
-        <span className="tag">{pose.family ?? 'Pose'}</span>
-        <p className="prompt">{pose.name}</p>
-        {pose.sanskrit && <p className="muted small" style={{ marginTop: -10 }}>{pose.sanskrit}</p>}
-        <div className="row" style={{ justifyContent: 'center', gap: 10, margin: '6px 0 12px' }} aria-label="Beats">
-          {[1, 2, 3].map((i) => <span key={i} className={`beat${beats >= i ? ' on' : ''}`}>{i}</span>)}
+      {pose ? (
+        <div className="card" style={{ textAlign: 'center' }}>
+          <span className="tag">{pose.family ?? 'Pose'}</span>
+          <p className="prompt">{pose.name}</p>
+          {pose.sanskrit && <p className="muted small" style={{ marginTop: -10 }}>{pose.sanskrit}</p>}
+          <div className="row" style={{ justifyContent: 'center', gap: 10, margin: '6px 0 12px' }} aria-label="Beats">
+            {[1, 2, 3].map((i) => <span key={i} className={`beat${beats >= i ? ' on' : ''}`}>{i}</span>)}
+          </div>
+          {beats < 3 && <button className="btn primary block" onClick={beat}>Cue {beats + 1} said</button>}
+          {beats === 3 && silence > 0 && (
+            <>
+              <div className="big num">{silence}</div>
+              <p className="muted small">Hold the silence. One full breath.</p>
+              <button className="btn block" onClick={beat}>I said a fourth cue</button>
+            </>
+          )}
+          {held && <div className="feedback right" role="status"><p className="verdict">Three beats, and you let that be enough.</p></div>}
+          {beats === 4 && <div className="feedback wrong" role="status"><p className="verdict">Fourth cue. Run this pose again and stop on three.</p></div>}
+          {(held || beats === 4) && <button className="btn primary block" style={{ marginTop: 10 }} onClick={nextPose}>Next pose</button>}
+          {beats < 3 && <button className="btn quiet" style={{ marginTop: 6 }} onClick={nextPose}>Skip pose</button>}
         </div>
-        {beats < 3 && <button className="btn primary block" onClick={beat}>Cue {beats + 1} said</button>}
-        {beats === 3 && silence > 0 && (
-          <>
-            <div className="big num">{silence}</div>
-            <p className="muted small">Hold the silence. One full breath.</p>
-            <button className="btn block" onClick={beat}>I said a fourth cue</button>
-          </>
-        )}
-        {held && <div className="feedback right"><p className="verdict">Three beats, and you let that be enough.</p></div>}
-        {beats === 4 && <div className="feedback wrong"><p className="verdict">Fourth cue. Run this pose again and stop on three.</p></div>}
-        {(held || beats === 4) && <button className="btn primary block" style={{ marginTop: 10 }} onClick={nextPose}>Next pose</button>}
-        {beats < 3 && <button className="btn quiet" style={{ marginTop: 6 }} onClick={nextPose}>Skip pose</button>}
-      </div>
+      ) : (
+        <div className="panel"><p style={{ margin: 0 }}>No poses in the bank yet.</p></div>
+      )}
 
       <div className="stats">
         <div className="stat"><b>{day.clean}</b><span>clean reps today</span></div>
@@ -213,10 +278,21 @@ const MARKS = ['Pose-name pauses', 'Three-beat poses', 'Fourth cues', 'Names use
 type Counts = Record<string, number>;
 const zero = (): Counts => Object.fromEntries([...FILLERS, ...MARKS].map((k) => [k, 0]));
 
+function Counter({ k, count, onBump }: { k: string; count: number; onBump: (k: string, d: number) => void }) {
+  return (
+    <div className="counter">
+      <button className="btn" aria-label={`${k} minus one`} onClick={() => onBump(k, -1)}>−</button>
+      <button className="counter-hit" onClick={() => onBump(k, 1)}>
+        <b className="num">{count}</b><span>{k}</span>
+      </button>
+    </div>
+  );
+}
+
 function Tally() {
-  const [context, setContext] = useStored<'Class' | 'Tape'>('speech.tallyContext', 'Class');
-  const [counts, setCounts] = useStored<Counts>('speech.tally', zero());
-  const [history, setHistory] = useStored<{ day: string; context: string; line: string }[]>('speech.tallyLog', []);
+  const [context, setContext] = useStored<'Class' | 'Tape'>('speech.tallyContext', 'Class', isTallyContext);
+  const [counts, setCounts] = useStored<Counts>('speech.tally', zero(), isCounts);
+  const [history, setHistory] = useStored<{ day: string; context: string; line: string }[]>('speech.tallyLog', [], isTallyLog);
   const [copied, setCopied] = useState(false);
   const fillerTotal = FILLERS.reduce((n, f) => n + (counts[f] ?? 0), 0);
 
@@ -227,18 +303,17 @@ function Tally() {
     return `${context} ${today()} · fillers ${fillerTotal} (${fill}) · ${marks}`;
   };
   async function copy() {
-    try { await navigator.clipboard.writeText(line()); setCopied(true); setTimeout(() => setCopied(false), 1500); } catch { setCopied(false); }
+    const text = line();
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1500);
+    } catch {
+      setCopied(false);
+      window.prompt('Copy this:', text);
+    }
   }
   function saveAndReset() { setHistory([{ day: today(), context, line: line() }, ...history].slice(0, 40)); setCounts(zero()); }
-
-  const Counter = ({ k }: { k: string }) => (
-    <div className="counter">
-      <button className="btn" aria-label={`${k} minus one`} onClick={() => bump(k, -1)}>−</button>
-      <button className="counter-hit" onClick={() => bump(k, 1)}>
-        <b className="num">{counts[k] ?? 0}</b><span>{k}</span>
-      </button>
-    </div>
-  );
 
   return (
     <>
@@ -248,9 +323,9 @@ function Tally() {
         ))}
       </div>
       <h3 style={{ marginTop: 16 }}>Fillers · {fillerTotal}</h3>
-      <div className="counters">{FILLERS.map((f) => <Counter key={f} k={f} />)}</div>
+      <div className="counters">{FILLERS.map((f) => <Counter key={f} k={f} count={counts[f] ?? 0} onBump={bump} />)}</div>
       <h3 style={{ marginTop: 16 }}>Delivery</h3>
-      <div className="counters">{MARKS.map((m) => <Counter key={m} k={m} />)}</div>
+      <div className="counters">{MARKS.map((m) => <Counter key={m} k={m} count={counts[m] ?? 0} onBump={bump} />)}</div>
       <div className="row" style={{ marginTop: 14 }}>
         <button className="btn primary" onClick={copy}>{copied ? 'Copied' : 'Copy for Teaching Reviews'}</button>
         <button className="btn" onClick={saveAndReset}>Save and reset</button>

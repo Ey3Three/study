@@ -47,6 +47,8 @@ export interface Row {
   citedAs?: string;
   /** Your own version of the answer. */
   inMyWords?: string;
+  /** PACER type, as the Notion option (Procedural, Analogous, ...). */
+  infoType?: string;
   toConfirm: string[];
   status: string;
   /** Map cards: the JSON in the page's code block ({ keywords, groups, edges }). */
@@ -97,9 +99,14 @@ export function rowsToDecks(rows: Row[], config: NotionConfig): PullResult {
         const known = dc.concepts.find((c) => conceptOption(c) === r.concept);
         if (known) concept = known.id;
         else {
-          concept = slug(r.concept);
-          if (!concepts.some((c) => c.id === concept)) concepts.push({ id: concept, label: r.concept });
-          warnings.push(`${dc.id}: concept "${r.concept}" isn't in notion.config.json yet; using id "${concept}". Add it there to keep its id fixed.`);
+          const s = slug(r.concept);
+          if (!s) {
+            warnings.push(`${dc.id}: concept "${r.concept}" has no ASCII letters or digits for an id; add it to notion.config.json.`);
+          } else {
+            concept = s;
+            if (!concepts.some((c) => c.id === concept)) concepts.push({ id: concept, label: r.concept });
+            warnings.push(`${dc.id}: concept "${r.concept}" isn't in notion.config.json yet; using id "${concept}". Add it there to keep its id fixed.`);
+          }
         }
       }
       return rowToCard(r, concept, warnings);
@@ -129,6 +136,8 @@ export function rowToCard(r: Row, concept: string | undefined, warnings: string[
   if (opt(r.driveSource ?? '')) card.drive_url = r.driveSource!.trim();
   if (opt(r.citedAs ?? '')) card.cite = r.citedAs!.trim();
   if (opt(r.inMyWords ?? '')) card.mine = r.inMyWords!.trim();
+  const info = (r.infoType ?? '').trim().toLowerCase();
+  if (['procedural', 'analogous', 'conceptual', 'evidence', 'reference'].includes(info)) card.info = info;
   const hex = r.pageId.replace(/-/g, '');
   if (/^[0-9a-f]{32}$/i.test(hex)) card.notion_url = `https://app.notion.com/p/${hex}`;
   switch (type) {
@@ -202,6 +211,7 @@ export function cardToRow(card: any, deck: DeckConfig, order: number): Row {
     driveSource: card.drive_url ?? '',
     citedAs: card.cite ?? '',
     inMyWords: card.mine ?? '',
+    infoType: card.info ? card.info[0].toUpperCase() + card.info.slice(1) : '',
     toConfirm: card.to_confirm ?? [],
     status: 'Active',
   };
