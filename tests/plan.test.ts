@@ -7,6 +7,7 @@ import {
   countedDays,
   dayRecord,
   dayState,
+  dumpsByDay,
   minimumMet,
   missedToday,
   PLAN,
@@ -201,6 +202,28 @@ describe('week score', () => {
     expect(s).toMatchObject({ daysSoFar: 6, daysMet: 2, dumps: 2, integrated: 1 });
     expect(s.focus.map((f) => f.label)).toEqual(['Joints']);
   });
+  it('excludes future dumps and weekly marks past today from weekScore', () => {
+    const events = [
+      studied('joints', at(11, 1)),
+      dump(at(12, 10, 8), 'joints', [], 2, 'integrated'),
+      dump(at(12, 13, 8), 'cuff', [], 1, 'integrated'), // future relative to now = Dec 11
+      makeMark({ mark: 'weekly', on: true, deckId: 'sh', target: 'sh-1' }, at(12, 10, 9)),
+      makeMark({ mark: 'weekly', on: true, deckId: 'sh', target: 'sh-2' }, at(12, 13, 9)), // future
+    ];
+    const w = world(events, at(12, 11));
+    const s = weekScore(w.concepts, w.notes, w.marks, new Map(), at(12, 11));
+    expect(s.dumps).toBe(1);
+    expect(s.integrated).toBe(1);
+    expect(s.handled).toBe(1);
+  });
+
+  it('pre-indexes dumpsByDay consistently with dayRecord', () => {
+    const events = [dump(at(12, 11, 8), 'joints', ['sh-1'], 2), dump(at(12, 12, 9), 'cuff', ['sh-3'], 1)];
+    const w = world(events, at(12, 12));
+    const idx = dumpsByDay(w.notes);
+    expect(dayRecord(dk(12, 11), w.notes, w.marks, new Map(), idx)).toEqual(dayRecord(dk(12, 11), w.notes, w.marks, new Map()));
+    expect(dayRecord(dk(12, 10), w.notes, w.marks, new Map(), idx).dumps).toEqual([]);
+  });
 });
 
 describe('new events', () => {
@@ -225,8 +248,25 @@ describe('new events', () => {
   });
 
   it('keeps the new event kinds through sanitize and drops a bad depth', () => {
-    const good = [focus('cuff', 1), step(2, dk(12, 11), 'recall'), dump(3, 'joints', [], 2, 'integrated')];
-    const bad = { ...dump(4, 'joints', [], 2), depth: 'deep' };
-    expect(sanitizeEvents([...good, bad])).toHaveLength(3);
+    const good = [
+      focus('cuff', 1),
+      step(2, dk(12, 11), 'recall'),
+      dump(3, 'joints', [], 2, 'integrated'),
+      makeNote({ note: 'rank', deckId: 'sh', target: 'joints', text: '8' }, 4),
+    ];
+    const bad = { ...dump(5, 'joints', [], 2), depth: 'deep' };
+    expect(sanitizeEvents([...good, bad])).toHaveLength(4);
+  });
+
+  it('stores a 1 to 10 importance rating, exposes it on ConceptInfo, and clears it', () => {
+    const setEv = makeNote({ note: 'rank', deckId: 'sh', target: 'joints', text: '8' }, 1);
+    const w1 = world([setEv], at(12, 11));
+    expect(w1.notes.ranks.get('sh/joints')).toBe(8);
+    expect(w1.concepts[0].info.find((c) => c.id === 'joints')?.importance).toBe(8);
+
+    const clearEv = makeNote({ note: 'rank', deckId: 'sh', target: 'joints', text: '' }, 2);
+    const w2 = world([setEv, clearEv], at(12, 11));
+    expect(w2.notes.ranks.has('sh/joints')).toBe(false);
+    expect(w2.concepts[0].info.find((c) => c.id === 'joints')?.importance).toBeUndefined();
   });
 });

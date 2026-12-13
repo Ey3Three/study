@@ -9,13 +9,15 @@ export interface Settings {
   weeklyCap: number;
   /** On flip cards, type or say your answer before the answer is shown. */
   commitBeforeReveal: boolean;
+  /** Studied concepts allowed to be settling at once before a new one asks first. 0 turns it off. */
+  conceptCap: number;
   /** GitHub token for Gist sync. Stays on this device; never exported. */
   gistToken?: string;
   gistId?: string;
   lastSync?: number;
 }
 
-export const DEFAULT_SETTINGS: Settings = { sound: false, newPerDay: 10, weeklyCap: 150, commitBeforeReveal: true };
+export const DEFAULT_SETTINGS: Settings = { sound: false, newPerDay: 10, weeklyCap: 150, commitBeforeReveal: true, conceptCap: 2 };
 
 let dbPromise: Promise<IDBPDatabase> | null = null;
 
@@ -59,7 +61,11 @@ export async function clearEvents(): Promise<void> {
 
 export async function loadSettings(): Promise<Settings> {
   const saved = (await (await db()).get('kv', 'settings')) as Partial<Settings> | undefined;
-  return { ...DEFAULT_SETTINGS, ...saved };
+  const merged = { ...DEFAULT_SETTINGS, ...saved };
+  if (typeof merged.conceptCap !== 'number' || !Number.isFinite(merged.conceptCap)) {
+    merged.conceptCap = DEFAULT_SETTINGS.conceptCap;
+  }
+  return merged;
 }
 
 export async function saveSettings(settings: Settings): Promise<void> {

@@ -2,7 +2,7 @@
 // What you typed is saved with the answer, so you can reread how your versions change.
 import { useState } from 'react';
 import { safeUrl, type Grade, type RewriteCard as Rewrite } from '../core/types';
-import { Hook, SourceLink, XpBadge, type CardProps, YourWords } from './shared';
+import { Hook, InfoLine, SourceLink, XpBadge, type CardProps, YourWords } from './shared';
 
 const GRADES: { grade: Grade; label: string; hint: string }[] = [
   { grade: 1, label: 'Again', hint: 'missed it' },
@@ -26,7 +26,7 @@ export function RewriteCard({ item, mode, onGrade, onNext }: CardProps) {
 
   return (
     <div className="card">
-      <div className="tag">{item.deck.title} · rewrite{item.isNew ? ' · new' : ''}</div>
+      <div className="tag">{item.deck.title} · rewrite{card.info ? ` · ${card.info}` : ''}{item.isNew ? ' · new' : ''}</div>
       <p className="muted small" style={{ margin: '8px 0 0' }}>Rewrite it as: <b>{card.task}</b></p>
       <blockquote className="prompt quote">“{card.directive}”</blockquote>
 
@@ -53,6 +53,7 @@ export function RewriteCard({ item, mode, onGrade, onNext }: CardProps) {
           {card.x && <p>{card.x}</p>}
           <SourceLink url={safeUrl(card.source_url) ?? safeUrl(item.deck.source_url)} drive={card.drive_url} cite={card.cite} />
           <YourWords mine={card.mine} notionUrl={card.notion_url} />
+          <InfoLine info={card.info} />
           <Hook deckId={item.deck.id} cardId={item.card.id} />
 
           {!graded ? (

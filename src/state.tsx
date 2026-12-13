@@ -8,7 +8,7 @@ import { computeMarks, type Marks } from './core/marks';
 import { conceptInfo, type ConceptInfo } from './core/mastery';
 import { buildQueue, forecast, type Queue, type QueueItem } from './core/queue';
 import { dayKey } from './core/dates';
-import { countedDays, dayRecord, dueReviewsToday, missedToday, PLAN, recallCandidates, reviewsDone, stepKey, weekScore, type DayRecord, type RecallPick, type WeekScore } from './core/plan';
+import { countedDays, dayRecord, dueReviewsToday, dumpsByDay, missedToday, PLAN, recallCandidates, reviewsDone, stepKey, weekScore, type DayRecord, type RecallPick, type WeekScore } from './core/plan';
 import { replay, type ReplayResult } from './core/replay';
 import { computeStats, type Stats } from './core/stats';
 import { cardTypeOf, type Deck, type Grade, type LogEvent, type MarkEvent, type NoteEvent, type UserCardEvent } from './core/types';
@@ -100,7 +100,15 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const replayed = useMemo(() => replay(events), [events]);
   const marks = useMemo(() => computeMarks(events), [events]);
   const notes = useMemo(() => computeNotes(events), [events]);
-  const cardsByDay = useMemo(() => computeStats(replayed.scored, now).reviewsByDay, [replayed, now]);
+  const dumpsIndex = useMemo(() => dumpsByDay(notes), [notes]);
+  const cardsByDay = useMemo(() => {
+    const map = new Map<string, number>();
+    for (const s of replayed.scored) {
+      const d = dayKey(s.event.ts);
+      map.set(d, (map.get(d) ?? 0) + 1);
+    }
+    return map;
+  }, [replayed]);
   const stats = useMemo(
     () => computeStats(replayed.scored, now, countedDays(notes, marks, cardsByDay, now)),
     [replayed, now, notes, marks, cardsByDay],
@@ -127,15 +135,15 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const plan = useMemo(() => {
     const dueLeft = queue.due.length;
     return {
-      today: dayRecord(dayKey(now), notes, marks, cardsByDay),
+      today: dayRecord(dayKey(now), notes, marks, cardsByDay, dumpsIndex),
       recall: recallCandidates(concepts, marks, notes, now),
       missed: missedToday(concepts, notes, now),
       dueLeft,
       dueDone: dueReviewsToday(replayed.scored, now),
       week: weekScore(concepts, notes, marks, cardsByDay, now),
     };
-  }, [queue, notes, marks, cardsByDay, concepts, replayed, now]);
-  const dayOf = useCallback((day: string) => dayRecord(day, notes, marks, cardsByDay), [notes, marks, cardsByDay]);
+  }, [queue, notes, marks, cardsByDay, dumpsIndex, concepts, replayed, now]);
+  const dayOf = useCallback((day: string) => dayRecord(day, notes, marks, cardsByDay, dumpsIndex), [notes, marks, cardsByDay, dumpsIndex]);
 
   const record = useCallback(async (item: QueueItem, grade: Grade, mode: 'due' | 'practice', text?: string) => {
     const event = makeEvent({ deckId: item.deck.id, cardId: item.card.id, cardType: cardTypeOf(item.card), grade, mode, text });
@@ -226,11 +234,18 @@ export function AppProvider({ children }: { children: ReactNode }) {
     return () => document.removeEventListener('visibilitychange', run);
   }, [ready]);
 
-  const value: AppState = {
-    ready, initError, events, settings, replayed, stats, queue, decks, marks, notes, weekly, concepts, badges, next7, plan, dayOf,
-    record, mark, addNote, saveUserCard, importEvents, updateSettings, sync,
-    tick: () => setNow(Date.now()),
-  };
+  const tick = useCallback(() => setNow(Date.now()), []);
+
+  const value = useMemo<AppState>(
+    () => ({
+      ready, initError, events, settings, replayed, stats, queue, decks, marks, notes, weekly, concepts, badges, next7, plan, dayOf,
+      record, mark, addNote, saveUserCard, importEvents, updateSettings, sync, tick,
+    }),
+    [
+      ready, initError, events, settings, replayed, stats, queue, decks, marks, notes, weekly, concepts, badges, next7, plan, dayOf,
+      record, mark, addNote, saveUserCard, importEvents, updateSettings, sync, tick,
+    ],
+  );
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }
 

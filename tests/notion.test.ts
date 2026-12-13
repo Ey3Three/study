@@ -80,6 +80,25 @@ describe('Notion rows', () => {
     expect(card.notion_url).toBe('https://app.notion.com/p/1234abcd567890abcdef1234567890ab');
     expect(cardToRow(card, dc, 1).inMyWords).toBe(row.inMyWords);
   });
+
+  it('round-trips PACER infoType between Notion rows and cards', () => {
+    const dc = cfg.decks.find((d) => d.id === 'shoulder')!;
+    const base = allRows().find((r) => r.cardId === 'sh-001')!;
+    for (const [notionVal, expected] of [
+      ['Procedural', 'procedural'],
+      [' analogous ', 'analogous'],
+      ['Conceptual', 'conceptual'],
+      ['Evidence', 'evidence'],
+      ['Reference', 'reference'],
+    ] as const) {
+      const card = rowsToDecks([{ ...base, infoType: notionVal }], cfg).decks.find((d) => d.id === 'shoulder').cards[0];
+      expect(card.info).toBe(expected);
+      expect(cardToRow(card, dc, 1).infoType).toBe(expected[0].toUpperCase() + expected.slice(1));
+    }
+    const invalid = rowsToDecks([{ ...base, infoType: 'Unknown' }], cfg).decks.find((d) => d.id === 'shoulder').cards[0];
+    expect(invalid.info).toBeUndefined();
+    expect(cardToRow(invalid, dc, 1).infoType).toBe('');
+  });
 });
 
 describe('pageCardId', () => {

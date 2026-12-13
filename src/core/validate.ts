@@ -2,6 +2,7 @@
 
 const KNOWN_TYPES = ['mc', 'flip', 'classify', 'rewrite', 'map'];
 const BUILT_TYPES = ['mc', 'flip', 'classify', 'rewrite', 'map'];
+const SOURCE_FIELDS = new Set(['source_url', 'drive_url', 'cite', 'to_confirm', 'mine', 'notion_url', 'info']);
 /** More items than this in one answer is hard to recall as a unit. */
 export const MAX_LIST_ITEMS = 4;
 
@@ -74,7 +75,11 @@ export function validateDeck(deck: any, fileName = 'deck'): DeckReport {
       if (ids.size !== kw.length) err(`${where} has keywords with missing or repeated ids`);
       for (const k of kw) if (!isText(k?.l)) err(`${where} has a keyword with no words ("l")`);
       const members = new Set<string>();
+      const groupIds = new Set<string>();
       for (const g of Array.isArray(card.groups) ? card.groups : []) {
+        if (!isText(g?.id)) err(`${where} has a group with no "id"`);
+        else if (groupIds.has(g.id)) err(`${where} reuses group id "${g.id}"`);
+        else groupIds.add(g.id);
         if (!isText(g?.l)) err(`${where} has a group with no name ("l")`);
         for (const m of g?.members ?? []) {
           if (!ids.has(m)) err(`${where}: group "${g.l}" lists "${m}", which isn't a keyword`);
@@ -102,7 +107,14 @@ export function validateDeck(deck: any, fileName = 'deck'): DeckReport {
     const hasDrive = isText(card.drive_url) && card.drive_url !== 'GAP';
     if ((!isText(card.source_url) || card.source_url === 'GAP') && !hasDrive) noSource++;
     if (!hasDrive) noDrive++;
-    const gapFields = Object.entries(card).filter(([k, v]) => v === 'GAP' && !['source_url', 'drive_url', 'cite'].includes(k)).map(([k]) => k);
+    const gapFields = Object.entries(card)
+      .filter(([k, v]) => !SOURCE_FIELDS.has(k) && (v === 'GAP' || (Array.isArray(v) && v.some((item) => item === 'GAP'))))
+      .map(([k]) => k);
+    if (type === 'map') {
+      if (Array.isArray(card.keywords) && card.keywords.some((k: any) => k?.id === 'GAP' || k?.l === 'GAP' || k?.s === 'GAP')) gapFields.push('keywords');
+      if (Array.isArray(card.groups) && card.groups.some((g: any) => g?.id === 'GAP' || g?.l === 'GAP' || (Array.isArray(g?.members) && g.members.includes('GAP')))) gapFields.push('groups');
+      if (Array.isArray(card.edges) && card.edges.some((e: any) => e?.f === 'GAP' || e?.t === 'GAP' || e?.l === 'GAP')) gapFields.push('edges');
+    }
     if (gapFields.length || (card.gaps ?? []).length)
       warn(`${where} has gaps (${[...new Set([...gapFields, ...(card.gaps ?? [])])].join(', ')}) and stays out of reviews`);
   });

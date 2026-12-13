@@ -1,7 +1,7 @@
 // Pieces shared by every card type.
 import type { QueueItem } from '../core/queue';
 import { useState } from 'react';
-import { cardKey, safeUrl, type Grade } from '../core/types';
+import { cardKey, safeUrl, type Grade, type InfoType } from '../core/types';
 import { useApp } from '../state';
 
 export interface CardProps {
@@ -12,7 +12,19 @@ export interface CardProps {
   onNext: () => void;
 }
 
-/** The answer side's sources: the Drive doc that backs the card (cited the way you'd say it), and your Notion notes. */
+/** Where a source URL lives, for link labels ("in Google Docs ↗", "in Drive ↗", "in Notion ↗"). */
+export function sourceWhere(url: string): string {
+  try {
+    const host = new URL(url).hostname.toLowerCase();
+    if (host === 'docs.google.com') return 'in Google Docs ↗';
+    if (host === 'drive.google.com') return 'in Drive ↗';
+  } catch {
+    // fall through to default label
+  }
+  return 'in Notion ↗';
+}
+
+/** The answer side's sources: the Drive doc that backs the card (cited the way you'd say it), and your notes. */
 export function SourceLink({ url, drive, cite }: { url?: string; drive?: string; cite?: string }) {
   const notion = safeUrl(url);
   const doc = safeUrl(drive);
@@ -28,7 +40,7 @@ export function SourceLink({ url, drive, cite }: { url?: string; drive?: string;
       )}
       {notion && (
         <a className="source" href={notion} target="_blank" rel="noreferrer">
-          From your notes in Notion ↗
+          From your notes {sourceWhere(notion)}
         </a>
       )}
     </div>
@@ -53,6 +65,26 @@ export function YourWords({ mine, notionUrl, hideText }: { mine?: string; notion
         </a>
       )}
     </>
+  );
+}
+
+/** Justin Sung's targeted process for each type of information, as the question to ask yourself on the answer side. */
+export const INFO_PROMPTS: Record<InfoType, { label: string; ask: string }> = {
+  procedural: { label: 'Procedural', ask: 'Try it in class this week, then note in your audit how it went.' },
+  analogous: { label: 'Analogous', ask: 'Where does this analogy hold, and where does it break?' },
+  conceptual: { label: 'Conceptual', ask: 'Where does it sit on your map, and what does it connect to?' },
+  evidence: { label: 'Evidence', ask: 'Which concept is this evidence for?' },
+  reference: { label: 'Reference', ask: 'Pure recall: a flashcard is the right tool for this one.' },
+};
+
+/** The card's PACER type and its question, on the answer side. */
+export function InfoLine({ info }: { info?: InfoType }) {
+  if (!info) return null;
+  const p = INFO_PROMPTS[info];
+  return (
+    <p className={`info-line info-${info}`}>
+      <span className="info-tag">{p.label}</span> {p.ask}
+    </p>
   );
 }
 

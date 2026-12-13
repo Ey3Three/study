@@ -12,7 +12,7 @@ type Source = 'all' | 'cues' | 'poses' | 'anatomy';
 
 const ANATOMY: string[] = Array.from(
   new Set(
-    DECKS.filter((d) => ['anatomy', 'shoulder', 'poses'].includes(d.id)).flatMap((d) => (d.concepts ?? []).map((c) => c.label)),
+    DECKS.filter((d) => d.id !== 'mi').flatMap((d) => (d.concepts ?? []).map((c) => c.label)),
   ),
 );
 const POSES: string[] = Array.from(new Set([...data.poses.map((p) => p.name)]));

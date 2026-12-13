@@ -10,10 +10,12 @@ export function Settings() {
   const [token, setToken] = useState('');
   const [newPerDayDraft, setNewPerDayDraft] = useState(String(settings.newPerDay));
   const [weeklyCapDraft, setWeeklyCapDraft] = useState(String(settings.weeklyCap));
+  const [conceptCapDraft, setConceptCapDraft] = useState(String(settings.conceptCap));
   const fileInput = useRef<HTMLInputElement>(null);
 
   useEffect(() => { setNewPerDayDraft(String(settings.newPerDay)); }, [settings.newPerDay]);
   useEffect(() => { setWeeklyCapDraft(String(settings.weeklyCap)); }, [settings.weeklyCap]);
+  useEffect(() => { setConceptCapDraft(String(settings.conceptCap)); }, [settings.conceptCap]);
 
   function commitInt(raw: string, min: number, max: number, current: number, setDraft: (s: string) => void, apply: (n: number) => void) {
     const parsed = Number(raw);
@@ -79,6 +81,18 @@ export function Settings() {
             onKeyDown={(e) => { if (e.key === 'Enter') e.currentTarget.blur(); }}
           />
         </label>
+        <label className="field">
+          <span>Concepts in progress at once (new concepts wait until one is steady; 0 turns it off)</span>
+          <input
+            type="number"
+            min={0}
+            max={10}
+            value={conceptCapDraft}
+            onChange={(e) => setConceptCapDraft(e.target.value)}
+            onBlur={() => commitInt(conceptCapDraft, 0, 10, settings.conceptCap, setConceptCapDraft, (n) => updateSettings({ conceptCap: n }))}
+            onKeyDown={(e) => { if (e.key === 'Enter') e.currentTarget.blur(); }}
+          />
+        </label>
         <label className="toggle">
           <span>Answer before you reveal <span className="muted small" style={{ display: 'block' }}>On flip cards, type a few words or say it out loud first</span></span>
           <input
@@ -139,7 +153,7 @@ export function Settings() {
           hidden
           onChange={(e) => { const f = e.target.files?.[0]; if (f) onImport(f); e.target.value = ''; }}
         />
-        <p className="muted small num">{events.length} reviews stored on this device.</p>
+        <p className="muted small num">{events.length} log {events.length === 1 ? 'event' : 'events'} stored on this device.</p>
       </div>
 
       {message && <p className="notice" role="status">{message}</p>}

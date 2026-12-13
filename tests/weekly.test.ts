@@ -90,4 +90,14 @@ describe('weekly review', () => {
     w = review([...events, dumped], now);
     expect(w.consolidate).toEqual([]);
   });
+
+  it('ignores reviews and dumps dated after today in consolidate', () => {
+    const now = day(2026, 11, 18, 20).getTime(); // Wednesday
+    const reviewedToday = ev(day(2026, 11, 18), 3, { deckId: 'sh', cardId: 'a' });
+    const futureReview = ev(day(2026, 11, 20), 3, { deckId: 'sh', cardId: 'c' });
+    const futureDump = makeNote({ note: 'dump', deckId: 'sh', target: 'joints', text: 'future', covered: [], of: 2 }, day(2026, 11, 20).getTime());
+    const w = review([reviewedToday, futureReview, futureDump], now);
+    // joints was reviewed today and only dumped in the future -> still needs consolidation; cuff was only reviewed in the future -> excluded.
+    expect(w.consolidate.map((c) => c.info.id)).toEqual(['joints']);
+  });
 });

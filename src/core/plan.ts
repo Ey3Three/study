@@ -8,6 +8,7 @@ import type { ConceptInfo, Stage } from './mastery';
 import type { Dump, Notes } from './notes';
 import type { ScoredEvent } from './replay';
 import type { Deck } from './types';
+export { conceptsInProgress } from './weak';
 
 /** The first day the daily minimum decides your streak. Earlier days count with the old rule (one card). */
 export const PLAN_START = '2026-12-10';
@@ -50,11 +51,29 @@ export function allDumps(notes: Notes): (Dump & { key: string })[] {
   return out.sort((a, b) => a.ts - b.ts);
 }
 
+/** Pre-index dumps by day key (oldest first within each day), for fast per-day lookups. */
+export function dumpsByDay(notes: Notes): Map<string, (Dump & { key: string })[]> {
+  const byDay = new Map<string, (Dump & { key: string })[]>();
+  for (const d of allDumps(notes)) {
+    const dk = dayKey(d.ts);
+    const list = byDay.get(dk);
+    if (list) list.push(d);
+    else byDay.set(dk, [d]);
+  }
+  return byDay;
+}
+
 const covers = (d: Dump) => d.covered.length >= d.of;
 
 /** What you did on one day. */
-export function dayRecord(day: string, notes: Notes, marks: Marks, cardsByDay: Map<string, number>): DayRecord {
-  const dumps = allDumps(notes).filter((d) => dayKey(d.ts) === day);
+export function dayRecord(
+  day: string,
+  notes: Notes,
+  marks: Marks,
+  cardsByDay: Map<string, number>,
+  byDay?: Map<string, (Dump & { key: string })[]>,
+): DayRecord {
+  const dumps = byDay ? (byDay.get(day) ?? []) : allDumps(notes).filter((d) => dayKey(d.ts) === day);
   // Match missedToday: judge each concept by its latest dump that day.
   const latestByConcept = new Map<string, Dump & { key: string }>();
   for (const d of dumps) latestByConcept.set(d.key, d);
@@ -85,9 +104,10 @@ export function dayState(day: string, r: DayRecord, today: string, frozen: Set<s
 
 /** Days that count toward the streak, from the first thing you ever did to today. */
 export function countedDays(notes: Notes, marks: Marks, cardsByDay: Map<string, number>, now: number): string[] {
-  const days = new Set<string>([...cardsByDay.keys(), ...allDumps(notes).map((d) => dayKey(d.ts))]);
+  const byDay = dumpsByDay(notes);
+  const days = new Set<string>([...cardsByDay.keys(), ...byDay.keys()]);
   const today = dayKey(now);
-  return [...days].filter((d) => d <= today && minimumMet(d, dayRecord(d, notes, marks, cardsByDay)));
+  return [...days].filter((d) => d <= today && minimumMet(d, dayRecord(d, notes, marks, cardsByDay, byDay)));
 }
 
 /** Scheduled reviews of cards you'd already started, answered today. */
@@ -137,7 +157,11 @@ export function recallCandidates(concepts: { deck: Deck; info: ConceptInfo[] }[]
       if (since >= gap) out.push({ deck, info: c, reason: 'spaced', sinceLast: since, overdue: since - gap });
     }
   }
-  return out.sort((a, b) => (a.reason === b.reason ? b.overdue - a.overdue : a.reason === 'focus' ? -1 : 1));
+  return out.sort((a, b) => {
+    if (a.reason !== b.reason) return a.reason === 'focus' ? -1 : 1;
+    if (b.overdue !== a.overdue) return b.overdue - a.overdue;
+    return (b.info.importance ?? 5) - (a.info.importance ?? 5);
+  });
 }
 
 /** The cards today's dumps missed: what to patch. */
@@ -175,14 +199,18 @@ export function weekScore(
 ): WeekScore {
   const today = dayKey(now);
   const start = weekKey(today);
+  const byDay = dumpsByDay(notes);
   const days = Array.from({ length: daysBetween(start, today) + 1 }, (_, i) => addDays(start, i));
-  const dumps = allDumps(notes).filter((d) => dayKey(d.ts) >= start);
+  const dumps = days.flatMap((d) => byDay.get(d) ?? []);
   return {
     daysSoFar: days.length,
-    daysMet: days.filter((d) => minimumMet(d, dayRecord(d, notes, marks, cardsByDay))).length,
+    daysMet: days.filter((d) => minimumMet(d, dayRecord(d, notes, marks, cardsByDay, byDay))).length,
     dumps: dumps.length,
     integrated: dumps.filter((d) => d.depth === 'integrated').length,
-    handled: [...marks.weeklyAt.values()].filter((ts) => dayKey(ts) >= start).length,
+    handled: [...marks.weeklyAt.values()].filter((ts) => {
+      const dk = dayKey(ts);
+      return dk >= start && dk <= today;
+    }).length,
     focus: concepts.flatMap(({ deck, info }) =>
       info.filter((c) => marks.focus.has(`${deck.id}/${c.id}`)).map((c) => ({ deck, label: c.label, stage: c.stage, why: notes.whys.get(`${deck.id}/${c.id}`) })),
     ),

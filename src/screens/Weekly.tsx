@@ -1,7 +1,7 @@
 // The weekly review. Four short lists: go deeper, ready to upgrade, consolidate, preview.
 // Nothing here writes study content for you: the app only picks the cards; you decide what to do with each.
 import { useState } from 'react';
-import { Hook, SourceLink } from '../cards/shared';
+import { Hook, SourceLink, sourceWhere } from '../cards/shared';
 import type { QueueItem } from '../core/queue';
 import { cardAnswer, cardKey, cardPrompt, safeUrl, type Deck } from '../core/types';
 import type { ConceptInfo } from '../core/mastery';
@@ -159,7 +159,7 @@ function PreviewItem({ deck, info }: { deck: WeeklyItem['deck']; info: ConceptIn
       <div className="tag">{deck.title}</div>
       <h3 style={{ margin: '4px 0' }}>{info.label}</h3>
       <p className="muted small" style={{ margin: 0 }}>{info.cards.length} {info.cards.length === 1 ? 'card' : 'cards'} waiting. Study it from Decks when you're ready.</p>
-      {source && <p className="small" style={{ margin: '8px 0 0' }}><a href={source} target="_blank" rel="noreferrer">Skim your notes in Notion ↗</a></p>}
+      {source && <p className="small" style={{ margin: '8px 0 0' }}><a href={source} target="_blank" rel="noreferrer">Skim your notes {sourceWhere(source)}</a></p>}
     </div>
   );
 }

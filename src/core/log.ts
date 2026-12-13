@@ -38,7 +38,7 @@ export function mergeEvents<T extends LogEvent>(...logs: T[][]): T[] {
 
 const GRADES = new Set([1, 2, 3, 4]);
 const MARKS = new Set(['studied', 'retired', 'suspended', 'weekly', 'focus', 'step']);
-const NOTES = new Set(['dump', 'hook', 'why', 'close', 'commit']);
+const NOTES = new Set(['dump', 'hook', 'why', 'close', 'commit', 'rank']);
 const strings = (v: unknown) => v === undefined || (Array.isArray(v) && v.every((x) => typeof x === 'string'));
 
 const isObj = (e: any) =>

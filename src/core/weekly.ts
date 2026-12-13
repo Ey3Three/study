@@ -71,15 +71,20 @@ export function weeklyReview(
     }
   }
 
-  const weekStart = weekKey(dayKey(now));
+  const today = dayKey(now);
+  const weekStart = weekKey(today);
+  const inWeek = (ts: number) => {
+    const dk = dayKey(ts);
+    return dk >= weekStart && dk <= today;
+  };
   const touched = new Set(
-    scored.filter((s) => dayKey(s.event.ts) >= weekStart).map((s) => `${s.event.deckId}/${s.event.cardId}`),
+    scored.filter((s) => inWeek(s.event.ts)).map((s) => `${s.event.deckId}/${s.event.cardId}`),
   );
   const consolidate = concepts.flatMap(({ deck, info }) =>
     info
       .filter((i) => i.stage === 'rookie')
       .filter((i) => i.cards.some((c) => touched.has(cardKey(deck.id, c.id))))
-      .filter((i) => !i.dumps.some((d) => dayKey(d.ts) >= weekStart))
+      .filter((i) => !i.dumps.some((d) => inWeek(d.ts)))
       .map((i) => ({ deck, info: i })),
   );
   const preview = concepts.flatMap(({ deck, info }) => info.filter((i) => i.stage === 'new').slice(0, 1).map((i) => ({ deck, info: i })));

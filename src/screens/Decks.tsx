@@ -1,11 +1,13 @@
 // Decks: level and mastery per deck, concepts to study, practice any time, and cards waiting on your notes.
-import { MAX_FOCUS } from '../core/plan';
+import { conceptsInProgress, MAX_FOCUS } from '../core/plan';
 import { useState } from 'react';
+import { sourceWhere } from '../cards/shared';
 import { isNew } from '../core/fsrs';
 import { isLeech, STAGES, type ConceptInfo, type Stage } from '../core/mastery';
 import { shuffle, type QueueItem } from '../core/queue';
 import { levelFor } from '../core/scoring';
 import { cardAnswer, cardKey, cardPrompt, hasGap, isBuilt, MINE, safeUrl, type Card, type Deck } from '../core/types';
+import { Importance } from '../ui/Importance';
 import { BrainDump, DumpHistory } from './BrainDump';
 import { UserCardForm } from './UserCardForm';
 import { useApp } from '../state';
@@ -84,12 +86,12 @@ function RingStrip({ info }: { info: ConceptInfo[] }) {
   const counts = STAGES.map((s) => ({ ...s, n: info.filter((i) => i.stage === s.id).length }));
   return (
     <>
-      <div className="ring-strip">{info.map((c) => <StageRing key={c.id} c={c} size={18} />)}</div>
-      <div className="stage-key small muted">
+      <span className="ring-strip">{info.map((c) => <StageRing key={c.id} c={c} size={18} />)}</span>
+      <span className="stage-key small muted">
         {counts.map((c) => (
           <span key={c.id}><i className={`dot st-${c.id}`} />{c.n} {c.label.toLowerCase()}</span>
         ))}
-      </div>
+      </span>
     </>
   );
 }
@@ -98,16 +100,16 @@ function DeckSummary({ deck, onOpen }: { deck: Deck; onOpen: () => void }) {
   const n = useDeckNumbers(deck);
   return (
     <button className="btn block" style={{ display: 'block', textAlign: 'left', padding: 16, height: 'auto' }} onClick={onOpen}>
-      <div className="deck-head">
-        <h3>{deck.title}</h3>
+      <span className="deck-head">
+        <span className="deck-title">{deck.title}</span>
         <span className="pill">Level {n.level.level}</span>
-      </div>
-      <div className="bar" style={{ margin: '10px 0 6px' }} aria-label={`${n.level.into} of ${n.level.span} XP to next level`}>
+      </span>
+      <span className="bar" style={{ display: 'block', margin: '10px 0 6px' }} aria-label={`${n.level.into} of ${n.level.span} XP to next level`}>
         <i style={{ width: `${(n.level.into / n.level.span) * 100}%` }} />
-      </div>
-      <div className="muted small num">
+      </span>
+      <span className="muted small num" style={{ display: 'block' }}>
         {deck.cards.length} cards · {n.learned} started · {n.due} due{n.gaps ? ` · ${n.gaps} GAP` : ''} · {n.xp} XP
-      </div>
+      </span>
       <RingStrip info={n.concepts} />
     </button>
   );
@@ -118,7 +120,7 @@ function DeckDetail({ deck, onBack, onStart }: { deck: Deck; onBack: () => void;
   const { marks } = useApp();
   const [conceptId, setConceptId] = useState<string | null>(null);
   const concept = n.concepts.find((c) => c.id === conceptId);
-  if (concept) return <ConceptDetail deck={deck} info={concept} onBack={() => setConceptId(null)} onStart={onStart} />;
+  if (concept) return <ConceptDetail key={concept.id} deck={deck} info={concept} onBack={() => setConceptId(null)} onStart={onStart} />;
 
   const playable = deck.cards.filter((c) => !hasGap(c) && isBuilt(c) && !marks.suspended.has(cardKey(deck.id, c.id)));
   const gapCards = deck.cards.filter(hasGap);
@@ -146,6 +148,7 @@ function DeckDetail({ deck, onBack, onStart }: { deck: Deck; onBack: () => void;
                   <StageRing c={c} />
                   <span style={{ flex: 1 }}>
                     {c.label}
+                    {c.importance != null && <span className="imp" title="Your importance rating">{c.importance}/10</span>}
                     <span className="muted small num" style={{ display: 'block' }}>
                       {c.stage === 'new'
                         ? `${c.playable.length} cards to add once you've studied it`
@@ -175,7 +178,7 @@ function DeckDetail({ deck, onBack, onStart }: { deck: Deck; onBack: () => void;
       </div>
 
       {deckSource && (
-        <p className="small"><a href={deckSource} target="_blank" rel="noreferrer">Source notes in Notion ↗</a></p>
+        <p className="small"><a href={deckSource} target="_blank" rel="noreferrer">Source notes {sourceWhere(deckSource)}</a></p>
       )}
 
       {gapCards.length > 0 && (
@@ -190,7 +193,7 @@ function DeckDetail({ deck, onBack, onStart }: { deck: Deck; onBack: () => void;
       {toConfirm.length > 0 && (
         <>
           <h2>Please confirm</h2>
-          <p className="muted small">I tagged these cards with a concept from your MI map. Confirm or change each tag in the deck file, then remove its "to_confirm" line.</p>
+          <p className="muted small">These cards have tags suggested for you to check. Confirm or change each one in Notion (or the deck file), then clear its "to_confirm" mark.</p>
           <ul className="list">
             {toConfirm.map((c) => (
               <li key={c.id}>
@@ -209,7 +212,10 @@ function DeckDetail({ deck, onBack, onStart }: { deck: Deck; onBack: () => void;
 }
 
 function ConceptDetail({ deck, info, onBack, onStart }: { deck: Deck; info: ConceptInfo; onBack: () => void; onStart: StartFn }) {
-  const { mark } = useApp();
+  const { mark, concepts, settings } = useApp();
+  const [anyway, setAnyway] = useState(false);
+  const busy = conceptsInProgress(concepts).filter((b) => !(b.deck.id === deck.id && b.concept.id === info.id));
+  const atCap = settings.conceptCap > 0 && busy.length >= settings.conceptCap;
   const stage = STAGES.find((s) => s.id === info.stage)!;
   const source = info.cards.map((c) => safeUrl(c.source_url)).find(Boolean) ?? safeUrl(deck.source_url);
   const set = (m: 'studied' | 'retired', on: boolean) => mark({ mark: m, on, deckId: deck.id, target: info.id });
@@ -235,12 +241,25 @@ function ConceptDetail({ deck, info, onBack, onStart }: { deck: Deck; info: Conc
           </p>
           {source && (
             <p className="small" style={{ margin: '0 0 12px' }}>
-              <a href={source} target="_blank" rel="noreferrer">Open your notes in Notion ↗</a>
+              <a href={source} target="_blank" rel="noreferrer">Open your notes {sourceWhere(source)}</a>
             </p>
           )}
-          <button className="btn primary block" disabled={info.playable.length === 0} onClick={() => set('studied', true)}>
-            I've studied it. Add its cards
-          </button>
+          {atCap && !anyway ? (
+            <>
+              <p className="small" style={{ margin: '0 0 12px' }}>
+                You have {busy.length} concepts in progress: {busy.map((b) => b.concept.label).join(', ')}. One or two at a
+                time keeps them from crowding each other out. Preview this one now (read the cards below), and add its
+                cards once one of those is steady.
+              </p>
+              <button className="btn block" disabled={info.playable.length === 0} onClick={() => setAnyway(true)}>
+                Add its cards anyway
+              </button>
+            </>
+          ) : (
+            <button className="btn primary block" disabled={info.playable.length === 0} onClick={() => set('studied', true)}>
+              I've studied it. Add its cards
+            </button>
+          )}
         </div>
       )}
 
@@ -267,6 +286,10 @@ function ConceptDetail({ deck, info, onBack, onStart }: { deck: Deck; info: Conc
           {info.steady === info.playable.length ? '✓ every card holding for a week' : `${info.playable.length - info.steady} more cards holding for a week`}.
         </p>
       )}
+
+      <div className="panel">
+        <Importance deckId={deck.id} conceptId={info.id} value={info.importance} />
+      </div>
 
       {info.stage !== 'new' && <BrainDump deck={deck} info={info} onStart={onStart} />}
 

@@ -1,6 +1,6 @@
 // Today: the daily plan. Four steps, about 30 minutes: recall, patch the holes, reviews, close.
 // The day counts toward your streak once recall and reviews are done.
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { SourceLink } from '../cards/shared';
 import { addDays, dayKey, dayStart } from '../core/dates';
 import { PLAN, REVIEW_CAP, stepKey, type RecallPick } from '../core/plan';
@@ -29,7 +29,10 @@ export function Today({ onStart, onOpenDecks, onOpenWeekly, onOpenHowTo }: { onS
   const { today, week } = plan;
   const lockedConcepts = new Set(queue.locked.map((i) => `${i.deck.id}/${i.card.concept}`)).size;
   const left = [!today.recall && 'recall', !today.reviews && 'reviews'].filter(Boolean) as string[];
-  const weak = weakCards(decks, replayed.progress, replayed.scored, queue, Date.now()).slice(0, DRILL_SIZE);
+  const weak = useMemo(
+    () => weakCards(decks, replayed.progress, replayed.scored, queue, Date.now()).slice(0, DRILL_SIZE),
+    [decks, replayed, queue],
+  );
   // The guide's pose follows the next step you haven't done.
   const next = !today.recall ? 'recall' : !today.patch ? 'patch' : !today.reviews ? 'reviews' : !today.close ? 'close' : null;
   const pose: Pose = next === 'recall' ? 'seated' : next === 'patch' ? 'tree' : next === 'reviews' ? 'warrior' : next === 'close' ? 'downdog' : 'twist';
