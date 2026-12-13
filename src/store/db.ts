@@ -20,12 +20,17 @@ export const DEFAULT_SETTINGS: Settings = { sound: false, newPerDay: 10, weeklyC
 let dbPromise: Promise<IDBPDatabase> | null = null;
 
 function db() {
-  dbPromise ??= openDB('study', 1, {
-    upgrade(d) {
-      d.createObjectStore('events', { keyPath: 'id' });
-      d.createObjectStore('kv');
-    },
-  });
+  if (!dbPromise) {
+    dbPromise = openDB('study', 1, {
+      upgrade(d) {
+        d.createObjectStore('events', { keyPath: 'id' });
+        d.createObjectStore('kv');
+      },
+    }).catch((err) => {
+      dbPromise = null;
+      throw err;
+    });
+  }
   return dbPromise;
 }
 
@@ -35,8 +40,17 @@ export async function loadEvents(): Promise<LogEvent[]> {
 
 /** Adds events; ones already stored (same id) are left as they are. */
 export async function addEvents(events: LogEvent[]): Promise<void> {
+  if (events.length === 0) return;
   const tx = (await db()).transaction('events', 'readwrite');
-  await Promise.all([...events.map((e) => tx.store.put(e)), tx.done]);
+  const seen = new Set<string>();
+  for (const e of events) {
+    if (seen.has(e.id)) continue;
+    seen.add(e.id);
+    if ((await tx.store.getKey(e.id)) === undefined) {
+      await tx.store.add(e);
+    }
+  }
+  await tx.done;
 }
 
 export async function clearEvents(): Promise<void> {

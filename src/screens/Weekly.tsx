@@ -3,7 +3,8 @@
 import { useState } from 'react';
 import { Hook, SourceLink } from '../cards/shared';
 import type { QueueItem } from '../core/queue';
-import { cardAnswer, cardKey, cardPrompt } from '../core/types';
+import { cardAnswer, cardKey, cardPrompt, safeUrl, type Deck } from '../core/types';
+import type { ConceptInfo } from '../core/mastery';
 import type { WeeklyItem } from '../core/weekly';
 import { useApp } from '../state';
 import { BrainDump } from './BrainDump';
@@ -15,7 +16,14 @@ export function Weekly({ onBack, onStart }: { onBack: () => void; onStart: Start
   const { weekly, plan } = useApp();
   const w = plan.week;
   const { deeper, upgrade, consolidate, preview } = weekly;
-  const empty = !deeper.length && !upgrade.length && !consolidate.length && !preview.length;
+  // Hold a just-saved brain dump on screen so its missed-cards result and mirror prompt stay visible until Done.
+  const [held, setHeld] = useState<{ deck: Deck; info: ConceptInfo }[]>([]);
+  const consolidateKeys = new Set(consolidate.map((c) => `${c.deck.id}/${c.info.id}`));
+  const consolidateList = [
+    ...consolidate,
+    ...held.filter((h) => !consolidateKeys.has(`${h.deck.id}/${h.info.id}`)),
+  ];
+  const empty = !deeper.length && !upgrade.length && !consolidateList.length && !preview.length;
 
   return (
     <div className="screen">
@@ -60,16 +68,25 @@ export function Weekly({ onBack, onStart }: { onBack: () => void; onStart: Start
         </>
       )}
 
-      {consolidate.length > 0 && (
+      {consolidateList.length > 0 && (
         <>
           <h2>Consolidate</h2>
           <p className="muted small">Concepts you reviewed this week with no brain dump since Monday.</p>
-          {consolidate.map(({ deck, info }) => (
-            <div key={`${deck.id}/${info.id}`}>
-              <h3 style={{ margin: '12px 0 8px' }}>{info.label} <span className="muted small">{deck.title}</span></h3>
-              <BrainDump deck={deck} info={info} onStart={onStart} />
-            </div>
-          ))}
+          {consolidateList.map(({ deck, info }) => {
+            const key = `${deck.id}/${info.id}`;
+            return (
+              <div key={key}>
+                <h3 style={{ margin: '12px 0 8px' }}>{info.label} <span className="muted small">{deck.title}</span></h3>
+                <BrainDump
+                  deck={deck}
+                  info={info}
+                  onStart={onStart}
+                  onSaved={() => setHeld((h) => (h.some((x) => `${x.deck.id}/${x.info.id}` === key) ? h : [...h, { deck, info }]))}
+                  onDone={() => setHeld((h) => h.filter((x) => `${x.deck.id}/${x.info.id}` !== key))}
+                />
+              </div>
+            );
+          })}
         </>
       )}
 
@@ -90,7 +107,7 @@ function ItemHead({ item }: { item: WeeklyItem }) {
       <div className="tag">{item.deck.title}</div>
       <p style={{ margin: '4px 0' }}>{cardPrompt(item.card)}</p>
       <div className="answer small-answer">{cardAnswer(item.card)}</div>
-      <SourceLink url={item.card.source_url ?? item.deck.source_url} drive={item.card.drive_url} cite={item.card.cite} />
+      <SourceLink url={safeUrl(item.card.source_url) ?? safeUrl(item.deck.source_url)} drive={item.card.drive_url} cite={item.card.cite} />
     </>
   );
 }
@@ -122,7 +139,7 @@ function UpgradeItem({ item }: { item: WeeklyItem }) {
           <UserCardForm
             from={[cardKey(item.deck.id, item.card.id)]}
             hint="In your own words. It goes into Your cards and joins your reviews."
-            onDone={() => { setWriting(false); done(); }}
+            onDone={(saved) => { setWriting(false); if (saved) done(); }}
           />
         </div>
       ) : (
@@ -135,8 +152,8 @@ function UpgradeItem({ item }: { item: WeeklyItem }) {
   );
 }
 
-function PreviewItem({ deck, info }: { deck: WeeklyItem['deck']; info: import('../core/mastery').ConceptInfo }) {
-  const source = info.cards.find((c) => c.source_url && c.source_url !== 'GAP')?.source_url ?? (deck.source_url !== 'GAP' ? deck.source_url : undefined);
+function PreviewItem({ deck, info }: { deck: WeeklyItem['deck']; info: ConceptInfo }) {
+  const source = info.cards.map((c) => safeUrl(c.source_url)).find(Boolean) ?? safeUrl(deck.source_url);
   return (
     <div className="panel">
       <div className="tag">{deck.title}</div>

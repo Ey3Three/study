@@ -13,14 +13,22 @@ export function UserCardForm({
   initial?: { front: string; back: string };
   from?: string[];
   hint?: string;
-  onDone: () => void;
+  onDone: (saved: boolean) => void;
 }) {
   const { saveUserCard } = useApp();
   const [front, setFront] = useState(initial?.front ?? '');
   const [back, setBack] = useState(initial?.back ?? '');
+  const [saving, setSaving] = useState(false);
+
   async function save() {
-    await saveUserCard({ cardId: cardId ?? `own-${crypto.randomUUID().slice(0, 8)}`, front: front.trim(), back: back.trim(), from });
-    onDone();
+    if (saving || !front.trim() || !back.trim()) return;
+    setSaving(true);
+    try {
+      await saveUserCard({ cardId: cardId ?? `own-${crypto.randomUUID().slice(0, 8)}`, front: front.trim(), back: back.trim(), from });
+      onDone(true);
+    } finally {
+      setSaving(false);
+    }
   }
   return (
     <div className="user-card-form">
@@ -34,8 +42,8 @@ export function UserCardForm({
         <textarea rows={3} value={back} onChange={(e) => setBack(e.target.value)} />
       </label>
       <div className="row">
-        <button className="btn primary" disabled={!front.trim() || !back.trim()} onClick={save}>Save card</button>
-        <button className="btn quiet" onClick={onDone}>Cancel</button>
+        <button className="btn primary" disabled={saving || !front.trim() || !back.trim()} onClick={save}>Save card</button>
+        <button className="btn quiet" disabled={saving} onClick={() => onDone(false)}>Cancel</button>
       </div>
     </div>
   );

@@ -258,3 +258,11 @@ export function hasGap(card: Card): boolean {
     ([k, v]) => !SOURCE_FIELDS.has(k) && (v === GAP || (Array.isArray(v) && v.some((item) => item === GAP))),
   );
 }
+
+/** Returns a safe http(s) URL, or undefined for empty values, 'GAP', or unsafe schemes like javascript:. */
+export function safeUrl(u?: string): string | undefined {
+  if (typeof u !== 'string') return undefined;
+  const trimmed = u.trim();
+  if (!trimmed || trimmed === GAP) return undefined;
+  return /^https?:\/\//i.test(trimmed) ? trimmed : undefined;
+}

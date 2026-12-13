@@ -5,7 +5,7 @@ import { isNew } from '../core/fsrs';
 import { isLeech, STAGES, type ConceptInfo, type Stage } from '../core/mastery';
 import { shuffle, type QueueItem } from '../core/queue';
 import { levelFor } from '../core/scoring';
-import { cardAnswer, cardKey, cardPrompt, hasGap, isBuilt, MINE, type Card, type Deck } from '../core/types';
+import { cardAnswer, cardKey, cardPrompt, hasGap, isBuilt, MINE, safeUrl, type Card, type Deck } from '../core/types';
 import { BrainDump, DumpHistory } from './BrainDump';
 import { UserCardForm } from './UserCardForm';
 import { useApp } from '../state';
@@ -124,6 +124,7 @@ function DeckDetail({ deck, onBack, onStart }: { deck: Deck; onBack: () => void;
   const gapCards = deck.cards.filter(hasGap);
   const toConfirm = deck.cards.filter((c) => c.to_confirm?.length);
   const conceptLabel = (id?: string) => deck.concepts?.find((c) => c.id === id)?.label ?? id ?? 'none';
+  const deckSource = safeUrl(deck.source_url);
 
   return (
     <div className="screen">
@@ -173,8 +174,8 @@ function DeckDetail({ deck, onBack, onStart }: { deck: Deck; onBack: () => void;
         </button>
       </div>
 
-      {deck.source_url && deck.source_url !== 'GAP' && (
-        <p className="small"><a href={deck.source_url} target="_blank" rel="noreferrer">Source notes in Notion ↗</a></p>
+      {deckSource && (
+        <p className="small"><a href={deckSource} target="_blank" rel="noreferrer">Source notes in Notion ↗</a></p>
       )}
 
       {gapCards.length > 0 && (
@@ -210,8 +211,7 @@ function DeckDetail({ deck, onBack, onStart }: { deck: Deck; onBack: () => void;
 function ConceptDetail({ deck, info, onBack, onStart }: { deck: Deck; info: ConceptInfo; onBack: () => void; onStart: StartFn }) {
   const { mark } = useApp();
   const stage = STAGES.find((s) => s.id === info.stage)!;
-  const source = info.cards.find((c) => c.source_url && c.source_url !== 'GAP')?.source_url
-    ?? (deck.source_url !== 'GAP' ? deck.source_url : undefined);
+  const source = info.cards.map((c) => safeUrl(c.source_url)).find(Boolean) ?? safeUrl(deck.source_url);
   const set = (m: 'studied' | 'retired', on: boolean) => mark({ mark: m, on, deckId: deck.id, target: info.id });
   const built = info.playable.filter(isBuilt);
 
@@ -307,12 +307,24 @@ function FocusPanel({ deck, info }: { deck: Deck; info: ConceptInfo }) {
   const savedWhy = notes.whys.get(key) ?? '';
   const [editing, setEditing] = useState(false);
   const [why, setWhy] = useState(savedWhy);
+  const [saving, setSaving] = useState(false);
   const full = !on && marks.focus.size >= MAX_FOCUS;
 
+  function startEdit() {
+    setWhy(savedWhy);
+    setEditing(true);
+  }
+
   async function save() {
-    if (why.trim() !== savedWhy) await addNote({ note: 'why', deckId: deck.id, target: info.id, text: why.trim() });
-    if (!on) await mark({ mark: 'focus', on: true, deckId: deck.id, target: info.id });
-    setEditing(false);
+    if (saving || !why.trim()) return;
+    setSaving(true);
+    try {
+      if (why.trim() !== savedWhy) await addNote({ note: 'why', deckId: deck.id, target: info.id, text: why.trim() });
+      if (!on) await mark({ mark: 'focus', on: true, deckId: deck.id, target: info.id });
+      setEditing(false);
+    } finally {
+      setSaving(false);
+    }
   }
 
   if (editing) {
@@ -324,8 +336,8 @@ function FocusPanel({ deck, info }: { deck: Deck; info: ConceptInfo }) {
           <input value={why} onChange={(e) => setWhy(e.target.value)} autoFocus />
         </label>
         <div className="row">
-          <button className="btn primary" disabled={!why.trim()} onClick={save}>{on ? 'Save' : 'Make it a focus'}</button>
-          <button className="btn quiet" onClick={() => setEditing(false)}>Cancel</button>
+          <button className="btn primary" disabled={saving || !why.trim()} onClick={save}>{on ? 'Save' : 'Make it a focus'}</button>
+          <button className="btn quiet" disabled={saving} onClick={() => setEditing(false)}>Cancel</button>
         </div>
       </div>
     );
@@ -336,7 +348,7 @@ function FocusPanel({ deck, info }: { deck: Deck; info: ConceptInfo }) {
         <h3>Your focus</h3>
         {savedWhy && <p className="why small">Why now: {savedWhy}</p>}
         <div className="row">
-          <button className="btn quiet" style={{ paddingLeft: 0 }} onClick={() => setEditing(true)}>Edit why</button>
+          <button className="btn quiet" style={{ paddingLeft: 0 }} onClick={startEdit}>Edit why</button>
           <button className="btn quiet" onClick={() => mark({ mark: 'focus', on: false, deckId: deck.id, target: info.id })}>Stop focusing</button>
         </div>
       </div>
@@ -348,7 +360,7 @@ function FocusPanel({ deck, info }: { deck: Deck; info: ConceptInfo }) {
         Not a focus right now: its cards you've started stay in reviews, but no new ones join.
         {full && ` You have ${MAX_FOCUS} focus concepts already; stop one first.`}
       </p>
-      <button className="btn block" disabled={full} onClick={() => setEditing(true)}>Make this a focus</button>
+      <button className="btn block" disabled={full} onClick={startEdit}>Make this a focus</button>
     </div>
   );
 }
@@ -391,10 +403,11 @@ function CardList({ deck, cards, showAnswers = false }: { deck: Deck; cards: Car
 }
 
 function MineDetail({ onBack, onStart }: { onBack: () => void; onStart: StartFn }) {
-  const { notes, decks, saveUserCard } = useApp();
+  const { notes, decks, marks, mark, saveUserCard } = useApp();
   const deck = decks.find((d) => d.id === MINE);
   const [editing, setEditing] = useState<string | 'new' | null>(notes.userCards.length ? null : 'new');
   const n = useDeckNumbers(deck ?? { id: MINE, title: 'Your cards', cards: [] });
+  const playable = deck ? deck.cards.filter((c) => !marks.suspended.has(cardKey(MINE, c.id))) : [];
   const fromLabel = (key: string) => {
     const [deckId, cardId] = key.split('/');
     const d = decks.find((x) => x.id === deckId);
@@ -417,40 +430,55 @@ function MineDetail({ onBack, onStart }: { onBack: () => void; onStart: StartFn 
         <button className="btn primary block" onClick={() => setEditing('new')}>Write a card</button>
       )}
 
-      {deck && deck.cards.length > 0 && (
+      {deck && playable.length > 0 && (
         <button
           className="btn block"
           style={{ marginTop: 8 }}
-          onClick={() => onStart(shuffle(deck.cards).map((card) => ({ deck, card, isNew: false })), 'Your cards', 'practice')}
+          onClick={() => onStart(shuffle(playable).map((card) => ({ deck, card, isNew: false })), 'Your cards', 'practice')}
         >
-          Practice {deck.cards.length} cards <span className="muted small">no XP</span>
+          Practice {playable.length} {playable.length === 1 ? 'card' : 'cards'} <span className="muted small">no XP</span>
         </button>
       )}
 
       <ul className="list" style={{ marginTop: 12 }}>
-        {notes.userCards.map((c) => (
-          <li key={c.id}>
-            {editing === c.id ? (
-              <UserCardForm cardId={c.id} initial={c} from={c.from} onDone={() => setEditing(null)} />
-            ) : (
-              <>
-                <div>{c.front}</div>
-                <div className="answer small-answer">{c.back}</div>
-                {c.from.length > 0 && <div className="muted small">Grew from: {c.from.map(fromLabel).join('; ')}</div>}
-                <div className="row">
-                  <button className="btn quiet small" style={{ paddingLeft: 0, minHeight: 36 }} onClick={() => setEditing(c.id)}>Edit</button>
-                  <button
-                    className="btn quiet small"
-                    style={{ minHeight: 36 }}
-                    onClick={() => confirm('Remove this card? Its review history stays in your log.') && saveUserCard({ cardId: c.id, front: c.front, back: c.back, removed: true })}
-                  >
-                    Remove
-                  </button>
-                </div>
-              </>
-            )}
-          </li>
-        ))}
+        {notes.userCards.map((c) => {
+          const suspended = marks.suspended.has(cardKey(MINE, c.id));
+          return (
+            <li key={c.id}>
+              {editing === c.id ? (
+                <UserCardForm cardId={c.id} initial={c} from={c.from} onDone={() => setEditing(null)} />
+              ) : (
+                <>
+                  <div className="deck-head">
+                    <div>{c.front}</div>
+                    {suspended && <span className="muted small" style={{ whiteSpace: 'nowrap' }}>suspended</span>}
+                  </div>
+                  <div className="answer small-answer">{c.back}</div>
+                  {c.from.length > 0 && <div className="muted small">Grew from: {c.from.map(fromLabel).join('; ')}</div>}
+                  <div className="row">
+                    {suspended && (
+                      <button
+                        className="btn quiet small"
+                        style={{ paddingLeft: 0, minHeight: 36 }}
+                        onClick={() => mark({ mark: 'suspended', on: false, deckId: MINE, target: c.id })}
+                      >
+                        Bring it back
+                      </button>
+                    )}
+                    <button className="btn quiet small" style={{ paddingLeft: suspended ? undefined : 0, minHeight: 36 }} onClick={() => setEditing(c.id)}>Edit</button>
+                    <button
+                      className="btn quiet small"
+                      style={{ minHeight: 36 }}
+                      onClick={() => confirm('Remove this card? Its review history stays in your log.') && saveUserCard({ cardId: c.id, front: c.front, back: c.back, removed: true })}
+                    >
+                      Remove
+                    </button>
+                  </div>
+                </>
+              )}
+            </li>
+          );
+        })}
       </ul>
     </div>
   );

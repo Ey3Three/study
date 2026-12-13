@@ -23,20 +23,37 @@ export function DayCalendar({ weeks = 12 }: { weeks?: number }) {
   const days = Array.from({ length: weeks * 7 }, (_, i) => addDays(start, i));
   const frozen = new Set(stats.streak.frozenDays);
   const states = days.map((d) => dayState(d, dayOf(d), today, frozen));
+  const elapsed = days.filter((d) => d <= today).length;
   const met = days.filter((d, i) => d <= today && (states[i] === 'full' || states[i] === 'minimum')).length;
   const pickedRecord = picked ? dayOf(picked) : null;
 
   return (
     <>
-      <div className="heat" role="group" aria-label={`Minimum met on ${met} of the last ${weeks * 7} days`}>
-        {days.map((d, i) => (
-          <i
-            key={d}
-            className={`day-${states[i]}${d === today ? ' today' : ''}${d === picked ? ' picked' : ''}`}
-            title={`${fmtDay(d)}: ${LABEL[states[i]]}`}
-            onClick={() => states[i] !== 'future' && setPicked(d === picked ? null : d)}
-          />
-        ))}
+      <div className="heat" role="group" aria-label={`Minimum met on ${met} of the last ${elapsed} days`}>
+        {days.map((d, i) => {
+          const isFuture = states[i] === 'future';
+          const label = `${fmtDay(d)}: ${LABEL[states[i]]}`;
+          const toggle = () => setPicked(d === picked ? null : d);
+          return (
+            <i
+              key={d}
+              className={`day-${states[i]}${d === today ? ' today' : ''}${d === picked ? ' picked' : ''}`}
+              title={isFuture ? undefined : label}
+              role={isFuture ? undefined : 'button'}
+              tabIndex={isFuture ? undefined : 0}
+              aria-hidden={isFuture ? true : undefined}
+              aria-label={isFuture ? undefined : label}
+              aria-pressed={isFuture ? undefined : d === picked}
+              onClick={isFuture ? undefined : toggle}
+              onKeyDown={isFuture ? undefined : (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  toggle();
+                }
+              }}
+            />
+          );
+        })}
       </div>
       <div className="legend small muted">
         <span><i className="day-full" /> full</span>
@@ -59,7 +76,7 @@ export function DayCalendar({ weeks = 12 }: { weeks?: number }) {
         </p>
       ) : (
         <p className="muted small num" style={{ margin: '8px 0 0' }}>
-          Minimum met on {met} of the last {weeks * 7} days. Columns are weeks, Monday at the top. Tap a day.
+          Minimum met on {met} of the last {elapsed} days. Columns are weeks, Monday at the top. Tap a day.
         </p>
       )}
     </>

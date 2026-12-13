@@ -2,7 +2,7 @@
 // Typing a few words or saying it out loud first turns "that looks familiar" into real recall.
 import { useState } from 'react';
 import { useApp } from '../state';
-import type { FlipCard as Flip, Grade } from '../core/types';
+import { safeUrl, type FlipCard as Flip, type Grade } from '../core/types';
 import { Hook, SourceLink, Stamp, XpBadge, YourWords, type CardProps } from './shared';
 
 const GRADES: { grade: Grade; label: string; hint: string }[] = [
@@ -21,6 +21,7 @@ export function FlipCard({ item, mode, onGrade, onNext }: CardProps) {
   const committed = !settings.commitBeforeReveal || attempt.trim().length > 0 || saidIt;
   const [graded, setGraded] = useState<Grade | null>(null);
   const [xp, setXp] = useState<number | null>(null);
+  const mine = card.mine && card.mine.trim() && card.mine.trim() !== 'GAP' ? card.mine.trim() : undefined;
 
   async function grade(g: Grade) {
     if (graded) return;
@@ -66,11 +67,11 @@ export function FlipCard({ item, mode, onGrade, onNext }: CardProps) {
               <div>{attempt}</div>
             </div>
           )}
-          {card.mine ? (
+          {mine ? (
             <>
               <div className="mine">
                 <span className="muted small">In your words</span>
-                <div>{card.mine}</div>
+                <div>{mine}</div>
               </div>
               <div className="source-says">
                 <span className="muted small">The source says</span>
@@ -81,7 +82,7 @@ export function FlipCard({ item, mode, onGrade, onNext }: CardProps) {
             <div className="answer">{card.back}</div>
           )}
           {card.x && <p>{card.x}</p>}
-          <SourceLink url={card.source_url ?? item.deck.source_url} drive={card.drive_url} cite={card.cite} />
+          <SourceLink url={safeUrl(card.source_url) ?? safeUrl(item.deck.source_url)} drive={card.drive_url} cite={card.cite} />
           <YourWords notionUrl={card.notion_url} mine={card.mine} hideText />
           <Hook deckId={item.deck.id} cardId={item.card.id} />
 

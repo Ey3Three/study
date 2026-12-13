@@ -1,7 +1,7 @@
 // Rewrite: turn a cue into the form your notes teach, then compare with your notes' version and grade yourself.
 // What you typed is saved with the answer, so you can reread how your versions change.
 import { useState } from 'react';
-import type { Grade, RewriteCard as Rewrite } from '../core/types';
+import { safeUrl, type Grade, type RewriteCard as Rewrite } from '../core/types';
 import { Hook, SourceLink, XpBadge, type CardProps, YourWords } from './shared';
 
 const GRADES: { grade: Grade; label: string; hint: string }[] = [
@@ -51,7 +51,7 @@ export function RewriteCard({ item, mode, onGrade, onNext }: CardProps) {
           <span className="muted small">Your notes</span>
           <div className="answer">“{card.example}”</div>
           {card.x && <p>{card.x}</p>}
-          <SourceLink url={card.source_url ?? item.deck.source_url} drive={card.drive_url} cite={card.cite} />
+          <SourceLink url={safeUrl(card.source_url) ?? safeUrl(item.deck.source_url)} drive={card.drive_url} cite={card.cite} />
           <YourWords mine={card.mine} notionUrl={card.notion_url} />
           <Hook deckId={item.deck.id} cardId={item.card.id} />
 

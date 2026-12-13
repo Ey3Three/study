@@ -4,6 +4,7 @@ let ctx: AudioContext | null = null;
 export function playChime() {
   try {
     ctx ??= new AudioContext();
+    if (ctx.state === 'suspended') void ctx.resume();
     const t = ctx.currentTime;
     [660, 880].forEach((freq, i) => {
       const osc = ctx!.createOscillator();

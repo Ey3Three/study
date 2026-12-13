@@ -3,7 +3,7 @@
 import { useMemo, useState } from 'react';
 import { GRINDE, scoreMap, type AttemptEdge, type MapScore, type Placement } from '../core/map';
 import { shuffle } from '../core/queue';
-import type { Grade, MapCard as MapCardT, MapKeyword } from '../core/types';
+import { safeUrl, type Grade, type MapCard as MapCardT, type MapKeyword } from '../core/types';
 import { SourceLink, XpBadge, type CardProps, YourWords } from './shared';
 
 const GRADES: { grade: Grade; label: string; hint: string }[] = [
@@ -47,7 +47,7 @@ export function MapCard({ item, mode, onGrade, onNext }: CardProps) {
       {step === 'compare' && score && (
         <>
           <Compare card={card} placement={placement} score={score} />
-          <SourceLink url={card.source_url ?? item.deck.source_url} drive={card.drive_url} cite={card.cite} />
+          <SourceLink url={safeUrl(card.source_url) ?? safeUrl(item.deck.source_url)} drive={card.drive_url} cite={card.cite} />
           <YourWords mine={card.mine} notionUrl={card.notion_url} />
 
           <h3 style={{ marginTop: 18 }}>GRINDE check</h3>

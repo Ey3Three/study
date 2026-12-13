@@ -51,13 +51,22 @@ export function weeklyReview(
       if (hasGap(card) || marks.suspended.has(key)) continue;
       const list = runs.get(key);
       if (!list || list.length < RUN) continue;
+      const handledAt = marks.weeklyAt.get(key) ?? 0;
       const missed = list[list.length - 1].grade === 1;
       // Walk back to the start of the current run of misses (or of recalls).
+      // For misses, only count misses after weeklyAt so a card that keeps slipping re-flags after 3 new misses.
       let start = list.length - 1;
-      while (start > 0 && (list[start - 1].grade === 1) === missed) start--;
+      while (
+        start > 0 &&
+        (list[start - 1].grade === 1) === missed &&
+        (!missed || list[start - 1].ts > handledAt)
+      ) {
+        start--;
+      }
+      if (missed && list[start].ts <= handledAt) continue;
       if (list.length - start < RUN) continue;
       const runAt = list[start + RUN - 1].ts;
-      if ((marks.weeklyAt.get(key) ?? 0) >= runAt) continue;
+      if (handledAt >= runAt) continue;
       (missed ? deeper : upgrade).push({ deck, card, runAt });
     }
   }

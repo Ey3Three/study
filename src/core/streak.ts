@@ -52,7 +52,7 @@ export function computeStreak(activeDays: Iterable<string>, now: number): Streak
     current,
     best,
     todayDone: active.has(today),
-    freezeAvailable: !usedWeeks.has(weekKey(today)),
+    freezeAvailable: !usedWeeks.has(weekKey(today)) && !missedYesterday,
     frozenDays: frozenDays.filter((d) => current > 0 && d >= streakStart(active, frozenDays, today)),
   };
 }

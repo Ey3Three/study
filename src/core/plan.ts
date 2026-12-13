@@ -55,10 +55,14 @@ const covers = (d: Dump) => d.covered.length >= d.of;
 /** What you did on one day. */
 export function dayRecord(day: string, notes: Notes, marks: Marks, cardsByDay: Map<string, number>): DayRecord {
   const dumps = allDumps(notes).filter((d) => dayKey(d.ts) === day);
+  // Match missedToday: judge each concept by its latest dump that day.
+  const latestByConcept = new Map<string, Dump & { key: string }>();
+  for (const d of dumps) latestByConcept.set(d.key, d);
+  const latestDumps = [...latestByConcept.values()];
   return {
     recall: dumps.length > 0,
-    // Patching is done when you ticked it, or when every dump that day covered everything.
-    patch: marks.steps.has(stepKey(day, 'patch')) || (dumps.length > 0 && dumps.every(covers)),
+    // Patching is done when you ticked it, or when the latest dump for each concept that day covered everything.
+    patch: marks.steps.has(stepKey(day, 'patch')) || (latestDumps.length > 0 && latestDumps.every(covers)),
     reviews: marks.steps.has(stepKey(day, 'reviews')),
     close: notes.closes.has(day),
     cards: cardsByDay.get(day) ?? 0,

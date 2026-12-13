@@ -44,6 +44,15 @@ describe('Notion rows', () => {
     expect(warnings.join('\n')).toMatch(/Brand new idea/);
   });
 
+  it('does not add an empty-id concept when the concept name has no ASCII letters or digits', () => {
+    const row = { ...allRows().find((r) => r.cardId === 'sh-001')!, concept: '🔥 ☆☆☆' };
+    const { decks: pulled, warnings } = rowsToDecks([row], cfg);
+    const pulledDeck = pulled.find((d) => d.id === 'shoulder');
+    expect(pulledDeck.concepts.some((c: any) => c.id === '')).toBe(false);
+    expect(pulledDeck.cards[0].concept).toBeUndefined();
+    expect(warnings.join('\n')).toMatch(/🔥 ☆☆☆/);
+  });
+
   it('carries the Drive source and how you cite it, both ways', () => {
     const row = {
       ...allRows().find((r) => r.cardId === 'sh-001')!,

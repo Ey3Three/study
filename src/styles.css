@@ -67,7 +67,7 @@ h3 { font-size: 18px; }
 
 /* Bottom navigation */
 .tabs {
-  position: fixed; left: 0; right: 0; bottom: 0;
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 10;
   display: flex; justify-content: center;
   background: var(--paper); border-top: 1px solid var(--line);
   padding-bottom: env(safe-area-inset-bottom);
@@ -153,6 +153,7 @@ h3 { font-size: 18px; }
 .animate .xp-pop { display: inline-block; animation: rise 0.4s ease-out; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
+  .stamp { display: none; }
 }
 
 /* Lists */
@@ -168,7 +169,7 @@ h3 { font-size: 18px; }
 
 label.field { display: block; margin: 12px 0; }
 label.field span { display: block; font-size: 14px; color: var(--muted); margin-bottom: 4px; }
-input[type='password'], input[type='text'], input[type='number'], select {
+input:not([type]), input[type='password'], input[type='text'], input[type='number'], select {
   width: 100%; min-height: 44px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper);
 }
 .toggle { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; }
@@ -306,7 +307,7 @@ h2 .pill { vertical-align: middle; font-family: var(--body); }
 .plan .why { border-left: 3px solid var(--maroon); padding-left: 10px; margin: 6px 0; }
 .banner { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 14px; border-radius: 12px; background: var(--maroon-soft); margin: 12px 0; font-size: 14px; }
 .banner.met { background: var(--maroon); color: var(--maroon-ink); }
-.commit { font-family: var(--display); font-style: italic; margin: 4px 0 0; }
+.commitment { font-family: var(--display); font-style: italic; margin: 4px 0 0; cursor: pointer; }
 .depth { border: 0; padding: 0; margin: 12px 0; display: grid; gap: 8px; }
 .depth legend { margin-bottom: 6px; font-weight: 500; }
 

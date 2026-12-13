@@ -97,9 +97,14 @@ export function rowsToDecks(rows: Row[], config: NotionConfig): PullResult {
         const known = dc.concepts.find((c) => conceptOption(c) === r.concept);
         if (known) concept = known.id;
         else {
-          concept = slug(r.concept);
-          if (!concepts.some((c) => c.id === concept)) concepts.push({ id: concept, label: r.concept });
-          warnings.push(`${dc.id}: concept "${r.concept}" isn't in notion.config.json yet; using id "${concept}". Add it there to keep its id fixed.`);
+          const s = slug(r.concept);
+          if (!s) {
+            warnings.push(`${dc.id}: concept "${r.concept}" has no ASCII letters or digits for an id; add it to notion.config.json.`);
+          } else {
+            concept = s;
+            if (!concepts.some((c) => c.id === concept)) concepts.push({ id: concept, label: r.concept });
+            warnings.push(`${dc.id}: concept "${r.concept}" isn't in notion.config.json yet; using id "${concept}". Add it there to keep its id fixed.`);
+          }
         }
       }
       return rowToCard(r, concept, warnings);

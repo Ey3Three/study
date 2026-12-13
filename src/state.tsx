@@ -18,6 +18,7 @@ import { syncWithGist, type SyncResult } from './store/gistSync';
 
 interface AppState {
   ready: boolean;
+  initError: string | null;
   events: LogEvent[];
   settings: db.Settings;
   replayed: ReplayResult;
@@ -67,6 +68,7 @@ const AUTO_SYNC_GAP = 5 * 60 * 1000;
 
 export function AppProvider({ children }: { children: ReactNode }) {
   const [ready, setReady] = useState(false);
+  const [initError, setInitError] = useState<string | null>(null);
   const [events, setEvents] = useState<LogEvent[]>([]);
   const [settings, setSettings] = useState<db.Settings>(db.DEFAULT_SETTINGS);
   const settingsRef = useRef(settings);
@@ -85,7 +87,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
         commit(mergeEvents(e));
         setSettings(s);
       })
-      .catch((err) => console.error('Could not open saved progress', err))
+      .catch((err) => {
+        console.error('Could not open saved progress', err);
+        setInitError('Could not open saved progress in this browser. Changes may not be saved; check storage permissions or private browsing mode.');
+      })
       .finally(() => setReady(true));
     const refresh = () => document.visibilityState === 'visible' && setNow(Date.now());
     document.addEventListener('visibilitychange', refresh);
@@ -178,15 +183,28 @@ export function AppProvider({ children }: { children: ReactNode }) {
     await db.saveSettings(next);
   }, []);
 
-  const sync = useCallback(async () => {
-    if (!settings.gistToken) throw new Error('Add a GitHub token first.');
-    const result = await syncWithGist(settings.gistToken, settings.gistId, eventsRef.current);
-    await db.addEvents(result.events);
-    // Keep anything answered while the sync was running.
-    commit(mergeEvents(eventsRef.current, result.events));
-    await updateSettings({ gistId: result.gistId, lastSync: Date.now() });
-    return result;
-  }, [settings, updateSettings]);
+  const syncInFlight = useRef<Promise<SyncResult> | null>(null);
+  const sync = useCallback(() => {
+    if (syncInFlight.current) return syncInFlight.current;
+    const run = (async () => {
+      const { gistToken, gistId } = settingsRef.current;
+      if (!gistToken) throw new Error('Add a GitHub token first.');
+      const result = await syncWithGist(gistToken, gistId, eventsRef.current);
+      await db.addEvents(result.events);
+      // Keep anything answered while the sync was running.
+      commit(mergeEvents(eventsRef.current, result.events));
+      // Don't write gistId/lastSync back if the token was removed or replaced mid-flight.
+      if (settingsRef.current.gistToken === gistToken) {
+        await updateSettings({ gistId: result.gistId, lastSync: Date.now() });
+      }
+      return result;
+    })();
+    syncInFlight.current = run;
+    run.finally(() => {
+      if (syncInFlight.current === run) syncInFlight.current = null;
+    });
+    return run;
+  }, [updateSettings]);
 
   // With a token saved, sync on its own when the app opens or comes back to the screen, at most every few minutes.
   const syncRef = useRef(sync);
@@ -209,7 +227,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   }, [ready]);
 
   const value: AppState = {
-    ready, events, settings, replayed, stats, queue, decks, marks, notes, weekly, concepts, badges, next7, plan, dayOf,
+    ready, initError, events, settings, replayed, stats, queue, decks, marks, notes, weekly, concepts, badges, next7, plan, dayOf,
     record, mark, addNote, saveUserCard, importEvents, updateSettings, sync,
     tick: () => setNow(Date.now()),
   };

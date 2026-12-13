@@ -44,16 +44,23 @@ export function BrainDump({ deck, info, onStart, onSaved, onDone }: {
   const [text, setText] = useState('');
   const [covered, setCovered] = useState<Set<string>>(new Set());
   const [depth, setDepth] = useState<'integrated' | 'isolated' | null>(null);
+  const [saving, setSaving] = useState(false);
   const cards = info.playable;
   const missed = cards.filter((c) => !covered.has(c.id));
 
   async function save() {
-    await addNote({
-      note: 'dump', deckId: deck.id, target: info.id, text: text.trim(), covered: [...covered], of: cards.length,
-      ...(depth ? { depth } : {}),
-    });
-    setStep('done');
-    onSaved?.();
+    if (saving) return;
+    setSaving(true);
+    try {
+      await addNote({
+        note: 'dump', deckId: deck.id, target: info.id, text: text.trim(), covered: [...covered], of: cards.length,
+        ...(depth ? { depth } : {}),
+      });
+      setStep('done');
+      onSaved?.();
+    } finally {
+      setSaving(false);
+    }
   }
 
   function reset() {
@@ -137,7 +144,7 @@ export function BrainDump({ deck, info, onStart, onSaved, onDone }: {
             <span>A list: I named facts one by one.</span>
           </label>
         </fieldset>
-        <button className="btn primary block" onClick={save}>Save: {covered.size} of {cards.length} covered</button>
+        <button className="btn primary block" disabled={saving} onClick={save}>Save: {covered.size} of {cards.length} covered</button>
       </div>
     );
   }

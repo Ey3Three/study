@@ -65,6 +65,21 @@ describe('weekly review', () => {
     expect(review([...more, handled], lastTs(more) + 2).upgrade).toEqual([]);
   });
 
+  it('re-flags deeper after 3 additional consecutive misses following weeklyAt', () => {
+    const initial = answer('a', [3, 1, 1, 1]);
+    const handledAt = lastTs(initial) + 1;
+    const handled = makeMark({ mark: 'weekly', on: true, deckId: 'sh', target: 'a' }, handledAt);
+    expect(review([...initial, handled], handledAt + 1).deeper).toEqual([]);
+
+    // 1 or 2 more consecutive misses after weeklyAt: not re-flagged yet.
+    const plus2 = answer('a', [3, 1, 1, 1, 1, 1]);
+    expect(review([...plus2, handled], lastTs(plus2) + 1).deeper).toEqual([]);
+
+    // 3rd consecutive miss after weeklyAt: re-flagged to go deeper.
+    const plus3 = answer('a', [3, 1, 1, 1, 1, 1, 1]);
+    expect(review([...plus3, handled], lastTs(plus3) + 1).deeper.map((i) => i.card.id)).toEqual(['a']);
+  });
+
   it('asks to consolidate concepts reviewed this week with no dump since Monday, and previews the next locked one', () => {
     const now = day(2026, 11, 19, 20).getTime(); // a Thursday
     const events = [ev(day(2026, 11, 18), 3, { deckId: 'sh', cardId: 'a' })];

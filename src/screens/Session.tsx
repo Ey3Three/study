@@ -26,6 +26,7 @@ export function Session({ items, mode: startMode, title, onExit }: Props) {
   const [index, setIndex] = useState(0);
   const [missed, setMissed] = useState<QueueItem[]>([]);
   const [tally, setTally] = useState({ answered: 0, right: 0, xp: 0 });
+  const [suspending, setSuspending] = useState(false);
 
   const item = queue[index];
   const finished = index >= queue.length;
@@ -42,6 +43,7 @@ export function Session({ items, mode: startMode, title, onExit }: Props) {
     setQueue(missed);
     setMissed([]);
     setMode('practice');
+    setTally({ answered: 0, right: 0, xp: 0 });
     setIndex(0);
   }
 
@@ -50,9 +52,11 @@ export function Session({ items, mode: startMode, title, onExit }: Props) {
       <div className="screen session">
         <h1>Session done</h1>
         <div className="panel center animate" style={{ marginTop: 16 }}>
-          <div className="big">+{tally.xp} XP</div>
+          <div className="big">{mode === 'practice' ? `${tally.right} / ${tally.answered}` : `+${tally.xp} XP`}</div>
           <p className="muted num">
-            {tally.right} of {tally.answered} recalled · {stats.streak.current}-day streak
+            {mode === 'practice'
+              ? `Practice (no XP) · ${stats.streak.current}-day streak`
+              : `${tally.right} of ${tally.answered} recalled · ${stats.streak.current}-day streak`}
           </p>
         </div>
         {missed.length > 0 && (
@@ -72,8 +76,16 @@ export function Session({ items, mode: startMode, title, onExit }: Props) {
   const key = cardKey(item.deck.id, item.card.id);
   const leech = isLeech(replayed.progress.get(key));
   async function suspend() {
-    await mark({ mark: 'suspended', on: true, deckId: item.deck.id, target: item.card.id });
-    setIndex((i) => i + 1);
+    if (suspending || !item) return;
+    setSuspending(true);
+    try {
+      const targetKey = cardKey(item.deck.id, item.card.id);
+      await mark({ mark: 'suspended', on: true, deckId: item.deck.id, target: item.card.id });
+      setMissed((m) => m.filter((x) => cardKey(x.deck.id, x.card.id) !== targetKey));
+      setIndex((i) => i + 1);
+    } finally {
+      setSuspending(false);
+    }
   }
 
   const props: CardProps = { item, mode, onGrade, onNext: () => setIndex((i) => i + 1) };
@@ -98,7 +110,7 @@ export function Session({ items, mode: startMode, title, onExit }: Props) {
             Leech: worth rewriting in your notes
           </span>
         )}
-        <button className="btn quiet small" onClick={suspend}>Suspend this card</button>
+        <button className="btn quiet small" disabled={suspending} onClick={suspend}>Suspend this card</button>
       </div>
     </div>
   );

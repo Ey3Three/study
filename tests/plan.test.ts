@@ -87,6 +87,23 @@ describe('the daily minimum', () => {
     expect(dayRecord(d, w.notes, w.marks, cards).patch).toBe(true);
   });
 
+  it('uses the latest dump per concept today for patch status (matching missedToday)', () => {
+    const d = dk(12, 11);
+    // First dump missed sh-2; second dump on the same concept covered both.
+    const events = [
+      studied('joints', at(11, 1)),
+      dump(at(12, 11, 8), 'joints', ['sh-1'], 2),
+      dump(at(12, 11, 9), 'joints', ['sh-1', 'sh-2'], 2),
+    ];
+    const w = world(events, at(12, 11));
+    expect(missedToday(w.concepts, w.notes, w.now)).toEqual([]);
+    expect(dayRecord(d, w.notes, w.marks, cards).patch).toBe(true);
+    // And if a later dump misses a card again, patch is false.
+    const w2 = world([...events, dump(at(12, 11, 10), 'joints', ['sh-1'], 2)], at(12, 11));
+    expect(missedToday(w2.concepts, w2.notes, w2.now).map((m) => m.cardIds)).toEqual([['sh-2']]);
+    expect(dayRecord(d, w2.notes, w2.marks, cards).patch).toBe(false);
+  });
+
   it('shows some, none, frozen and future days', () => {
     const w = world([], at(12, 11));
     const rec = (d: string) => dayRecord(d, w.notes, w.marks, cards);

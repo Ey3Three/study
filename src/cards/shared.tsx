@@ -1,7 +1,7 @@
 // Pieces shared by every card type.
 import type { QueueItem } from '../core/queue';
 import { useState } from 'react';
-import { cardKey, type Grade } from '../core/types';
+import { cardKey, safeUrl, type Grade } from '../core/types';
 import { useApp } from '../state';
 
 export interface CardProps {
@@ -14,9 +14,9 @@ export interface CardProps {
 
 /** The answer side's sources: the Drive doc that backs the card (cited the way you'd say it), and your Notion notes. */
 export function SourceLink({ url, drive, cite }: { url?: string; drive?: string; cite?: string }) {
-  const notion = url && url !== 'GAP' ? url : undefined;
-  const doc = drive && drive !== 'GAP' ? drive : undefined;
-  const label = cite && cite !== 'GAP' ? cite : undefined;
+  const notion = safeUrl(url);
+  const doc = safeUrl(drive);
+  const label = cite && cite.trim() && cite.trim() !== 'GAP' ? cite.trim() : undefined;
   if (!notion && !doc && !label) return null;
   return (
     <div className="sources">
@@ -37,7 +37,8 @@ export function SourceLink({ url, drive, cite }: { url?: string; drive?: string;
 
 /** Your version of the answer, when you've written one, with a link to the card's row in Notion to write or rewrite it. */
 export function YourWords({ mine, notionUrl, hideText }: { mine?: string; notionUrl?: string; hideText?: boolean }) {
-  const text = mine && mine.trim() && mine !== 'GAP' ? mine : undefined;
+  const text = mine && mine.trim() && mine.trim() !== 'GAP' ? mine.trim() : undefined;
+  const href = safeUrl(notionUrl);
   return (
     <>
       {text && !hideText && (
@@ -46,8 +47,8 @@ export function YourWords({ mine, notionUrl, hideText }: { mine?: string; notion
           <div>{text}</div>
         </div>
       )}
-      {notionUrl && (
-        <a className="source" href={notionUrl} target="_blank" rel="noreferrer">
+      {href && (
+        <a className="source" href={href} target="_blank" rel="noreferrer">
           {text ? 'Rewrite it in Notion ↗' : 'Put it in your words in Notion ↗'}
         </a>
       )}
@@ -76,10 +77,22 @@ export function Hook({ deckId, cardId }: { deckId: string; cardId: string }) {
   const saved = notes.hooks.get(cardKey(deckId, cardId)) ?? '';
   const [editing, setEditing] = useState(false);
   const [text, setText] = useState(saved);
+  const [saving, setSaving] = useState(false);
+
+  function startEdit() {
+    setText(saved);
+    setEditing(true);
+  }
 
   async function save() {
-    if (text.trim() !== saved.trim()) await addNote({ note: 'hook', deckId, target: cardId, text: text.trim() });
-    setEditing(false);
+    if (saving) return;
+    setSaving(true);
+    try {
+      if (text.trim() !== saved.trim()) await addNote({ note: 'hook', deckId, target: cardId, text: text.trim() });
+      setEditing(false);
+    } finally {
+      setSaving(false);
+    }
   }
 
   if (editing) {
@@ -90,8 +103,8 @@ export function Hook({ deckId, cardId }: { deckId: string; cardId: string }) {
           <textarea rows={2} value={text} onChange={(e) => setText(e.target.value)} autoFocus />
         </label>
         <div className="row">
-          <button className="btn" onClick={save}>Save hook</button>
-          <button className="btn quiet" onClick={() => { setText(saved); setEditing(false); }}>Cancel</button>
+          <button className="btn" disabled={saving} onClick={save}>Save hook</button>
+          <button className="btn quiet" disabled={saving} onClick={() => { setText(saved); setEditing(false); }}>Cancel</button>
         </div>
       </div>
     );
@@ -101,12 +114,12 @@ export function Hook({ deckId, cardId }: { deckId: string; cardId: string }) {
       <div className="hook">
         <span className="muted small">Your hook</span>
         <div>{saved}</div>
-        <button className="btn quiet small" style={{ paddingLeft: 0, minHeight: 32 }} onClick={() => setEditing(true)}>Edit</button>
+        <button className="btn quiet small" style={{ paddingLeft: 0, minHeight: 32 }} onClick={startEdit}>Edit</button>
       </div>
     );
   }
   return (
-    <button className="btn quiet small" style={{ paddingLeft: 0, minHeight: 36, display: 'flex' }} onClick={() => setEditing(true)}>
+    <button className="btn quiet small" style={{ paddingLeft: 0, minHeight: 36, display: 'flex' }} onClick={startEdit}>
       + Add your hook
     </button>
   );
