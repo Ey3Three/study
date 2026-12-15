@@ -14,6 +14,7 @@ async function gh(token: string, path: string, init: RequestInit = {}) {
   const method = (init.method ?? 'GET').toUpperCase();
   const res = await fetch(`${API}${path}`, {
     ...init,
+    cache: 'no-store',
     headers: {
       Accept: 'application/vnd.github+json',
       Authorization: `Bearer ${token}`,
@@ -46,7 +47,7 @@ async function readGist(token: string, id: string): Promise<LogEvent[] | null> {
   let text: string;
   if (file.truncated) {
     if (!file.raw_url) throw new SyncError('GitHub returned a truncated sync file without a raw URL.');
-    const rawRes = await fetch(file.raw_url);
+    const rawRes = await fetch(file.raw_url, { cache: 'no-store' });
     if (!rawRes.ok) throw new SyncError(`GitHub returned ${rawRes.status} while reading the sync file. Try again in a minute.`);
     text = await rawRes.text();
   } else {
