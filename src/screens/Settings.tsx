@@ -1,6 +1,13 @@
 // Settings: sound, daily new cards, backups and sync between devices.
 import { useEffect, useRef, useState } from 'react';
 import { downloadBackup, parseBackup } from '../store/backup';
+import {
+  clearActionsToken,
+  loadActionsToken,
+  NotionPullError,
+  saveActionsToken,
+  triggerNotionPull,
+} from '../store/notionAction';
 import { useApp } from '../state';
 
 export function Settings() {
@@ -8,6 +15,12 @@ export function Settings() {
   const [message, setMessage] = useState('');
   const [busy, setBusy] = useState(false);
   const [token, setToken] = useState('');
+  const [actionsToken, setActionsToken] = useState(() => loadActionsToken());
+  const [editingActionsToken, setEditingActionsToken] = useState(false);
+  const [actionsTokenDraft, setActionsTokenDraft] = useState('');
+  const [pullingNotion, setPullingNotion] = useState(false);
+  const [pullStatus, setPullStatus] = useState('');
+  const pullAbortRef = useRef<AbortController | null>(null);
   const [newPerDayDraft, setNewPerDayDraft] = useState(String(settings.newPerDay));
   const [weeklyCapDraft, setWeeklyCapDraft] = useState(String(settings.weeklyCap));
   const [conceptCapDraft, setConceptCapDraft] = useState(String(settings.conceptCap));
@@ -16,6 +29,7 @@ export function Settings() {
   useEffect(() => { setNewPerDayDraft(String(settings.newPerDay)); }, [settings.newPerDay]);
   useEffect(() => { setWeeklyCapDraft(String(settings.weeklyCap)); }, [settings.weeklyCap]);
   useEffect(() => { setConceptCapDraft(String(settings.conceptCap)); }, [settings.conceptCap]);
+  useEffect(() => () => { pullAbortRef.current?.abort(); }, []);
 
   function commitInt(raw: string, min: number, max: number, current: number, setDraft: (s: string) => void, apply: (n: number) => void) {
     const parsed = Number(raw);
@@ -44,6 +58,60 @@ export function Settings() {
     } finally {
       setBusy(false);
     }
+  }
+
+  async function onPullFromNotion() {
+    if (!actionsToken) {
+      setEditingActionsToken(true);
+      return;
+    }
+    pullAbortRef.current?.abort();
+    const ac = new AbortController();
+    pullAbortRef.current = ac;
+    setPullingNotion(true);
+    setPullStatus('Pulling from Notion…');
+    try {
+      const ok = await triggerNotionPull(actionsToken, {
+        signal: ac.signal,
+        onStatus: (msg) => setPullStatus(msg),
+      });
+      setPullStatus(
+        ok
+          ? 'Notion pull finished — reload in ~1 min once Pages rebuilds'
+          : 'Notion pull did not succeed — check GitHub Actions for details.',
+      );
+    } catch (e) {
+      if ((e as Error).name === 'AbortError' || ac.signal.aborted) return;
+      if (e instanceof NotionPullError && (e.status === 401 || e.status === 403 || e.status === 404)) {
+        setPullStatus(e.message);
+        setEditingActionsToken(true);
+      } else {
+        setPullStatus((e as Error).message);
+      }
+    } finally {
+      if (pullAbortRef.current === ac) {
+        pullAbortRef.current = null;
+        setPullingNotion(false);
+      }
+    }
+  }
+
+  function onSaveActionsToken() {
+    const clean = actionsTokenDraft.trim();
+    if (!clean) return;
+    saveActionsToken(clean);
+    setActionsToken(clean);
+    setActionsTokenDraft('');
+    setEditingActionsToken(false);
+    setPullStatus('Actions token saved.');
+  }
+
+  function onClearActionsToken() {
+    clearActionsToken();
+    setActionsToken('');
+    setActionsTokenDraft('');
+    setEditingActionsToken(false);
+    setPullStatus('');
   }
 
   return (
@@ -134,6 +202,96 @@ export function Settings() {
             </p>
           </>
         )}
+      </div>
+
+      <h2>Pull decks from Notion now</h2>
+      <div className="panel">
+        <p className="small" style={{ marginTop: 0 }}>
+          Trigger the GitHub Action that pulls fresh study cards and speech notes from Notion without waiting for the daily schedule.
+        </p>
+        {editingActionsToken ? (
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              onSaveActionsToken();
+            }}
+          >
+            <label className="field">
+              <span>GitHub Actions token</span>
+              <input
+                type="password"
+                autoComplete="off"
+                value={actionsTokenDraft}
+                onChange={(e) => setActionsTokenDraft(e.target.value)}
+                placeholder="github_pat_…"
+              />
+            </label>
+            <div className="row">
+              <button type="submit" className="btn primary small" disabled={!actionsTokenDraft.trim()}>
+                Save
+              </button>
+              <button
+                type="button"
+                className="btn small"
+                onClick={() => {
+                  setActionsTokenDraft('');
+                  setEditingActionsToken(false);
+                }}
+              >
+                Cancel
+              </button>
+            </div>
+            <p className="muted small" style={{ marginBottom: 0 }}>
+              Create a{' '}
+              <a
+                href="https://github.com/settings/personal-access-tokens/new"
+                target="_blank"
+                rel="noreferrer"
+              >
+                fine-grained GitHub token
+              </a>{' '}
+              with <b>Actions: Read and write</b> for <b>Ey3Three/study</b> (or select all 4 repos so one token works everywhere).
+            </p>
+          </form>
+        ) : (
+          <>
+            <button
+              className="btn primary block"
+              disabled={pullingNotion}
+              onClick={onPullFromNotion}
+            >
+              {pullingNotion ? 'Pulling from Notion…' : 'Pull decks from Notion now'}
+            </button>
+            {actionsToken ? (
+              <div className="row" style={{ marginTop: 6 }}>
+                <button
+                  className="btn quiet small"
+                  style={{ paddingLeft: 0 }}
+                  disabled={pullingNotion}
+                  onClick={() => {
+                    setActionsTokenDraft('');
+                    setEditingActionsToken(true);
+                  }}
+                >
+                  Change token
+                </button>
+                <button
+                  className="btn quiet small"
+                  style={{ paddingLeft: 0 }}
+                  disabled={pullingNotion}
+                  onClick={onClearActionsToken}
+                >
+                  Clear token
+                </button>
+              </div>
+            ) : (
+              <p className="muted small" style={{ marginBottom: 0 }}>
+                Requires a GitHub token with <b>Actions: Read and write</b> for <b>Ey3Three/study</b> (shared across Focus, Study, Macros, and Tracker).
+              </p>
+            )}
+          </>
+        )}
+        {pullStatus && <p className="notice" role="status">{pullStatus}</p>}
       </div>
 
       <h2>Backup</h2>

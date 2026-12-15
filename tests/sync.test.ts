@@ -102,4 +102,27 @@ describe('syncWithGist', () => {
     expect(r).toMatchObject({ gistId: 'g1', pulled: 1, pushed: 0 });
     expect(r.events.map((e) => e.id)).toEqual(['a', 'b']);
   });
+
+  it('passes cache: no-store to both API and raw_url fetches', async () => {
+    const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status });
+    const caches: Array<RequestCache | undefined> = [];
+    vi.stubGlobal('fetch', vi.fn(async (url: string, init: RequestInit = {}) => {
+      caches.push(init.cache);
+      if (url === 'https://raw.example/study-progress.json') {
+        return new Response(JSON.stringify(toBackup([a])), { status: 200 });
+      }
+      return json({
+        files: {
+          'study-progress.json': {
+            truncated: true,
+            raw_url: 'https://raw.example/study-progress.json',
+            content: '',
+          },
+        },
+      });
+    }));
+    const r = await syncWithGist('t', 'g1', [a]);
+    expect(r.events.map((e) => e.id)).toEqual(['a']);
+    expect(caches).toEqual(['no-store', 'no-store']);
+  });
 });
