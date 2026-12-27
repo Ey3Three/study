@@ -213,6 +213,9 @@ async function pullFlashcardsEb() {
   if (!dryRun) writeFileSync(file, JSON.stringify(deck, null, 2) + '\n');
 }
 
+const richOf = (b: any): any[] => b?.[b.type]?.rich_text ?? [];
+const plain = (b: any): string => richOf(b).map((t: any) => t.plain_text).join('').trim();
+
 // ---- Speech tab: cues from the Cue Bank, poses from the Pose Bank, the sprint from Track 3. ----
 // Runs after the decks. If Notion refuses one of these pages (the integration isn't connected to it),
 // the last saved speech/speech.json stays as it is and the decks still go through.
@@ -238,9 +241,6 @@ async function walk(blockId: string, out: any[] = []): Promise<any[]> {
   }
   return out;
 }
-
-const richOf = (b: any): any[] => b?.[b.type]?.rich_text ?? [];
-const plain = (b: any): string => richOf(b).map((t: any) => t.plain_text).join('').trim();
 
 async function pullSpeech() {
   const { cleanCues, quotedItalics } = await import('../src/core/speech.ts');
