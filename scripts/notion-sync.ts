@@ -1,13 +1,10 @@
 // Syncs Study app progress (study-progress.json Gist) back to Notion Flashcards [EB]:
 // 1. Updates again / rookie / ranger / retire checkboxes on reviewed Flashcards [EB] rows.
 // 2. Creates new Flashcards [EB] rows for cards written inside the Study app ("Your cards").
+// Self-contained so plain `node scripts/notion-sync.ts` runs with zero bundler/extension issues.
 // Run with: NOTION_TOKEN=... GIST_TOKEN=... npm run notion:sync [-- --dry-run]
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { computeMarks } from '../src/core/marks.ts';
-import { computeNotes } from '../src/core/notes.ts';
-import { replay } from '../src/core/replay.ts';
-import { cardKey, type LogEvent } from '../src/core/types.ts';
 
 const root = join(import.meta.dirname, '..');
 const dryRun = process.argv.includes('--dry-run');
@@ -68,7 +65,7 @@ async function ghApi(path: string): Promise<any> {
   return res.json();
 }
 
-async function readStudyEvents(): Promise<LogEvent[] | null> {
+async function readStudyEvents(): Promise<any[] | null> {
   for (let page = 1; page <= 10; page++) {
     const gists = await ghApi(`/gists?per_page=100&page=${page}`);
     if (!Array.isArray(gists) || !gists.length) return null;
@@ -107,14 +104,27 @@ if (!events) {
   process.exit(0);
 }
 
-const replayed = replay(events);
-const marks = computeMarks(events);
-const notes = computeNotes(events);
-
-// Latest review grade per card key.
+// Chronological replay of study events (self-contained).
+const sorted = [...events].sort((a, b) => (a?.ts ?? 0) - (b?.ts ?? 0));
+const suspended = new Set<string>();
 const lastGrade = new Map<string, number>();
-for (const s of replayed.scored) {
-  lastGrade.set(cardKey(s.event.deckId, s.event.cardId), s.event.grade);
+const rightStreak = new Map<string, number>();
+const userCards = new Map<string, { cardId: string; front: string; back: string; deleted?: boolean }>();
+
+for (const e of sorted) {
+  if (!e || typeof e !== 'object') continue;
+  if (e.kind === 'mark' && e.mark === 'suspended' && e.deckId && e.target) {
+    const key = `${e.deckId}/${e.target}`;
+    if (e.on) suspended.add(key);
+    else suspended.delete(key);
+  } else if (e.kind === 'card' && e.cardId) {
+    if (e.deleted) userCards.delete(e.cardId);
+    else userCards.set(e.cardId, { cardId: e.cardId, front: String(e.front ?? ''), back: String(e.back ?? '') });
+  } else if (e.kind === undefined && e.deckId && e.cardId && typeof e.grade === 'number') {
+    const key = `${e.deckId}/${e.cardId}`;
+    lastGrade.set(key, e.grade);
+    rightStreak.set(key, e.grade >= 3 ? (rightStreak.get(key) ?? 0) + 1 : 0);
+  }
 }
 
 const ebPages = await fetchEbPages();
@@ -127,20 +137,19 @@ for (const page of ebPages) {
   if (front) existingFronts.add(front.toLowerCase());
 
   const cleanId = String(page.id).replace(/-/g, '');
-  const cardId = `eb-${cleanId}`;
-  const key = cardKey(EB_DECK_ID, cardId);
-  const suspended = marks.suspended.has(key);
-  const prog = replayed.progress.get(key);
+  const key = `${EB_DECK_ID}/eb-${cleanId}`;
+  const isSusp = suspended.has(key);
   const grade = lastGrade.get(key);
+  const streak = rightStreak.get(key) ?? 0;
 
-  if (!suspended && !prog && grade === undefined) continue;
+  if (!isSusp && grade === undefined) continue;
 
   let desired: { again: boolean; rookie: boolean; ranger: boolean; retire: boolean };
-  if (suspended) {
+  if (isSusp) {
     desired = { again: false, rookie: false, ranger: false, retire: true };
   } else if (grade === 1) {
     desired = { again: true, rookie: false, ranger: false, retire: false };
-  } else if (grade === 2 || (prog?.card.stability ?? 0) < 7) {
+  } else if (grade === 2 || streak < 2) {
     desired = { again: false, rookie: true, ranger: false, retire: false };
   } else {
     desired = { again: false, rookie: false, ranger: true, retire: false };
@@ -177,9 +186,9 @@ for (const page of ebPages) {
 }
 
 // Push new user-created cards ("Your cards") into Flashcards [EB] if not already present.
-for (const uc of notes.userCards) {
-  const key = cardKey('mine', uc.cardId);
-  if (marks.suspended.has(key)) continue;
+for (const uc of userCards.values()) {
+  const key = `mine/${uc.cardId}`;
+  if (suspended.has(key)) continue;
   const front = uc.front.trim();
   const back = uc.back.trim();
   if (!front || !back) continue;
@@ -199,4 +208,4 @@ for (const uc of notes.userCards) {
   created++;
 }
 
-console.log(`Done. Updated ${updated} card rating(s), created ${created} new Flashcards [EB] row(s).`);
+console.log(`Done. Read ${events.length} study event(s); updated ${updated} card rating(s), created ${created} new Flashcards [EB] row(s).`);
