@@ -691,5 +691,11 @@
     "cue_bank_page": "386da0eb6b0e81839b48f2ed523fbaca",
     "pose_bank_database": "429da0eb6b0e816ea83cfcb31b334daa",
     "track3_page": "267da0eb6b0e80f78dcbfb021600cdb3"
+  },
+  "flashcards_eb": {
+    "database_id": "173da0eb6b0e81dd87a7f24c2f8a8997",
+    "deck_id": "flashcards-eb",
+    "title": "Flashcards [EB]",
+    "source_url": "https://app.notion.com/p/173da0eb6b0e81dd87a7f24c2f8a8997"
   }
 }

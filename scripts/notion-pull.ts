@@ -162,6 +162,57 @@ for (const deck of decks) {
 }
 console.log(changed ? `${changed} deck(s) ${dryRun ? 'would change' : 'changed'}.` : 'All decks already match Notion.');
 
+// ---- Flashcards [EB] database (Extended Brain flashcards -> flip deck) ----
+// Runs alongside Study Cards so any non-retired card in Flashcards [EB] appears in the Study app.
+await pullFlashcardsEb().catch((e) => console.warn(`  ! Flashcards [EB] not refreshed: ${(e as Error).message.split('\n')[0]}`));
+
+async function pullFlashcardsEb() {
+  const eb = (config as any).flashcards_eb;
+  if (!eb?.database_id) return;
+  const cards: any[] = [];
+  let cursor: string | undefined;
+  do {
+    const res = await api(`databases/${eb.database_id}/query`, { page_size: 100, start_cursor: cursor });
+    for (const page of res.results) {
+      const p = page.properties;
+      if (p?.['retire']?.checkbox === true) continue;
+      const front = text(p?.['Name']).trim();
+      const back = text(p?.['Answer']).trim();
+      if (!front || !back) continue;
+      cards.push({
+        id: `eb-${page.id.replace(/-/g, '').slice(0, 12)}`,
+        type: 'flip',
+        front,
+        back,
+        source_url: eb.source_url,
+        notion_url: page.url,
+      });
+    }
+    cursor = res.has_more ? res.next_cursor : undefined;
+  } while (cursor);
+
+  const deck = {
+    id: eb.deck_id,
+    title: eb.title,
+    version: 1,
+    source_url: eb.source_url,
+    cards,
+  };
+  const { errors } = validateDeck(deck, `${deck.id}.json`);
+  if (errors.length) {
+    for (const e of errors) console.error(`  ✗ ${e}`);
+    throw new Error(`Validation failed for ${deck.id}.json`);
+  }
+  const file = join(root, 'decks', `${deck.id}.json`);
+  const before = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : null;
+  if (JSON.stringify(canon(before)) === JSON.stringify(canon(deck))) {
+    console.log(`= ${deck.id}.json: ${deck.cards.length} cards, unchanged`);
+    return;
+  }
+  console.log(`${dryRun ? '~' : '✓'} ${deck.id}.json: ${deck.cards.length} cards, ${dryRun ? 'would change' : 'updated'}`);
+  if (!dryRun) writeFileSync(file, JSON.stringify(deck, null, 2) + '\n');
+}
+
 // ---- Speech tab: cues from the Cue Bank, poses from the Pose Bank, the sprint from Track 3. ----
 // Runs after the decks. If Notion refuses one of these pages (the integration isn't connected to it),
 // the last saved speech/speech.json stays as it is and the decks still go through.
