@@ -180,7 +180,7 @@ async function pullFlashcardsEb() {
       const back = text(p?.['Answer']).trim();
       if (!front || !back) continue;
       cards.push({
-        id: `eb-${page.id.replace(/-/g, '').slice(0, 12)}`,
+        id: `eb-${page.id.replace(/-/g, '')}`,
         type: 'flip',
         front,
         back,
