@@ -1,9 +1,9 @@
 {
-  "updated": "2026-12-07",
+  "updated": "2026-12-27",
   "sprint": {
     "title": "Rule of Three (began Dec 7, 2026)",
-    "focus": "Three cues for each pose, or three cues for each transition. Three beats, and let that be enough.",
-    "rehearsal": "Out loud, your Oct 3 Low Lunge chunk: \"Press your foot down, lift your hip point, engage the back of your hip.\" Then stop.",
+    "focus": "three cues for each pose, or three cues for each transition. Three beats, and let that be enough.",
+    "rehearsal": "out loud, your Oct 3 Low Lunge chunk: \"Press your foot down, lift your hip point, engage the back of your hip.\" Then stop.",
     "audit": "Did I get three beats and let that be enough?"
   },
   "cues": [
@@ -30,20 +30,27 @@
     "Stay long enough to move deeper.",
     "Exhale, sending the signal to relax.",
     "For some of us with a really active nervous system.",
+    "I speak into a void",
     "Are you giving your body the fullest breath right now?",
     "What can you allow to soften here?",
     "Where is there more effort than necessary?",
     "What do you do when there isn't a lot to do? How does your mind navigate a pause?",
     "Root the ball of your back foot down and drag it back toward your front heel.",
     "Refuse to let your front hip drop or hike — keep the pelvis level.",
+    "I feel good talking directly to nervous system. But I do not want to say nervous system — I kind of want to say it in a different way.",
+    "Chunking Cue -",
+    "Come back home",
     "motivate from what I see, not from performing.",
+    "Returning",
+    "Yttp Breath! Sound hm.",
+    "Feel the feeling",
+    "Resistance",
     "Do your practice. Not the one next to you.",
     "Imperfectly yours beats perfectly someone else’s.",
     "Better to be bad at your own life than good at someone else’s.",
     "It doesn’t have to look good. It just has to be actually yours.",
     "Press the front foot down and drag it back.",
     "Find the amount of effort you can hold without your breath changing.",
-    "Inhale, high lunge. Exhale, forward fold.",
     "Inhale, Warrior 2",
     "Feel the front of your hip. Now the back.",
     "What feels different in your body when you press down?",
@@ -66,21 +73,65 @@
     "I want you to",
     "I want you to concentrate on...",
     "Concentrate on the outer hip.",
+    "what are the hold durations for increased range of motion and tissue change.",
+    "Theory - Make it Practical - Double Entndre, Metaphor to make it relateable.",
+    "THE vs Your",
+    "that vs your",
     "press the front foot down",
     "press your front foot down.",
     "feel the tilt of the hips",
     "feel the tilt of your hips.",
+    "Video Review - Vocal Training 12/16 20 - Min Fresh Start Flow",
+    "Lower Body Focused Flow",
+    "Video Review - Vocal Training 1/9.",
     "Take the depth you can hold — not the one you can reach",
+    "Double Entendre",
     "We create stress and try to relax in it, so we know we can manage it",
     "Feel your hips work with your spine to support your spine.",
     "Inhale, half lift, lengthen. Exhale, forward fold, release.",
-    "Press your foot down, lift your hip point, engage the back of your hip."
+    "Press your foot down, lift your hip point, engage the back of your hip.",
+    "Thoughts = Yoga",
+    "Squeeze in.",
+    "Press out.",
+    "Both at once.",
+    "Press your inner arches together.",
+    "Engage your glutes.",
+    "Reach through your ribs.",
+    "Glutes first. Spread the curve.",
+    "Outer hip. Engage.",
+    "Squeeze your top knee into your standing thigh.",
+    "Root down through your standing foot and engage your standing thigh.",
+    "Elevate through your ribs rather than collapsing through the core.",
+    "Kick your shins back into your hands.",
+    "Press your hips down into the mat.",
+    "Hold that lift through your chest.",
+    "Press your feet down and drag them toward your hands.",
+    "Push your palms into the floor and lift your chest through your arms.",
+    "Hold the dome height. Don't sink through the shoulders.",
+    "Root your front foot down and drag it back toward your back heel.",
+    "Seal down through your outer arches and squeeze your legs toward each other.",
+    "Reach actively through both arms, wide and alive.",
+    "Squeeze your inner thighs together.",
+    "Press your pubic bone down into the mat.",
+    "Lift your legs and chest and hold against gravity.",
+    "drive your shins up into the strap",
+    "push your legs up into my hands",
+    "scoop/tuck your tailbone.",
+    "Press your hips forward, stacked over your knees.",
+    "Firm the back of your hips to support. Tone, not grip.",
+    "Lift your ribs up and away from your hips.",
+    "Pull your hands apart.",
+    "Draw your shoulder blades down and together.",
+    "Feel the muscles between your shoulder blades switch on.",
+    "Press steady and hold. Stay past the point it gets boring.",
+    "Tendons answer to time, not speed."
   ],
   "poses": [
     {
-      "name": "Lizard Lunge with a side bend",
-      "sanskrit": "Utthan Pristhasana (variation)",
-      "family": "Side Bend family"
+      "name": "4-Limbed Staff Pose"
+    },
+    {
+      "name": "Almost Pigeon Pose"
     },
     {
       "name": "Anjaneyasana with a side bend",
@@ -88,9 +139,87 @@
       "family": "Side Bend family"
     },
     {
-      "name": "Revolved Head-to-Knee Pose",
-      "sanskrit": "Parivrtta Janu Sirsasana",
+      "name": "Bharadvaja's Twist",
+      "family": "Twist"
+    },
+    {
+      "name": "Bow Pose",
+      "family": "Backbend"
+    },
+    {
+      "name": "Bridge Pose",
+      "family": "Backbend"
+    },
+    {
+      "name": "Camel Pose",
+      "family": "Backbend"
+    },
+    {
+      "name": "Cat/Cow",
+      "sanskrit": "Marjaryasana / Bitilasana"
+    },
+    {
+      "name": "Cobra Pose",
+      "family": "Backbend"
+    },
+    {
+      "name": "Crane Pose",
+      "family": "Arm balance"
+    },
+    {
+      "name": "Dolphin Pose"
+    },
+    {
+      "name": "Double Pigeon"
+    },
+    {
+      "name": "Downward Facing Dog"
+    },
+    {
+      "name": "Downward Facing Dog with a Twist"
+    },
+    {
+      "name": "Easy Seat with Lateral Bends",
+      "sanskrit": "Sukhasana (side bend)",
       "family": "Side Bend family"
+    },
+    {
+      "name": "Eka Pada Bakasana I",
+      "family": "Arm balance"
+    },
+    {
+      "name": "Eka Pada Bakasana II",
+      "family": "Arm balance"
+    },
+    {
+      "name": "Eka Pada Galavasana",
+      "family": "Arm balance"
+    },
+    {
+      "name": "Eka Pada Galavasana Variation",
+      "family": "Arm balance"
+    },
+    {
+      "name": "Eka Pada Koundinyasana I",
+      "family": "Arm balance"
+    },
+    {
+      "name": "Eka Pada Koundinyasana II",
+      "family": "Arm balance"
+    },
+    {
+      "name": "Extended Side Angle",
+      "sanskrit": "Utthita Parsvakonasana",
+      "family": "Triangle and Side Angle family"
+    },
+    {
+      "name": "Forearm Plank"
+    },
+    {
+      "name": "Four-Way Pigeon"
+    },
+    {
+      "name": "Full Boat Pose"
     },
     {
       "name": "Gate Pose",
@@ -98,9 +227,114 @@
       "family": "Side Bend family"
     },
     {
-      "name": "Warrior II",
-      "sanskrit": "Virabhadrasana II",
+      "name": "Half Lord of the Fishes Pose",
+      "family": "Twist"
+    },
+    {
+      "name": "Half Moon",
+      "sanskrit": "Ardha Chandrasana"
+    },
+    {
+      "name": "Half Moon Pose Variation"
+    },
+    {
+      "name": "Hand to Big Toe Pose"
+    },
+    {
+      "name": "Humble Warrior",
       "family": "Warrior family"
+    },
+    {
+      "name": "Lizard Lunge with a side bend",
+      "sanskrit": "Utthan Pristhasana (variation)",
+      "family": "Side Bend family"
+    },
+    {
+      "name": "Locust Pose",
+      "family": "Backbend"
+    },
+    {
+      "name": "Lotus Pose"
+    },
+    {
+      "name": "Low Lunge Quad Stretch"
+    },
+    {
+      "name": "Modified Marichyasana III",
+      "family": "Twist"
+    },
+    {
+      "name": "One Arm One Leg Plank"
+    },
+    {
+      "name": "One Leg Down Dog with Elbow to Knee"
+    },
+    {
+      "name": "One-Legged Bridge",
+      "family": "Backbend"
+    },
+    {
+      "name": "Perpendicular Lunge"
+    },
+    {
+      "name": "Plank Pose"
+    },
+    {
+      "name": "Reclined 8 Crooked Points Pose"
+    },
+    {
+      "name": "Reclined Crow/Crane"
+    },
+    {
+      "name": "Reclined Eka Pada Koundinyasana"
+    },
+    {
+      "name": "Revolved Half Moon Pose"
+    },
+    {
+      "name": "Revolved Head-to-Knee Pose",
+      "sanskrit": "Parivrtta Janu Sirsasana",
+      "family": "Side Bend family"
+    },
+    {
+      "name": "Revolved Triangle Pose"
+    },
+    {
+      "name": "Side Crow/Crane",
+      "family": "Arm balance"
+    },
+    {
+      "name": "Side Flank Stretch (Pyramid Pose)"
+    },
+    {
+      "name": "Side Forearm Plank",
+      "family": "Side Plank family"
+    },
+    {
+      "name": "Side Plank Basics (top foot down)",
+      "sanskrit": "Vasisthasana (variation)",
+      "family": "Side Plank family"
+    },
+    {
+      "name": "Side Plank Variation",
+      "family": "Side Plank family"
+    },
+    {
+      "name": "Sphinx Pose Roll-up"
+    },
+    {
+      "name": "Supported Side Plank",
+      "sanskrit": "Vasisthasana (modified)",
+      "family": "Side Plank family"
+    },
+    {
+      "name": "Triangle",
+      "sanskrit": "Utthita Trikonasana",
+      "family": "Triangle and Side Angle family"
+    },
+    {
+      "name": "Upward Facing Dog",
+      "family": "Backbend"
     },
     {
       "name": "Visvamitrasana",
@@ -113,28 +347,25 @@
       "family": "Side Bend family"
     },
     {
-      "name": "Triangle",
-      "sanskrit": "Utthita Trikonasana",
-      "family": "Triangle and Side Angle family"
+      "name": "Warrior I",
+      "family": "Warrior family"
     },
     {
-      "name": "Half Moon",
-      "sanskrit": "Ardha Chandrasana"
+      "name": "Warrior II",
+      "sanskrit": "Virabhadrasana II",
+      "family": "Warrior family"
     },
     {
-      "name": "Supported Side Plank",
-      "sanskrit": "Vasisthasana (modified)",
-      "family": "Side Plank family"
+      "name": "Warrior II + Cow-Face Arms",
+      "family": "Warrior family"
     },
     {
-      "name": "Extended Side Angle",
-      "sanskrit": "Utthita Parsvakonasana",
-      "family": "Triangle and Side Angle family"
+      "name": "Warrior II with Eagle Arms",
+      "family": "Warrior family"
     },
     {
-      "name": "Side Plank Basics (top foot down)",
-      "sanskrit": "Vasisthasana (variation)",
-      "family": "Side Plank family"
+      "name": "Warrior III",
+      "family": "Warrior family"
     }
   ],
   "sources": {
