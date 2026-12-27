@@ -3,7 +3,7 @@
 import { useMemo, useState } from 'react';
 import { SourceLink } from '../cards/shared';
 import { addDays, dayKey, dayStart } from '../core/dates';
-import { PLAN, REVIEW_CAP, stepKey, type RecallPick } from '../core/plan';
+import { microDayMet, MICRO_CARDS, PLAN, REVIEW_CAP, stepKey, type RecallPick } from '../core/plan';
 import { interleave, isHeavyWeek, shuffle, type QueueItem } from '../core/queue';
 import { cardAnswer, cardPrompt, isBuilt, safeUrl } from '../core/types';
 import { isWeeklyReviewDay } from '../core/weekly';
@@ -64,7 +64,9 @@ export function Today({ onStart, onOpenDecks, onOpenWeekly, onOpenHowTo }: { onS
             ? today.patch && today.close
               ? 'Full plan done. Today counts.'
               : 'Minimum done. Today counts.'
-            : `Minimum: ${left.join(' and ')} left today.`}
+            : microDayMet(today)
+              ? `Micro-day done (${today.cards} cards${today.recall ? ' + recall' : ''}). ${left.join(' and ')} left for full minimum.`
+              : `Minimum: ${left.join(' and ')} left today (or a quick ${MICRO_CARDS}-card burst).`}
         </span>
         <span className="small">{streak.freezeAvailable ? 'Freeze ready' : 'Freeze used'}</span>
       </div>

@@ -1,6 +1,6 @@
 // Flip card: commit to an answer, reveal it, then grade yourself honestly.
 // Typing a few words or saying it out loud first turns "that looks familiar" into real recall.
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useApp } from '../state';
 import { safeUrl, type FlipCard as Flip, type Grade } from '../core/types';
 import { Hook, InfoLine, SourceLink, Stamp, XpBadge, YourWords, type CardProps } from './shared';
@@ -28,6 +28,26 @@ export function FlipCard({ item, mode, onGrade, onNext }: CardProps) {
     setGraded(g);
     setXp(await onGrade(g));
   }
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const tag = (e.target as HTMLElement | null)?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (!shown && (e.key === ' ' || e.key === 'Enter')) {
+        if (!committed) return;
+        e.preventDefault();
+        setShown(true);
+      } else if (shown && !graded && ['1', '2', '3', '4'].includes(e.key)) {
+        e.preventDefault();
+        void grade(Number(e.key) as Grade);
+      } else if (graded && (e.key === ' ' || e.key === 'Enter')) {
+        e.preventDefault();
+        onNext();
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [shown, committed, graded, onNext]);
 
   return (
     <div className="card">

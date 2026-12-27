@@ -9,7 +9,8 @@
     "preview": "vite preview --host",
     "test": "vitest run",
     "check-decks": "node scripts/check-decks.ts",
-    "notion:pull": "node scripts/notion-pull.ts"
+    "notion:pull": "node scripts/notion-pull.ts",
+    "notion:sync": "node scripts/notion-sync.ts"
   },
   "dependencies": {
     "@fontsource/press-start-2p": "^5.3.0",

@@ -14,6 +14,8 @@ export { conceptsInProgress } from './weak';
 export const PLAN_START = '2026-12-10';
 /** With a big backlog, the reviews step is done after this many scheduled reviews in a day. */
 export const REVIEW_CAP = 50;
+/** Micro-learning burst floor: 5 cards (or a quick recall) keeps momentum on hectic days. */
+export const MICRO_CARDS = 5;
 /** Focus concepts you can have at once. */
 export const MAX_FOCUS = 2;
 /** Days after the 1st, 2nd and 3rd (and later) brain dump before the concept is due for recall again. */
@@ -93,6 +95,11 @@ export function dayRecord(
 export function minimumMet(day: string, r: DayRecord): boolean {
   if (day < PLAN_START) return r.cards > 0 || r.recall;
   return r.recall && r.reviews;
+}
+
+/** Micro-learning floor: a 5-card burst or quick recall keeps daily momentum alive on hectic days. */
+export function microDayMet(r: DayRecord): boolean {
+  return r.cards >= MICRO_CARDS || r.recall;
 }
 
 export function dayState(day: string, r: DayRecord, today: string, frozen: Set<string>): DayState {

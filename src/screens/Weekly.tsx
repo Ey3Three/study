@@ -13,11 +13,17 @@ import { UserCardForm } from './UserCardForm';
 type StartFn = (items: QueueItem[], title: string, mode: 'practice') => void;
 
 export function Weekly({ onBack, onStart }: { onBack: () => void; onStart: StartFn }) {
-  const { weekly, plan } = useApp();
+  const { weekly, plan, mark } = useApp();
   const w = plan.week;
   const { deeper, upgrade, consolidate, preview } = weekly;
   // Hold a just-saved brain dump on screen so its missed-cards result and mirror prompt stay visible until Done.
   const [held, setHeld] = useState<{ deck: Deck; info: ConceptInfo }[]>([]);
+  const [mergeKeys, setMergeKeys] = useState<string[]>([]);
+  const [merging, setMerging] = useState(false);
+  const [suspendOriginals, setSuspendOriginals] = useState(true);
+  const toggleMerge = (k: string) =>
+    setMergeKeys((prev) => (prev.includes(k) ? prev.filter((x) => x !== k) : [...prev, k]));
+  const selectedUpgrade = upgrade.filter((i) => mergeKeys.includes(cardKey(i.deck.id, i.card.id)));
   const consolidateKeys = new Set(consolidate.map((c) => `${c.deck.id}/${c.info.id}`));
   const consolidateList = [
     ...consolidate,
@@ -63,8 +69,60 @@ export function Weekly({ onBack, onStart }: { onBack: () => void; onStart: Start
       {upgrade.length > 0 && (
         <>
           <h2>Ready to upgrade <span className="pill num">{upgrade.length}</span></h2>
-          <p className="muted small">Recalled 3 times in a row. Write a harder card that uses it: compare it, predict with it, or say what breaks without it.</p>
-          {upgrade.map((i) => <UpgradeItem key={cardKey(i.deck.id, i.card.id)} item={i} />)}
+          <p className="muted small">Recalled 3 times in a row. Write a harder card — or select 2–3 cards below to merge them into one higher-order synthesis card and shrink your deck.</p>
+          {selectedUpgrade.length >= 2 && (
+            <div className="panel accent" style={{ marginBottom: 12 }}>
+              <div className="row" style={{ alignItems: 'center' }}>
+                <b>{selectedUpgrade.length} cards selected for merge</b>
+                {!merging && (
+                  <button className="btn primary small" style={{ marginLeft: 'auto' }} onClick={() => setMerging(true)}>
+                    Merge {selectedUpgrade.length} → 1 synthesis card
+                  </button>
+                )}
+              </div>
+              {merging && (
+                <div style={{ marginTop: 10 }}>
+                  <ul className="small muted" style={{ margin: '0 0 8px', paddingLeft: 18 }}>
+                    {selectedUpgrade.map((i) => (
+                      <li key={cardKey(i.deck.id, i.card.id)}>{cardPrompt(i.card)}</li>
+                    ))}
+                  </ul>
+                  <label className="toggle small" style={{ minHeight: 36, marginBottom: 8 }}>
+                    <span>Suspend the {selectedUpgrade.length} original cards after merging</span>
+                    <input type="checkbox" checked={suspendOriginals} onChange={(e) => setSuspendOriginals(e.target.checked)} />
+                  </label>
+                  <UserCardForm
+                    from={selectedUpgrade.map((i) => cardKey(i.deck.id, i.card.id))}
+                    hint="Connect these facts into one synthesis question (e.g. 'How does X influence Y?')."
+                    onDone={async (saved) => {
+                      setMerging(false);
+                      if (saved) {
+                        for (const i of selectedUpgrade) {
+                          await mark({ mark: 'weekly', on: true, deckId: i.deck.id, target: i.card.id });
+                          if (suspendOriginals) {
+                            await mark({ mark: 'suspended', on: true, deckId: i.deck.id, target: i.card.id });
+                          }
+                        }
+                        setMergeKeys([]);
+                      }
+                    }}
+                  />
+                </div>
+              )}
+            </div>
+          )}
+          {upgrade.map((i) => {
+            const k = cardKey(i.deck.id, i.card.id);
+            return (
+              <UpgradeItem
+                key={k}
+                item={i}
+                canSelect={upgrade.length >= 2}
+                selected={mergeKeys.includes(k)}
+                onToggleSelect={() => toggleMerge(k)}
+              />
+            );
+          })}
         </>
       )}
 
@@ -127,12 +185,28 @@ function DeeperItem({ item }: { item: WeeklyItem }) {
   );
 }
 
-function UpgradeItem({ item }: { item: WeeklyItem }) {
+function UpgradeItem({
+  item,
+  canSelect,
+  selected,
+  onToggleSelect,
+}: {
+  item: WeeklyItem;
+  canSelect?: boolean;
+  selected?: boolean;
+  onToggleSelect?: () => void;
+}) {
   const { mark } = useApp();
   const [writing, setWriting] = useState(false);
   const done = () => mark({ mark: 'weekly', on: true, deckId: item.deck.id, target: item.card.id });
   return (
     <div className="panel">
+      {canSelect && (
+        <label className="toggle small" style={{ minHeight: 32, marginBottom: 4 }}>
+          <span className="muted small">Select to merge</span>
+          <input type="checkbox" checked={Boolean(selected)} onChange={onToggleSelect} />
+        </label>
+      )}
       <ItemHead item={item} />
       {writing ? (
         <div style={{ marginTop: 12 }}>

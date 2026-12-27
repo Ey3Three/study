@@ -1,0 +1,30 @@
+name: Sync study progress to Notion
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 * * * *' # hourly, matching focus & macros
+
+permissions:
+  contents: read
+
+concurrency:
+  group: notion-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Sync Study progress and user cards to Flashcards [EB]
+        run: npm run notion:sync
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          GIST_TOKEN: ${{ secrets.GIST_TOKEN }}
