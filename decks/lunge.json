@@ -86,13 +86,13 @@
       "id": "lu-005",
       "type": "flip",
       "concept": "lunge-shapes-and-planes",
-      "drive_url": "https://docs.google.com/document/d/1CCZfPLNlmlTyg3-34iNPLx6se4gmNWQKaXjqjg2Alds/edit",
+      "drive_url": "https://docs.google.com/document/d/1rHOOSczu1nCdnvfVLDJv8cpTLt9K-918wij-JbANy-E/edit",
       "cite": "Lunge Solved, Muscle operating lengths",
       "info": "evidence",
       "notion_url": "https://app.notion.com/p/433da0eb6b0e81c8bae8eb046ad20dd8",
       "front": "Trailing rectus femoris in Crescent Lunge and Warrior I: what state is it in?",
-      "back": "Dual-lengthened (hip and knee extended): high passive tension plus an active lengthened contraction.",
-      "x": "Lunge Solved: \"the rectus femoris is placed in a unique dual-lengthened state (hip extended, knee extended), generating high passive elastic tension combined with an active lengthened contraction\""
+      "back": "Long at the hip, short at the knee. It gets long at both ends when the back knee bends, as in Low Lunge with the back knee down.",
+      "x": "Lunge Solved (corrected Dec 31, 2026): \"the rectus femoris is lengthened at the hip and shortened at the knee (hip extended, knee extended). The trailing rectus femoris reaches its longest, dual-lengthened position with the hip extended and the knee flexed, as in Low Lunge with the back knee down\""
     },
     {
       "id": "lu-006",
@@ -290,23 +290,23 @@
       "id": "lu-022",
       "type": "flip",
       "concept": "pelvic-tilt-and-range",
-      "drive_url": "https://docs.google.com/document/d/1CCZfPLNlmlTyg3-34iNPLx6se4gmNWQKaXjqjg2Alds/edit",
-      "cite": "Lunge Solved, Pelvic kinematics",
+      "drive_url": "https://docs.google.com/document/d/1rHOOSczu1nCdnvfVLDJv8cpTLt9K-918wij-JbANy-E/edit",
+      "cite": "Lunge Solved, Pelvic kinematics; González-de-la-Flor 2024",
       "info": "evidence",
       "notion_url": "https://app.notion.com/p/433da0eb6b0e816c8875eee876aa93f0",
       "front": "Cueing a posterior pelvic tilt in a lunge: effects?",
-      "back": "Maximal stretch on the trailing hip flexors, a stabler SI joint, less L5-S1 shear, more glute max.",
-      "x": "Lunge Solved: \"placing the trailing hip flexors into a maximal passive-plus-active stretch. PPT stabilizes the sacroiliac joint, reduces anterior shear at the L5-S1 lumbar segment, and increases lead and trailing gluteus maximus sEMG activation\""
+      "back": "It stretches the trailing hip flexors. In a half-kneeling stretch, adding the tilt lowered hip flexor resistance more than the regular version.",
+      "x": "González-de-la-Flor 2024 (26 healthy adults, randomized crossover): resistance dropped 4.85 N·m with the tilt and 0.06 N·m without it. GAP: no study located for a steadier SI joint, less L5-S1 shear, or more glute max in a lunge (citation check, Nov 9, 2026)."
     },
     {
       "id": "lu-023",
       "type": "flip",
       "concept": "pelvic-tilt-and-range",
-      "drive_url": "https://docs.google.com/document/d/1CCZfPLNlmlTyg3-34iNPLx6se4gmNWQKaXjqjg2Alds/edit",
-      "cite": "Lunge Solved, Pelvic kinematics; Park 2024 randomized crossover, high",
+      "drive_url": "https://docs.google.com/document/d/1rHOOSczu1nCdnvfVLDJv8cpTLt9K-918wij-JbANy-E/edit",
+      "cite": "Lunge Solved, Pelvic kinematics; González-de-la-Flor 2024 randomized crossover, high",
       "info": "evidence",
       "notion_url": "https://app.notion.com/p/433da0eb6b0e8197a6e0ec5c9ea2301a",
-      "front": "Park 2024: hip flexor stretch with vs without posterior pelvic tilt?",
+      "front": "González-de-la-Flor 2024: hip flexor stretch with vs without posterior pelvic tilt?",
       "back": "With the tilt, hip flexor passive resistance fell significantly more.",
       "x": "Lunge Solved: \"The posterior pelvic tilt stretching technique demonstrated a statistically significant reduction in hip flexor passive resistance force ... compared to the conventional stretch\""
     },
